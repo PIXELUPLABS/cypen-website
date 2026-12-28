@@ -64,6 +64,18 @@
   --animate-shimmer: ring 1100ms ease-in-out infinite alternate;
   --animate-tick: tick 480ms linear;
   --animate-crash: crash 320ms ease-out;
+  --animate-caret: caret 1060ms step-end infinite;
+
+  /* The text cursor drawn in empty fields. */
+  @keyframes caret {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
 
   /* The label shaking when it hits a block. */
   @keyframes crash {

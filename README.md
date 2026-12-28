@@ -2,7 +2,7 @@
 
 Next.js (App Router), TypeScript, Tailwind CSS.
 
-Set `DEMO_WEBHOOK_URL` to the address that should receive the email forms. Until it is set, they show an error.
+Set `DEMO_WEBHOOK_URL` to the address that should receive the email and demo forms. Until it is set, they show an error.
 
 ## Getting started
 
@@ -25,7 +25,8 @@ npm run dev
 ```text
 src/
 ├── app/              Routes only: pages, layouts, metadata files
-│   └── (marketing)/  Public pages sharing the header and footer
+│   ├── (marketing)/  Public pages sharing the header and footer
+│   └── (standalone)/ Public pages without the footer
 ├── modules/          One folder per feature or page
 │   └── home/
 │       ├── components/      Sections used only by this module

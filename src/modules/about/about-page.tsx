@@ -1,6 +1,6 @@
+import { DemoSection } from "@/components/sections/demo-section";
 import { AboutHero } from "./components/about-hero";
 import { BeliefsSection } from "./components/beliefs-section";
-import { DemoSection } from "./components/demo-section";
 import { InvestorsSection } from "./components/investors-section";
 import { StorySection } from "./components/story-section";
 
@@ -12,7 +12,7 @@ export function AboutPage() {
       <StorySection />
       <BeliefsSection />
       <InvestorsSection />
-      <DemoSection />
+      <DemoSection source="about" />
     </>
   );
 }

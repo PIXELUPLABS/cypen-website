@@ -70,6 +70,14 @@ export function CheckIcon(props: IconProps) {
   );
 }
 
+export function ChevronDownIcon(props: IconProps) {
+  return (
+    <Icon viewBox="0 0 12 12" fill="none" stroke="currentColor" {...props}>
+      <path d="m2 4.5 4 4 4-4" strokeWidth="1.2" />
+    </Icon>
+  );
+}
+
 export function ArrowRightIcon(props: IconProps) {
   return (
     <Icon viewBox="0 0 16 16" fill="none" stroke="currentColor" {...props}>

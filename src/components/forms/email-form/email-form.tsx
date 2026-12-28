@@ -8,6 +8,9 @@ type EmailFormProps = {
   /** Tells you which form on the site a request came from. */
   source: string;
   placeholder?: string;
+  submitLabel?: string;
+  /** Keeps the button under the field on desktop too. */
+  isStacked?: boolean;
   /** Sets the width of the field from `lg`. */
   fieldClassName?: string;
   className?: string;
@@ -19,6 +22,8 @@ const messageStyles =
 export function EmailForm({
   source,
   placeholder = "Enter work email",
+  submitLabel = "Get demo",
+  isStacked = false,
   fieldClassName = "lg:w-[234px]",
   className = "",
 }: EmailFormProps) {
@@ -50,7 +55,9 @@ export function EmailForm({
       className={className}
     >
       <input type="hidden" name="source" value={source} />
-      <div className="flex flex-col items-start gap-4 lg:flex-row">
+      <div
+        className={`flex flex-col items-start ${isStacked ? "gap-[18px]" : "gap-4 lg:flex-row"}`}
+      >
         <div className={`w-full lg:pt-0.5 ${fieldClassName}`}>
           <label htmlFor={id} className="sr-only">
             {placeholder}
@@ -74,8 +81,12 @@ export function EmailForm({
             </p>
           )}
         </div>
-        <Button type="submit" disabled={form.isPending}>
-          {form.isPending ? "Sending…" : "Get demo"}
+        <Button
+          type="submit"
+          size={isStacked ? "fit" : "sm"}
+          disabled={form.isPending}
+        >
+          {form.isPending ? "Sending…" : submitLabel}
         </Button>
       </div>
       {form.hasFailed && (

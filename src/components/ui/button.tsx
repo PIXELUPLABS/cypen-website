@@ -8,18 +8,23 @@ const accents = {
   green: "text-green",
 } as const;
 
-/** `responsive` is the small size on phones and the large one from `lg`. */
+/**
+ * `responsive` is the small size on phones and the large one from `lg`.
+ * `fit` is the small size, shrinking so a long label fits a card on narrow phones.
+ */
 const labelSizes = {
   sm: "px-2 py-1 text-sm",
   lg: "px-2.5 py-[5px] text-base",
   responsive:
     "px-2 py-1 text-sm max-[345px]:px-1 max-[345px]:text-[13px] lg:px-2.5 lg:py-[5px] lg:text-base",
+  fit: "px-2 py-1 text-[min(14px,calc((100vw-138px)/18.2))]",
 } as const;
 
 const iconSizes = {
   sm: "size-5",
   lg: "size-[22.857px]",
   responsive: "size-5 lg:size-[22.857px]",
+  fit: "size-5",
 } as const;
 
 type ButtonStyle = {

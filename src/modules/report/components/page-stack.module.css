@@ -1,0 +1,67 @@
+/* The sheets are laid out at the design's desktop size and scaled as one. */
+.stack {
+  --next: translate(35.5px, -42px) scale(1.009, 0.945);
+  position: absolute;
+  top: 27px;
+  left: 50%;
+  width: 456.5px;
+  height: 646px;
+  transform-origin: 50% 0;
+  transform: translateX(-50%) scale(0.66);
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  transition:
+    transform 0.4s ease-out,
+    opacity 0.4s ease-out;
+}
+
+.current {
+  z-index: 2;
+}
+
+.next {
+  z-index: 1;
+  opacity: 0.38;
+  transform: var(--next);
+}
+
+.previous {
+  z-index: 3;
+  opacity: 0.25;
+  transform: translate(-535.3px, -7.9px) rotate(-6deg) scale(0.946, 0.886);
+}
+
+.hidden {
+  opacity: 0;
+}
+
+.page {
+  transition: opacity 0.4s ease-out;
+}
+
+/* Pages waiting in the stack are drawn as empty sheets. */
+.blank {
+  opacity: 0;
+}
+
+/* The text beside the page, when it changes. */
+.details {
+  animation: details 0.4s ease-out;
+}
+
+@keyframes details {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 48rem) {
+  .stack {
+    --next: translate(23.1px, -33.2px) scale(1.041, 0.9746);
+    top: 66px;
+    transform: translateX(-50%);
+  }
+}

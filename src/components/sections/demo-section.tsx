@@ -3,7 +3,13 @@ import { EmailForm } from "@/components/forms/email-form";
 import { AsciiPlanet } from "@/components/ui/ascii-planet";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { PlusIcon } from "@/components/ui/icons";
-import { demoContent } from "../about.content";
+
+const content = {
+  eyebrow: "Demo",
+  title: "Get proof of what attackers can exploit.",
+  lead: "Discover how Cypen",
+  text: "continuously finds, validates and helps you fix vulnerabilities across your attack surface.",
+};
 
 /** Placed inside the 1440px frame. */
 const pluses = [
@@ -12,8 +18,14 @@ const pluses = [
   "top-[660px] right-[133px] h-[31.6px] w-[17px] text-rust",
 ];
 
-export function DemoSection() {
-  const { eyebrow, title, lead, text } = demoContent;
+type DemoSectionProps = {
+  /** The page it is on, sent with the request. */
+  source: string;
+};
+
+/** Closes a page with a request for a demo. */
+export function DemoSection({ source }: DemoSectionProps) {
+  const { eyebrow, title, lead, text } = content;
 
   return (
     <section
@@ -67,7 +79,7 @@ export function DemoSection() {
           <span className="text-white">{lead}</span> {text}
         </p>
         <EmailForm
-          source="about"
+          source={source}
           fieldClassName="lg:w-[300px]"
           className="mt-10 md:max-w-[457px] lg:mt-[83px] lg:max-w-none"
         />

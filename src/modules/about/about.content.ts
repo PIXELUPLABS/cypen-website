@@ -38,10 +38,3 @@ export const investorsContent = {
   text: "We’re supported by investors who share our vision for the future of cyber security, and bring experience building and scaling technology companies.",
   comingSoon: "Coming Soon",
 };
-
-export const demoContent = {
-  eyebrow: "Demo",
-  title: "Get proof of what attackers can exploit.",
-  lead: "Discover how Cypen",
-  text: "continuously finds, validates and helps you fix vulnerabilities across your attack surface.",
-};

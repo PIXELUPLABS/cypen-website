@@ -1,4 +1,4 @@
-/** The planet drawn in characters behind the form. */
+/** A planet drawn in characters. Set how strong it is with an `opacity-*`. */
 const ART = `                              {########{{{{{{[[[
                         ####@@@@###########{{{{{{[[[<<
                     ##@ENCYPENCYP@@@@########{{{{{{[[[[<</
@@ -66,11 +66,11 @@ const BRIGHT_COLUMNS: Record<number, number> = {
   35: 44,
 };
 
-export function FaqAsciiArt({ className = "" }: { className?: string }) {
+export function AsciiPlanet({ className = "" }: { className?: string }) {
   return (
     <pre
       aria-hidden="true"
-      className={`pointer-events-none font-mono text-[13.883px] leading-[13.883px] text-white/16 opacity-30 select-none ${className}`}
+      className={`pointer-events-none font-mono text-[13.883px] leading-[13.883px] text-white/16 select-none ${className}`}
     >
       {ART.split("\n").map((line, index) => {
         const column = BRIGHT_COLUMNS[index];

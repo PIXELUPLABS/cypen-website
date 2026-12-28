@@ -20,8 +20,16 @@
   --color-line-nav: #33333c;
   --color-chip-inverse: #202020;
 
+  --color-midnight: #00000b;
+
   /* Light surfaces */
   --color-paper: #f4f4f4;
+  --color-paper-card: #f3f3f3;
+
+  /* Marker behind highlighted words on light surfaces */
+  --color-mark-lilac: #ebd7f5;
+  --color-mark-orange: #dec5ae;
+  --color-mark-green: #c6fbc1;
 
   /* Brand and status */
   --color-violet: #8320c5;

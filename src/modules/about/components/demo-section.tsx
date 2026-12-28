@@ -1,0 +1,77 @@
+import Image from "next/image";
+import { EmailForm } from "@/components/forms/email-form";
+import { AsciiPlanet } from "@/components/ui/ascii-planet";
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { PlusIcon } from "@/components/ui/icons";
+import { demoContent } from "../about.content";
+
+/** Placed inside the 1440px frame. */
+const pluses = [
+  "top-[62px] left-[290px] size-[13px] text-[#ad78d7]",
+  "top-[28.4px] right-[61px] h-[19px] w-[17px] text-rust",
+  "top-[660px] right-[133px] h-[31.6px] w-[17px] text-rust",
+];
+
+export function DemoSection() {
+  const { eyebrow, title, lead, text } = demoContent;
+
+  return (
+    <section
+      aria-labelledby="demo-title"
+      className="relative isolate overflow-clip bg-black px-6 pt-14 pb-10 md:px-8 lg:pt-28 lg:pr-6 lg:pb-8 lg:pl-8"
+    >
+      <Image
+        src="/images/about/demo-art-mobile.webp"
+        alt=""
+        fill
+        sizes="(min-width: 1024px) 1px, 100vw"
+        className="-z-10 object-cover object-top lg:hidden"
+      />
+      <Image
+        src="/images/about/demo-art.webp"
+        alt=""
+        fill
+        sizes="(min-width: 1440px) 100vw, (min-width: 1024px) 1440px, 1px"
+        className="-z-10 object-cover object-right-top max-lg:hidden"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-y-0 left-1/2 -z-10 w-full max-w-[1440px] -translate-x-1/2 max-lg:hidden"
+      >
+        {pluses.map((position) => (
+          <PlusIcon
+            key={position}
+            preserveAspectRatio="none"
+            className={`absolute ${position}`}
+          />
+        ))}
+      </div>
+
+      <div className="relative isolate mx-auto max-w-[1384px] overflow-clip bg-[#101010] px-6 pt-6 pb-8 [--cut:56px] [clip-path:polygon(0_0,calc(100%-var(--cut))_0,100%_var(--cut),100%_100%,0_100%)] lg:min-h-[520px] lg:px-[26px] lg:pt-[57.8px] lg:[--cut:168.5px]">
+        <Image
+          src="/images/home/paper-texture.webp"
+          alt=""
+          fill
+          sizes="(min-width: 1440px) 1384px, (min-width: 1024px) 96vw, 1px"
+          className="-z-10 scale-[1.17] object-cover opacity-10 mix-blend-color-burn max-lg:hidden"
+        />
+        <AsciiPlanet className="absolute top-[-46.1px] left-[759.5px] -z-10 opacity-45 max-lg:hidden" />
+        <Eyebrow>{eyebrow}</Eyebrow>
+        <h2
+          id="demo-title"
+          className="mt-5 max-w-[760px] type-page-title text-[32px] leading-[1.11] text-display lg:mt-[22px] lg:text-[60px] lg:leading-[1.1]"
+        >
+          {title}
+        </h2>
+        <p className="mt-5 max-w-[666px] leading-6 text-white/40 lg:mt-3.5 lg:text-lg lg:leading-[1.35]">
+          <span className="text-white">{lead}</span> {text}
+        </p>
+        <EmailForm
+          source="about"
+          fieldClassName="lg:w-[300px]"
+          className="mt-10 md:max-w-[457px] lg:mt-[83px] lg:max-w-none"
+        />
+      </div>
+    </section>
+  );
+}

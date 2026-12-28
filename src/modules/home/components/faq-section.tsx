@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { EmailForm } from "@/components/forms/email-form";
+import { AsciiPlanet } from "@/components/ui/ascii-planet";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { faqContent } from "../home.content";
-import { FaqAsciiArt } from "./faq-ascii-art";
 import { FaqList } from "./faq-list";
 
 function FaqStrip() {
@@ -39,7 +39,7 @@ export function FaqSection() {
       </div>
 
       <div className="relative overflow-clip bg-panel px-6 pt-16 pb-16 md:px-8 lg:ml-8 lg:min-h-[783px] lg:pt-[45px] lg:pr-8 lg:pb-[74px] lg:pl-8 min-[90rem]:ml-[calc(50%-688px)] min-[90rem]:pr-[calc(50vw-664px)]">
-        <FaqAsciiArt className="absolute top-[441px] left-[-161px] hidden lg:block" />
+        <AsciiPlanet className="absolute top-[441px] left-[-161px] hidden opacity-30 lg:block" />
         <Eyebrow>{eyebrow}</Eyebrow>
         <div className="relative mt-4 flex flex-col gap-[33px] lg:mt-6 lg:flex-row lg:justify-between lg:gap-10">
           <div className="lg:w-[428px] lg:shrink-0 max-xl:lg:w-[360px]">

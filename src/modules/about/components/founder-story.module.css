@@ -1,0 +1,25 @@
+.mark {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.mark::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--mark-top, 2px) -4px var(--mark-bottom, 2px) -3px;
+  border-radius: 2px;
+  background: var(--mark);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .mark::before {
+    transition: scale 400ms ease-out;
+  }
+
+  .mark:not([data-lit])::before {
+    scale: 0 1;
+  }
+}

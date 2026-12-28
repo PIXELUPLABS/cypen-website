@@ -17,7 +17,7 @@ export const routes = {
   sampleReport: planned("/report"),
   bookDemo: planned("/demo"),
   blog: "/blog",
-  about: planned("/about"),
+  about: "/about",
   partners: planned("/partners"),
   privacyPolicy: planned("/privacy-policy"),
   terms: planned("/terms-and-conditions"),

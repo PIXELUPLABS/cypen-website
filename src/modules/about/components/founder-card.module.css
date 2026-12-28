@@ -1,0 +1,93 @@
+/*
+ * The founder card on desktop. `use-story-scroll.ts` moves the text; the
+ * window below fades it, and the strips on top blur the lines not reached yet.
+ */
+
+/* Everything at once: phones, reduced motion and no JavaScript. */
+@media (min-width: 64rem) {
+  .portrait {
+    bottom: 0;
+  }
+
+  .window {
+    padding-top: 100px;
+  }
+
+  .name {
+    padding: 60px 32px 27px;
+  }
+}
+
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .track {
+    --card: clamp(500px, 100svh - 48px, 732px);
+    height: calc(var(--card) + 1000px);
+  }
+
+  .pinned {
+    position: sticky;
+    top: max(24px, (100svh - var(--card)) / 2);
+  }
+
+  .card {
+    height: var(--card);
+  }
+
+  .portrait {
+    top: 0;
+    bottom: auto;
+  }
+
+  .window,
+  .blur {
+    position: absolute;
+    top: 100px;
+    bottom: 110px;
+    left: 0;
+    width: 508px;
+  }
+
+  .window {
+    overflow: clip;
+    padding-top: 0;
+    mask-image: linear-gradient(
+      transparent,
+      #000 32px,
+      #000 66%,
+      transparent 73%
+    );
+  }
+
+  .blur {
+    pointer-events: none;
+  }
+
+  .blur span {
+    position: absolute;
+    inset: var(--from) 0 20%;
+    backdrop-filter: blur(var(--radius));
+    mask-image: linear-gradient(transparent, #000 20px);
+  }
+
+  .blur span:nth-child(1) {
+    --from: 50.5%;
+    --radius: 0.4px;
+  }
+
+  .blur span:nth-child(2) {
+    --from: 55.5%;
+    --radius: 0.6px;
+  }
+
+  .blur span:nth-child(3) {
+    --from: 61%;
+    --radius: 1.5px;
+  }
+
+  .name {
+    position: absolute;
+    bottom: 27px;
+    left: 32px;
+    padding: 0;
+  }
+}

@@ -1,0 +1,113 @@
+"use client";
+
+import Image from "next/image";
+import { useRef } from "react";
+import { Container } from "@/components/ui/container";
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { useStoryScroll } from "../hooks/use-story-scroll";
+import styles from "./founder-card.module.css";
+import { FounderStory } from "./founder-story";
+
+/**
+ * The founder's story. On desktop the card stays in place while the text moves
+ * inside it, see `founder-card.module.css`. Phones, and visitors who prefer
+ * reduced motion, get the whole text at once.
+ */
+export function FounderCard({
+  containerClassName,
+}: {
+  containerClassName: string;
+}) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const windowRef = useRef<HTMLDivElement>(null);
+  const storyRef = useRef<HTMLDivElement>(null);
+  useStoryScroll(trackRef, windowRef, storyRef);
+
+  return (
+    <div
+      ref={trackRef}
+      className={`relative mt-6 lg:mt-[68.5px] ${styles.track}`}
+    >
+      <div className={styles.pinned}>
+        {/* Art behind both cards, placed from the top of this one. */}
+        <div className="absolute top-[29px] left-1/2 -z-10 w-[1152px] -translate-x-[526.5px] md:w-full md:min-w-[1152px] md:-translate-x-1/2 lg:-top-[244px] lg:min-w-[1440px]">
+          {/* Only the part a phone can show. */}
+          <Image
+            src="/images/about/story-art-mobile.webp"
+            alt=""
+            width={2304}
+            height={2467}
+            sizes="(min-width: 768px) 1px, 768px"
+            className="ml-[142.5px] w-[768px] max-w-none md:hidden"
+          />
+          <Image
+            src="/images/about/story-art.webp"
+            alt=""
+            width={4320}
+            height={3084}
+            sizes="(min-width: 1440px) 100vw, (min-width: 1024px) 1440px, (min-width: 768px) 1152px, 1px"
+            className="w-full max-md:hidden"
+          />
+          <Image
+            src="/images/about/story-fringe.webp"
+            alt=""
+            width={4320}
+            height={152}
+            sizes="(min-width: 1440px) 100vw, (min-width: 1024px) 1440px, 1px"
+            className="absolute -top-[38px] w-full max-lg:hidden"
+          />
+        </div>
+
+        <Container className={containerClassName}>
+          <div
+            className={`relative overflow-clip bg-paper-card text-chip-inverse ${styles.card}`}
+          >
+            {/* Not resized or compressed, which would blur the dots. */}
+            <Image
+              src="/images/about/founder.webp"
+              alt="Jacob Larsen, founder of Cypen"
+              width={2434}
+              height={1464}
+              unoptimized
+              className={`absolute left-0 h-[732px] w-full object-cover object-[60.5%_0] max-lg:hidden ${styles.portrait}`}
+            />
+
+            <Eyebrow
+              tone="light"
+              className="absolute! top-[25px] left-6 lg:top-[33px] lg:left-8"
+            >
+              Founder’s story
+            </Eyebrow>
+            <div ref={windowRef} className={styles.window}>
+              <div
+                ref={storyRef}
+                className="relative isolate px-6 pt-[97px] pb-4 lg:w-[508px] lg:px-8 lg:pt-[45px] lg:pb-0"
+              >
+                <FounderStory />
+              </div>
+            </div>
+            <div aria-hidden="true" className={styles.blur}>
+              <span />
+              <span />
+              <span />
+            </div>
+
+            <p
+              className={`relative text-[49.5px] leading-[64px] tracking-[-0.04em] max-lg:hidden ${styles.name}`}
+            >
+              Jacob Larsen
+            </p>
+            <Image
+              src="/images/about/founder-mobile.webp"
+              alt="Jacob Larsen, founder of Cypen"
+              width={1035}
+              height={960}
+              unoptimized
+              className="ml-auto w-full max-w-[345px] lg:hidden"
+            />
+          </div>
+        </Container>
+      </div>
+    </div>
+  );
+}

@@ -6,10 +6,11 @@
 export type GameState = "idle" | "playing" | "over";
 
 type GameElements = {
-  /** Gets `data-state` and `data-airborne`, for the styles. */
+  /** Gets `data-state`, for the styles. */
   root: HTMLElement;
   /** The visible strip. Its right edge is where blocks come in. */
   stage: HTMLElement;
+  /** Gets `data-gait`, which moves the feet of the `Eyebrow` inside it. */
   runner: HTMLElement;
   ground: HTMLElement;
   /** Reused in turn. The first one is part of the resting layout. */
@@ -204,7 +205,7 @@ export function createJumpGame(elements: GameElements) {
     velocity = initialVelocity;
     height = Math.max(height, 0.01);
     bufferedJump = 0;
-    root.dataset.airborne = "";
+    runner.dataset.gait = "still";
   }
 
   function moveRunner(delta: number) {
@@ -214,7 +215,7 @@ export function createJumpGame(elements: GameElements) {
       velocity -= GRAVITY * delta;
       if (height <= 0) {
         height = 0;
-        delete root.dataset.airborne;
+        runner.dataset.gait = "walk";
         if (bufferedJump > 0) jump();
       }
     }
@@ -290,6 +291,7 @@ export function createJumpGame(elements: GameElements) {
       saveBest(best);
       showBest();
     }
+    runner.dataset.gait = "still";
     setState("over");
   }
 
@@ -380,7 +382,7 @@ export function createJumpGame(elements: GameElements) {
     cancelAnimationFrame(frame);
     if (state === "idle") return;
     clearStyles();
-    delete root.dataset.airborne;
+    delete runner.dataset.gait;
     setState("idle");
   }
 

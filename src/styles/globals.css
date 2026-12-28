@@ -55,18 +55,7 @@
 
   --animate-shimmer: ring 1100ms ease-in-out infinite alternate;
   --animate-tick: tick 480ms linear;
-  --animate-step: step 280ms steps(2, jump-none) infinite;
   --animate-crash: crash 320ms ease-out;
-
-  /* A brace under the footer's running label, lifted like a foot. */
-  @keyframes step {
-    from {
-      translate: 0 0;
-    }
-    to {
-      translate: 0 -4px;
-    }
-  }
 
   /* The label shaking when it hits a block. */
   @keyframes crash {

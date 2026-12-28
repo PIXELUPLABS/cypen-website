@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ButtonLink } from "@/components/ui/button";
-import { CloseIcon, MinusIcon, PlusIcon } from "@/components/ui/icons";
+import { CloseIcon, PlusMinusIcon } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/logo";
 import { mainNavigation } from "@/config/navigation";
 import { routes } from "@/config/routes";
@@ -60,8 +60,7 @@ export function MobileMenu() {
                         className={`${rowStyles} list-none [&::-webkit-details-marker]:hidden`}
                       >
                         {entry.label}
-                        <PlusIcon className="size-3.5 group-open:hidden" />
-                        <MinusIcon className="hidden size-3.5 group-open:block" />
+                        <PlusMinusIcon className="size-3.5" />
                       </summary>
                       <ul className="pb-4 pl-2.5">
                         {entry.tiles.map((tile) => (

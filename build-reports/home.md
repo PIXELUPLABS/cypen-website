@@ -50,3 +50,7 @@ Horizontal text positions differ by up to 6px on desktop because the heading fon
 ## Footer jump game
 
 Clicking the strip above the footer links starts it (`footer-game.tsx`, `jump-game.ts`). Space, arrow up or a click jumps. A crash freezes the strip and turns the label and block red; another press starts again. Escape or scrolling away restores the design. The score and high score sit at the top right, with Chrome's scoring, and the high score is kept in the browser. The speed grows from 400 to 870px a second over about half a minute. It runs from 1024px up: the phone design has no label or room for it.
+
+## Eyebrow motion
+
+Every section label uses the movement from cypen.ai with the same timings: it walks in from the left, its text decodes, then it idles, blinking and shifting its feet. The two top dots of the Figma pattern act as the eyes, in violet on the light section. It stays still with reduced motion. See `eyebrow.module.css`.

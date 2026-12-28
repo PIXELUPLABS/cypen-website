@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { type MouseEvent, useState } from "react";
+import { type MouseEvent, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ButtonLink } from "@/components/ui/button";
 import { routes } from "@/config/routes";
 import type { HowItWorksItem } from "../home.types";
+import { useAutoAdvance } from "../hooks/use-auto-advance";
 
 type HowItWorksTabsProps = {
   items: readonly HowItWorksItem[];
@@ -14,6 +15,9 @@ type HowItWorksTabsProps = {
 
 /** The design shows the second item open, and only it has final copy. */
 const INITIAL_ITEM = 1;
+
+/** How long an item stays open before the next one opens by itself. */
+const INTERVAL = 5000;
 
 /** Space around an item. The open one has more, and it replaces its neighbour's. */
 function getSpacing(index: number, active: number, count: number) {
@@ -24,9 +28,19 @@ function getSpacing(index: number, active: number, count: number) {
   return isLast || index === active - 1 ? "" : "pb-6 lg:pb-8";
 }
 
-/** One item is open at a time. Clicking or tapping a title opens it. */
+/**
+ * One item is open at a time. On desktop the next one opens after a while, and
+ * clicking or tapping a title opens it at any time.
+ */
 export function HowItWorksTabs({ items, screenshotAlt }: HowItWorksTabsProps) {
   const [active, setActive] = useState(INITIAL_ITEM);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  useAutoAdvance(listRef, {
+    interval: INTERVAL,
+    current: active,
+    onAdvance: () => setActive((active + 1) % items.length),
+  });
 
   function select(event: MouseEvent<HTMLButtonElement>, index: number) {
     // Below `lg` the item above closes at once. Scroll by the same amount, so
@@ -43,7 +57,10 @@ export function HowItWorksTabs({ items, screenshotAlt }: HowItWorksTabsProps) {
 
   return (
     <div className="mt-8 [overflow-anchor:none] lg:mt-[87px] lg:flex lg:min-h-[500px] lg:items-start lg:justify-between lg:gap-10">
-      <div className="flex gap-3 self-stretch lg:w-[377px] lg:shrink-0">
+      <div
+        ref={listRef}
+        className="flex gap-3 self-stretch lg:w-[377px] lg:shrink-0"
+      >
         <div className="hidden dash-y shrink-0 text-white/25 lg:block" />
         <ol className="flex w-full flex-col">
           {items.map((item, index) => {

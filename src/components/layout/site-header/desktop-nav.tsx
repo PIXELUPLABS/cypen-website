@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { MinusIcon, PlusIcon } from "@/components/ui/icons";
+import { PlusMinusIcon } from "@/components/ui/icons";
 import { mainNavigation } from "@/config/navigation";
 import { NavMenuPanel } from "./nav-menu-panel";
 import { useNavMenu } from "./use-nav-menu";
 
 const itemStyles =
-  "flex h-[17px] items-center gap-2.5 type-label tracking-[0.05em] text-white hover:text-lilac-bright";
+  "flex h-[17px] items-center gap-2.5 type-label tracking-[0.05em] text-white transition-colors duration-200 ease-out hover:text-lilac-bright";
 
 export function DesktopNav() {
   const { navRef, openLabel, open, close, closeSoon } = useNavMenu();
@@ -22,7 +22,6 @@ export function DesktopNav() {
         {mainNavigation.map((entry) => {
           const isOpen = openLabel === entry.label;
           const panelId = `menu-${entry.label.toLowerCase()}`;
-          const ToggleIcon = isOpen ? MinusIcon : PlusIcon;
 
           return (
             <li
@@ -49,7 +48,7 @@ export function DesktopNav() {
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={panelId}
-                    className={`tap-area ${itemStyles}`}
+                    className={`group tap-area ${itemStyles}`}
                     onClick={(event) => {
                       // Hovering has already opened it for a mouse, so only
                       // the keyboard and touch screens can close it here.
@@ -61,7 +60,7 @@ export function DesktopNav() {
                     }}
                   >
                     {entry.label}
-                    <ToggleIcon className="size-2.5" />
+                    <PlusMinusIcon className="size-2.5" />
                   </button>
                   <NavMenuPanel
                     id={panelId}

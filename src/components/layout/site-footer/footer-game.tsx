@@ -149,8 +149,8 @@ export function FooterGame() {
           data-part="runner"
           className="absolute top-[301px] left-[75px] group-data-[state=over]/game:animate-crash"
         >
-          <Eyebrow className="group-data-[state=over]/game:[&>*]:text-red group-data-[state=playing]/game:group-not-data-airborne/game:[&>svg]:nth-of-type-2:animate-step group-data-[state=playing]/game:group-not-data-airborne/game:[&>svg]:nth-of-type-3:animate-step group-data-[state=playing]/game:group-not-data-airborne/game:[&>svg]:nth-of-type-3:[animation-delay:-140ms]">
-            <span className="tracking-[0.13em]">click ⌥+c</span>
+          <Eyebrow className="group-data-[state=over]/game:[--eye:var(--color-red)] group-data-[state=over]/game:[&_*]:text-red">
+            click ⌥+c
           </Eyebrow>
         </div>
         <div className="absolute inset-y-0 left-0 w-[63.4%] border-2 border-lilac opacity-0 group-data-[state=idle]/game:group-has-focus-visible/game:opacity-100" />

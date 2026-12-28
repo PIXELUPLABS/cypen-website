@@ -30,10 +30,18 @@ export function PlusIcon(props: IconProps) {
   );
 }
 
-export function MinusIcon(props: IconProps) {
+/**
+ * A plus whose upright bar turns until it lies flat, leaving a minus. Goes in
+ * a button with `aria-expanded`, or a `details` element, with class `group`.
+ */
+export function PlusMinusIcon(props: IconProps) {
   return (
     <Icon viewBox="0 0 10 10" {...props}>
       <path d="M0 4.5h10v1H0z" />
+      <path
+        d="M4.5 0h1v10h-1z"
+        className="origin-center transition-transform duration-300 ease-out group-open:rotate-90 group-aria-expanded:rotate-90"
+      />
     </Icon>
   );
 }

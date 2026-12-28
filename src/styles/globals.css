@@ -1,0 +1,299 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens, taken from the Figma file. Change values here, not in
+ * components. White and black at reduced opacity use Tailwind's own
+ * `text-white/60` syntax, the way the design defines them.
+ */
+@theme {
+  /* Dark surfaces, darkest first */
+  --color-ink: #020202;
+  --color-ink-mobile: #0b0b0b;
+  --color-panel: #0d0d0d;
+  --color-panel-raised: #0f0f0f;
+  --color-cover: #111111;
+  --color-hero: #141414;
+  --color-control: #161616;
+  --color-control-hover: #1c1c1c;
+  --color-control-border: #3a3a3a;
+  --color-line: #353535;
+  --color-line-nav: #33333c;
+  --color-chip-inverse: #202020;
+
+  /* Light surfaces */
+  --color-paper: #f4f4f4;
+
+  /* Brand and status */
+  --color-violet: #8320c5;
+  --color-lilac: #b182c2;
+  --color-lilac-bright: #dbabf2;
+  --color-lilac-text: #d6b4e4;
+  --color-violet-surface: #201527;
+  --color-orange: #e08a3a;
+  --color-amber: #ed790e;
+  --color-rust: #9a5819;
+  --color-highlight: #ffb671;
+  --color-orange-light: #e8a25f;
+  --color-orange-muted: #c0752f;
+  --color-orange-surface: #421f02;
+  --color-green: #65cc5c;
+  --color-green-line: #69d060;
+  --color-green-surface: #062916;
+  --color-red: #e05a5a;
+
+  /* Neutral text */
+  --color-display: #dddddd;
+  --color-field: #b1b1b1;
+  --color-dots: #44444d;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Starts and ends slowly, for things that travel a long way. */
+  --ease-glide: cubic-bezier(0.5, 0, 0.15, 1);
+
+  --animate-ring: ring 700ms ease-in-out infinite alternate;
+  --animate-voice: voice 500ms ease-in-out infinite alternate;
+
+  --animate-shimmer: ring 1100ms ease-in-out infinite alternate;
+  --animate-tick: tick 480ms linear;
+  --animate-step: step 280ms steps(2, jump-none) infinite;
+  --animate-crash: crash 320ms ease-out;
+
+  /* A brace under the footer's running label, lifted like a foot. */
+  @keyframes step {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: 0 -4px;
+    }
+  }
+
+  /* The label shaking when it hits a block. */
+  @keyframes crash {
+    20%,
+    60% {
+      translate: -4px 0;
+    }
+    40%,
+    80% {
+      translate: 4px 0;
+    }
+  }
+
+  /* A digit of a clock, shown for one count. */
+  @keyframes tick {
+    0%,
+    99.9% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* A call light blinking. */
+  @keyframes ring {
+    to {
+      opacity: 0.25;
+    }
+  }
+
+  /* A sound bar moving while someone speaks. */
+  @keyframes voice {
+    from {
+      transform: scaleY(0.35);
+    }
+    to {
+      transform: scaleY(1.15);
+    }
+  }
+}
+
+@theme inline {
+  --font-display: var(--font-display-face), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-paper: var(--font-paper-mono), ui-monospace, monospace;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+
+  /*
+   * Match Inter Tight to TWK Lausanne's width and stroke. With the real font,
+   * use 0em and 400. See `src/lib/fonts.ts`.
+   */
+  --display-tracking-offset: 0.015em;
+  --display-weight: 475;
+}
+
+/* ---------- Type styles: phone size first, desktop size from `lg` ---------- */
+
+@utility type-display {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(1.875rem, 1.171rem + 2.865vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: calc(-0.02em + var(--display-tracking-offset));
+}
+
+/* Page titles. The home page uses `type-display` instead. */
+@utility type-page-title {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  letter-spacing: calc(-0.02em + var(--display-tracking-offset));
+
+  @variant lg {
+    font-size: 3.75rem;
+    line-height: 4rem;
+  }
+}
+
+@utility type-heading {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 1.75rem;
+  line-height: 1.11;
+  letter-spacing: calc(-0.03em + var(--display-tracking-offset));
+
+  @variant lg {
+    font-size: 2.625rem;
+  }
+}
+
+/* Smaller display text. Pair with a `text-*` size and a leading. */
+@utility type-title {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: calc(-0.02em + var(--display-tracking-offset));
+}
+
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  letter-spacing: -0.02em;
+
+  @variant lg {
+    font-size: 1rem;
+    line-height: 1.375rem;
+  }
+}
+
+/* Intros under a page title. */
+@utility type-body-lg {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  letter-spacing: -0.02em;
+
+  @variant lg {
+    font-size: 1.125rem;
+  }
+}
+
+/* Small labels on blog topics. */
+@utility type-tag {
+  font-family: var(--font-paper);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+@utility type-label {
+  font-family: var(--font-paper);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+/* ---------- 6px dash, 2px gap lines, drawn in the current colour ---------- */
+
+@utility dash-y {
+  width: 1px;
+  background: repeating-linear-gradient(
+    to bottom,
+    currentColor 0 6px,
+    transparent 6px 8px
+  );
+}
+
+@utility dash-x {
+  height: 1px;
+  background: repeating-linear-gradient(
+    to right,
+    currentColor 0 6px,
+    transparent 6px 8px
+  );
+}
+
+/*
+ * Dashes fitted to the line, so it starts and ends on half a dash. Set
+ * `--dash-period` to the line's length divided by the number of dashes.
+ */
+@utility dash-y-fit {
+  --dash-half: calc(var(--dash-length) / 2);
+  width: 1px;
+  background: linear-gradient(
+      to bottom,
+      currentColor var(--dash-half),
+      transparent 0 calc(var(--dash-period) - var(--dash-half)),
+      currentColor 0
+    )
+    0 0 / 1px var(--dash-period);
+}
+
+@utility dash-x-fit {
+  --dash-half: calc(var(--dash-length) / 2);
+  height: 1px;
+  background: linear-gradient(
+      to right,
+      currentColor var(--dash-half),
+      transparent 0 calc(var(--dash-period) - var(--dash-half)),
+      currentColor 0
+    )
+    0 0 / var(--dash-period) 1px;
+}
+
+/* Grows a small control's tap area without changing how it looks. */
+@utility tap-area {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -8px 0;
+  }
+}
+
+@layer base {
+  body {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lilac);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

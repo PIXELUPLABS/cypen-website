@@ -1,0 +1,128 @@
+import Link from "next/link";
+import type { ComponentProps, ReactNode } from "react";
+import { DotsIcon } from "./icons";
+
+const accents = {
+  lilac: "text-lilac",
+  orange: "text-orange",
+  green: "text-green",
+} as const;
+
+/** `responsive` is the small size on phones and the large one from `lg`. */
+const labelSizes = {
+  sm: "px-2 py-1 text-sm",
+  lg: "px-2.5 py-[5px] text-base",
+  responsive:
+    "px-2 py-1 text-sm max-[345px]:px-1 max-[345px]:text-[13px] lg:px-2.5 lg:py-[5px] lg:text-base",
+} as const;
+
+const iconSizes = {
+  sm: "size-5",
+  lg: "size-[22.857px]",
+  responsive: "size-5 lg:size-[22.857px]",
+} as const;
+
+type ButtonStyle = {
+  variant?: "primary" | "secondary";
+  size?: keyof typeof labelSizes;
+  /** Dot colour of the secondary button. */
+  accent?: keyof typeof accents;
+};
+
+const shell =
+  "tap-area inline-flex w-fit shrink-0 items-center gap-0.5 rounded-[2px] p-0.5 transition-[filter,opacity] duration-200 hover:brightness-115 disabled:opacity-60 disabled:hover:brightness-100";
+
+const shellVariants = {
+  primary: "bg-lilac",
+  secondary: "bg-control-border",
+} as const;
+
+function ButtonContent({
+  variant = "primary",
+  size = "sm",
+  accent = "lilac",
+  children,
+}: ButtonStyle & { children: ReactNode }) {
+  const isPrimary = variant === "primary";
+
+  return (
+    <>
+      <span
+        className={`font-paper leading-[1.2] font-semibold tracking-[-0.02em] whitespace-nowrap uppercase ${labelSizes[size]} ${
+          isPrimary ? "bg-violet text-white" : "bg-control text-white/90"
+        }`}
+      >
+        {children}
+      </span>
+      <DotsIcon
+        className={`${iconSizes[size]} ${isPrimary ? "text-violet" : accents[accent]}`}
+      />
+    </>
+  );
+}
+
+type ButtonProps = ComponentProps<"button"> & ButtonStyle;
+
+export function Button({
+  variant = "primary",
+  size,
+  accent,
+  type = "button",
+  className = "",
+  children,
+  ...props
+}: ButtonProps) {
+  return (
+    <button
+      type={type}
+      className={`${shell} ${shellVariants[variant]} ${className}`}
+      {...props}
+    >
+      <ButtonContent variant={variant} size={size} accent={accent}>
+        {children}
+      </ButtonContent>
+    </button>
+  );
+}
+
+type ButtonLinkProps = Omit<ComponentProps<typeof Link>, "children"> &
+  ButtonStyle & { children: ReactNode };
+
+export function ButtonLink({
+  variant = "primary",
+  size,
+  accent,
+  className = "",
+  children,
+  ...props
+}: ButtonLinkProps) {
+  return (
+    <Link
+      prefetch={false}
+      className={`${shell} ${shellVariants[variant]} ${className}`}
+      {...props}
+    >
+      <ButtonContent variant={variant} size={size} accent={accent}>
+        {children}
+      </ButtonContent>
+    </Link>
+  );
+}
+
+/** Text with the dots icon and no box, e.g. "View all blogs". */
+export function TextLink({
+  className = "",
+  children,
+  ...props
+}: Omit<ComponentProps<typeof Link>, "children"> & { children: ReactNode }) {
+  return (
+    <Link
+      prefetch={false}
+      className={`tap-area inline-flex w-fit items-center gap-1.5 py-1.5 font-paper text-sm leading-[1.2] font-semibold tracking-[-0.02em] text-white/70 uppercase transition-colors hover:text-white ${className}`}
+      {...props}
+    >
+      {children}
+      <DotsIcon className="size-5" />
+    </Link>
+  );
+}

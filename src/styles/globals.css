@@ -4,6 +4,9 @@
 @custom-variant short (@media (max-height: 880px));
 @custom-variant landscape-phone (@media (max-height: 500px));
 
+/* Windows clearly taller than wide, like phones and upright tablets. */
+@custom-variant upright (@media (max-aspect-ratio: 6/7));
+
 /*
  * Design tokens, taken from the Figma file. Change values here, not in
  * components. White and black at reduced opacity use Tailwind's own

@@ -11,5 +11,4 @@ export const siteConfig = {
   locale: "en_US",
   lang: "en",
   themeColor: "#141414",
-  foregroundColor: "#ffffff",
 } as const;

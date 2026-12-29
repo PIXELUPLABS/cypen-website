@@ -6,6 +6,7 @@ export const fieldLabels: Record<FieldName, string> = {
   companyName: "Company name",
   jobTitle: "Job title",
   email: "Business email",
+  partnerType: "Partner subtype",
   country: "Country",
   phone: "Phone",
   domains: "Share the domains you’d like assessed",
@@ -20,17 +21,18 @@ export const textFields = [
   { name: "email", autoComplete: "email", type: "email" },
 ] as const;
 
-const contactFields: FieldName[] = [
-  ...textFields.map(({ name }) => name),
-  "country",
-  "phone",
-];
+const textFieldNames: FieldName[] = textFields.map(({ name }) => name);
+const contactFields: FieldName[] = [...textFieldNames, "country", "phone"];
 
 /** What each page asks for, in the order the fields are shown. */
 export const requestFields: Record<RequestSource, FieldName[]> = {
   demo: contactFields,
   "attack-surface-assessment": [...contactFields, "domains"],
+  partners: [...textFieldNames, "partnerType", "country", "phone"],
 };
+
+/** The first one is chosen to begin with. */
+export const partnerTypes = ["Reseller", "Service provider"];
 
 export const countries = [
   "Australia",

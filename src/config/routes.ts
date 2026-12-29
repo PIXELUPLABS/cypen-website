@@ -18,7 +18,7 @@ export const routes = {
   bookDemo: "/demo",
   blog: "/blog",
   about: "/about",
-  partners: planned("/partners"),
+  partners: "/partners",
   privacyPolicy: planned("/privacy-policy"),
   terms: planned("/terms-and-conditions"),
 } as const satisfies Record<string, Route>;

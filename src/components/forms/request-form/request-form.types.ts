@@ -4,12 +4,13 @@ export type FieldName =
   | "companyName"
   | "jobTitle"
   | "email"
+  | "partnerType"
   | "country"
   | "phone"
   | "domains";
 
 /** The page the form is on. It decides which fields are asked for. */
-export type RequestSource = "demo" | "attack-surface-assessment";
+export type RequestSource = "demo" | "attack-surface-assessment" | "partners";
 
 /**
  * `boxed` fields are plain boxes. `lined` ones have a line along the bottom,

@@ -1,5 +1,10 @@
 import { isEmail, isPersonalEmail } from "@/lib/email";
-import { countries, fieldLabels, requestFields } from "./request-form.content";
+import {
+  countries,
+  fieldLabels,
+  partnerTypes,
+  requestFields,
+} from "./request-form.content";
 import type {
   FieldName,
   FormErrors,
@@ -7,9 +12,10 @@ import type {
   RequestSource,
 } from "./request-form.types";
 
-export const emptyValues = Object.fromEntries(
-  Object.keys(fieldLabels).map((name) => [name, ""]),
-) as FormValues;
+export const emptyValues = {
+  ...Object.fromEntries(Object.keys(fieldLabels).map((name) => [name, ""])),
+  partnerType: partnerTypes[0],
+} as FormValues;
 
 export const getMaxLength = (name: FieldName) =>
   name === "domains" ? 2000 : 254;
@@ -17,6 +23,9 @@ export const getMaxLength = (name: FieldName) =>
 function validateField(name: FieldName, value: string) {
   if (name === "country") {
     return countries.includes(value) ? undefined : "Select your country";
+  }
+  if (name === "partnerType") {
+    return partnerTypes.includes(value) ? undefined : "Select a partner type";
   }
   if (name === "domains") {
     // Anything with a name, a dot and an ending, e.g. "acme.com".

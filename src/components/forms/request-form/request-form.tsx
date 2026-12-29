@@ -6,11 +6,13 @@ import { FieldMessage } from "./field";
 import {
   countries,
   fieldLabels,
+  partnerTypes,
   requestFields,
   textFields,
 } from "./request-form.content";
 import type { FieldLook, FieldName, RequestSource } from "./request-form.types";
 import { getMaxLength } from "./request-form.utils";
+import { RadioField } from "./radio-field";
 import { RequestSent } from "./request-sent";
 import { SelectField } from "./select-field";
 import { TextAreaField, TextField } from "./text-field";
@@ -18,8 +20,8 @@ import { useRequestForm } from "./use-request-form";
 
 const looks = {
   boxed: {
-    fields: "gap-[13px]",
-    row: "gap-[13px] md:gap-10 lg:min-h-[100px]",
+    fields: "gap-(--field-gap,13px)",
+    row: "gap-(--field-gap,13px) md:gap-10 lg:min-h-[100px]",
     button: "mt-10",
   },
   lined: {
@@ -41,7 +43,10 @@ type RequestFormProps = {
   sentClassName: string;
 };
 
-/** Asks for contact details, and more on some pages. See `requestFields`. */
+/**
+ * Asks for contact details, and more on some pages. See `requestFields`.
+ * Set `--field-gap` to change the space between `boxed` fields.
+ */
 export function RequestForm({
   source,
   look,
@@ -93,6 +98,8 @@ export function RequestForm({
     <form
       action={form.formAction}
       onSubmit={form.onSubmit}
+      // Keeps the chosen radio button when sending fails.
+      onReset={(event) => event.preventDefault()}
       noValidate
       aria-labelledby={labelledBy}
     >
@@ -102,6 +109,14 @@ export function RequestForm({
         {textFields.map(({ name, ...props }) => (
           <TextField key={name} {...getTextFieldProps(name)} {...props} />
         ))}
+        {requestFields[source].includes("partnerType") && (
+          <RadioField
+            {...getFieldProps("partnerType")}
+            options={partnerTypes}
+            isLocked={form.isPending}
+            onChange={(value) => form.setValue("partnerType", value)}
+          />
+        )}
         <div className={`grid md:grid-cols-2 ${looks[look].row}`}>
           <SelectField
             {...getFieldProps("country")}

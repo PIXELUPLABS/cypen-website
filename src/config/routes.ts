@@ -12,7 +12,7 @@ export const routes = {
   howCypenWorks: "/platform",
   safetyAndControl: "/platform#safety",
   integrations: "/platform#integrations",
-  validateExposure: planned("/cve-exposure-assessment"),
+  validateExposure: "/cve-exposure-assessment",
   mapAttackSurface: "/attack-surface-assessment",
   sampleReport: "/report",
   bookDemo: "/demo",

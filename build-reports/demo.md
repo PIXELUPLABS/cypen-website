@@ -16,7 +16,7 @@
 ## Open items
 
 - `DEMO_WEBHOOK_URL` must be set before requests arrive anywhere. Until then the form shows "Couldn't send".
-- The country list has the five countries in the design. Visitors from anywhere else cannot complete the form. Add more in `src/modules/demo/demo.content.ts`.
+- The country list has the five countries in the design. Visitors from anywhere else cannot complete the form. Add more in `src/components/forms/request-form/request-form.content.ts`.
 - The Privacy Policy link leads to a page that is not built yet.
 - Colour contrast: the 40% white field labels fall below the accessibility minimum, as designed.
 - Inter Tight stands in for TWK Lausanne.

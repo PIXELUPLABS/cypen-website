@@ -2,10 +2,14 @@
 
 import { useEffect, useRef } from "react";
 
-type DemoSentProps = { firstName: string; email: string };
+type RequestSentProps = {
+  firstName: string;
+  email: string;
+  nextStep: string;
+};
 
 /** Takes the place of the form once the request is sent. */
-export function DemoSent({ firstName, email }: DemoSentProps) {
+export function RequestSent({ firstName, email, nextStep }: RequestSentProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   // The button that had the focus is gone, and may have been far down.
@@ -26,7 +30,7 @@ export function DemoSent({ firstName, email }: DemoSentProps) {
         Thanks, {firstName}. We’ll be in touch.
       </h2>
       <p className="leading-6 text-white/60 lg:text-lg lg:leading-7">
-        We’ll email {email} within one business day to set up your demo.
+        We’ll email {email} within one business day {nextStep}.
       </p>
     </div>
   );

@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { RequestForm } from "@/components/forms/request-form";
 import { Container } from "@/components/ui/container";
 import { routes } from "@/config/routes";
-import { DemoForm } from "./components/demo-form";
 import { demoContent } from "./demo.content";
 
 export function DemoPage() {
@@ -21,7 +21,22 @@ export function DemoPage() {
           {title[0]} <br />
           {title[1]}
         </h1>
-        <DemoForm className="mt-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-[5px]" />
+        <div className="relative mt-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-[5px] lg:pl-[13px]">
+          <div
+            aria-hidden="true"
+            className="absolute top-[3px] bottom-0 left-0 dash-y-fit text-white/25 [--dash-length:6.03px] [--dash-period:8.04px] max-lg:hidden"
+          />
+          <div className="max-w-[594px]">
+            <RequestForm
+              source="demo"
+              look="boxed"
+              submitLabel="Get demo"
+              nextStep="to set up your demo"
+              labelledBy="demo-title"
+              sentClassName="lg:min-h-[598px]"
+            />
+          </div>
+        </div>
         <p className="mt-6 type-body text-white/60 max-lg:max-w-[594px] lg:mt-[338px] lg:text-lg lg:leading-[23px]">
           {privacy}{" "}
           <Link

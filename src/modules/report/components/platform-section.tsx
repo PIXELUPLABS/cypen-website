@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { TickIcon } from "@/components/ui/icons";
 import { platformContent } from "../report.content";
 
 export function PlatformSection() {
@@ -48,14 +49,7 @@ export function PlatformSection() {
                 key={feature}
                 className="flex items-center gap-2 border border-white/10 bg-control p-2 text-sm leading-[18px] tracking-[-0.02em] text-white/85"
               >
-                <svg
-                  viewBox="0 0 16 16"
-                  fill="currentColor"
-                  aria-hidden="true"
-                  className="size-4 shrink-0 text-green"
-                >
-                  <path d="m6.66 10.1 6.13-6.12.94.94-7.07 7.07-4.24-4.24.94-.95 3.3 3.3Z" />
-                </svg>
+                <TickIcon className="size-4 shrink-0 text-green" />
                 {feature}
               </li>
             ))}

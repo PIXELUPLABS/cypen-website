@@ -1,0 +1,45 @@
+import { isEmail, isPersonalEmail } from "@/lib/email";
+import { countries, fieldLabels, requestFields } from "./request-form.content";
+import type {
+  FieldName,
+  FormErrors,
+  FormValues,
+  RequestSource,
+} from "./request-form.types";
+
+export const emptyValues = Object.fromEntries(
+  Object.keys(fieldLabels).map((name) => [name, ""]),
+) as FormValues;
+
+export const getMaxLength = (name: FieldName) =>
+  name === "domains" ? 2000 : 254;
+
+function validateField(name: FieldName, value: string) {
+  if (name === "country") {
+    return countries.includes(value) ? undefined : "Select your country";
+  }
+  if (name === "domains") {
+    // Anything with a name, a dot and an ending, e.g. "acme.com".
+    return /[^\s.]\.[^\s.]{2}/.test(value)
+      ? undefined
+      : "Enter at least one domain";
+  }
+  if (!value) return `${fieldLabels[name]} is required`;
+  if (name === "email") {
+    if (!isEmail(value)) return "Enter a valid business email";
+    if (isPersonalEmail(value)) return "Use your business email";
+  }
+}
+
+/** Returns a message for each field that needs fixing. */
+export function validateRequest(
+  source: RequestSource,
+  values: FormValues,
+): FormErrors {
+  const errors: FormErrors = {};
+  for (const name of requestFields[source]) {
+    const error = validateField(name, values[name].trim());
+    if (error) errors[name] = error;
+  }
+  return errors;
+}

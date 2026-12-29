@@ -2,7 +2,14 @@ import type { MetadataRoute, Route } from "next";
 import { siteConfig } from "@/config/site";
 
 /** Add every public, indexable page here. */
-const routes: Route[] = ["/", "/about", "/blog", "/demo", "/report"];
+const routes: Route[] = [
+  "/",
+  "/about",
+  "/attack-surface-assessment",
+  "/blog",
+  "/demo",
+  "/report",
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({

@@ -13,7 +13,7 @@ export const routes = {
   safetyAndControl: planned("/platform#safety"),
   integrations: planned("/platform#integrations"),
   validateExposure: planned("/cve-exposure-assessment"),
-  mapAttackSurface: planned("/attack-surface-assessment"),
+  mapAttackSurface: "/attack-surface-assessment",
   sampleReport: "/report",
   bookDemo: "/demo",
   blog: "/blog",

@@ -1,13 +1,15 @@
 "use client";
 
 import { ChevronDownIcon } from "@/components/ui/icons";
-import { useSelect } from "../hooks/use-select";
-import { controlStyles, Field } from "./field";
+import { useSelect } from "./use-select";
+import { Field, getControlStyles } from "./field";
+import type { FieldLook } from "./request-form.types";
 
 type SelectFieldProps = {
   id: string;
   name: string;
   label: string;
+  look: FieldLook;
   options: readonly string[];
   value: string;
   onChange: (value: string) => void;
@@ -22,6 +24,7 @@ export function SelectField({
   id,
   name,
   label,
+  look,
   options,
   value,
   onChange,
@@ -42,7 +45,13 @@ export function SelectField({
   } = useSelect({ options, value, onChange, isLocked });
 
   return (
-    <Field id={id} label={label} error={error} className={className}>
+    <Field
+      id={id}
+      label={label}
+      look={look}
+      error={error}
+      className={className}
+    >
       <input type="hidden" name={name} value={value} />
       <button
         id={id}
@@ -60,12 +69,16 @@ export function SelectField({
         onClick={onClick}
         onKeyDown={onKeyDown}
         onBlur={close}
-        className={`${controlStyles} flex items-center gap-2 focus-visible:not-aria-invalid:border-lilac aria-expanded:border-lilac aria-expanded:bg-control`}
+        className={`${getControlStyles(look)} flex items-center gap-2 focus-visible:not-aria-invalid:border-lilac aria-expanded:border-lilac aria-expanded:bg-control`}
       >
         {value || (
           <span aria-hidden="true" className="flex gap-2 uppercase">
             <span className="text-white/40">{"{"}</span>
-            <span className="text-white/80">{label}</span>
+            <span
+              className={look === "lined" ? "text-white/60" : "text-white/80"}
+            >
+              {label}
+            </span>
             <span className="text-white/50">{"}"}</span>
           </span>
         )}

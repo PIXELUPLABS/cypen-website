@@ -70,6 +70,15 @@ export function CheckIcon(props: IconProps) {
   );
 }
 
+/** A bolder check, for lists. */
+export function TickIcon(props: IconProps) {
+  return (
+    <Icon viewBox="0 0 16 16" {...props}>
+      <path d="m6.66 10.1 6.13-6.12.94.94-7.07 7.07-4.24-4.24.94-.95 3.3 3.3Z" />
+    </Icon>
+  );
+}
+
 export function ChevronDownIcon(props: IconProps) {
   return (
     <Icon viewBox="0 0 12 12" fill="none" stroke="currentColor" {...props}>

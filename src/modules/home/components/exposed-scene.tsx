@@ -235,7 +235,7 @@ export function ExposedScene({
       role="img"
       aria-label={alt}
       // The part of the Figma scene that holds the drawing: 725 × 512 from 195, 36.
-      className={`relative aspect-[725/512] w-full max-w-[725px] ${className}`}
+      className={`relative aspect-[725/512] w-full ${className}`}
     >
       {isLoaded && (
         <div className="absolute top-[-7.03%] left-[-26.9%] h-[112.18%] w-[148.07%]">

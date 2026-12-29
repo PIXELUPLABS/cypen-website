@@ -28,11 +28,8 @@ export function NavTileLink({
       onClick={onNavigate}
       onPointerEnter={onActivate}
       onFocus={onActivate}
-      className={`relative flex h-[102px] w-[184px] items-end gap-2 p-4 pr-[17px] transition-colors duration-150 ease-out focus-visible:-outline-offset-2 xl:w-[208px] ${isActive ? "bg-violet-surface" : "bg-panel"}`}
+      className="relative flex h-[102px] w-(--tile) items-end gap-2 p-4 pr-[17px] focus-visible:-outline-offset-2"
     >
-      <span
-        className={`absolute inset-x-0 top-0 h-0.5 bg-lilac ${shownWhenActive}`}
-      />
       <span className="absolute inset-y-0 right-0 dash-y-fit text-white/20 [--dash-length:5.9px] [--dash-period:calc(102px/13)]" />
       <Image
         src={`/icons/nav/${tile.icon}.svg`}

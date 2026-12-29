@@ -53,7 +53,8 @@ function SlideMarks({ current }: { current: number }) {
 
 /**
  * The Figma storyboard "Problem Section Illustration": the attack surface
- * grows, a critical CVE drops, and the scanner buries the team in maybes.
+ * grows, a critical CVE drops, and the scanner buries the team in maybes. It
+ * plays by itself.
  */
 export function AttackSurfaceCard({
   slides,
@@ -62,10 +63,7 @@ export function AttackSurfaceCard({
   isPlaying,
 }: AttackSurfaceCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const step = useTimeline(cardRef, CARD_MOMENTS, {
-    isEnabled: isPlaying,
-    keepsPaceWhenReduced: true,
-  });
+  const step = useTimeline(cardRef, CARD_MOMENTS, isPlaying);
   const current = getSlide(step);
 
   return (

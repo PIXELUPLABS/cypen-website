@@ -10,6 +10,7 @@
 - Everything below the featured title on phones sits about 5px higher than the frame because of that line height.
 - "Partners" stays in the navbar for consistency; the blog frame leaves it out.
 - The topic buttons filter the articles. Figma shows the buttons but no filtered state.
+- Archive row hover: one highlight opens from the left, then slides from row to row in 0.4s. The motion is not in the design.
 - Archive covers for the lilac and green rows are crops of existing art. Figma draws only the orange one.
 - The archive cover shows from 1280px up; below that there is no room beside the title.
 - Planned page URLs in `src/config/routes.ts` now follow the token sheet.

@@ -1,7 +1,8 @@
 import { TextLink } from "@/components/ui/button";
 import { blogPostRoute } from "@/config/routes";
 import type { ArchivedPost } from "../blog.types";
-import { ArchiveRow, archiveColumns } from "./archive-row";
+import { ArchiveList } from "./archive-list";
+import { archiveColumns } from "./archive-row";
 
 const line =
   "dash-x-fit flex-1 text-white/25 [--dash-length:6px] [--dash-period:8px]";
@@ -32,11 +33,7 @@ export function ArchiveSection({ posts, className }: ArchiveSectionProps) {
         <span>Topic</span>
         <span>Article</span>
       </div>
-      <ul className="max-lg:mt-6">
-        {posts.map((post) => (
-          <ArchiveRow key={post.slug} post={post} />
-        ))}
-      </ul>
+      <ArchiveList posts={posts} />
       <TextLink
         href={blogPostRoute("archive")}
         className="mt-6 lg:mx-auto lg:mt-12 lg:flex"

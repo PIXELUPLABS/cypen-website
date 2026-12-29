@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { useHalftoneGlow } from "../hooks/use-halftone-glow";
 import { useStoryScroll } from "../hooks/use-story-scroll";
 import styles from "./founder-card.module.css";
 import { FounderStory } from "./founder-story";
@@ -21,6 +22,8 @@ export function FounderCard({
   const trackRef = useRef<HTMLDivElement>(null);
   const windowRef = useRef<HTMLDivElement>(null);
   const storyRef = useRef<HTMLDivElement>(null);
+  const glowRef = useRef<HTMLCanvasElement>(null);
+  useHalftoneGlow(glowRef);
   useStoryScroll(trackRef, windowRef, storyRef);
 
   return (
@@ -70,6 +73,12 @@ export function FounderCard({
               height={1464}
               unoptimized
               className={`absolute left-0 h-[732px] w-full object-cover object-[60.5%_0] max-lg:hidden ${styles.portrait}`}
+            />
+            {/* `lighten` leaves the paper alone, so only he lights up. */}
+            <canvas
+              ref={glowRef}
+              aria-hidden="true"
+              className={`pointer-events-none absolute left-0 h-[732px] w-full text-lilac mix-blend-lighten max-lg:hidden ${styles.portrait}`}
             />
 
             <Eyebrow

@@ -9,6 +9,7 @@
 - The desktop frame shows only the start of the story. The rest of the text comes from the mobile frame.
 - On phones the whole story is readable at once and only the highlights animate. With reduced motion or no JavaScript, desktop shows it all too.
 - Figma draws the portrait and artwork with live shader effects. They are exported as images, because those effects need browser features that are not widely supported.
+- Moving the mouse over the founder card lights up small lilac marks on the portrait, which fade behind it. Not in the design. Off on touch screens and with reduced motion.
 - The portrait is served without resizing or compression, which would blur its dots.
 - The mission card and founder card share the same left edge. They are about 3px apart in the frame.
 - The planet behind the demo form is now shared with the homepage FAQ (`src/components/ui/ascii-planet.tsx`).

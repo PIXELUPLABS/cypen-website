@@ -2,11 +2,12 @@ import Image from "next/image";
 import { CrossDotsIcon } from "@/components/ui/icons";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { testimonialContent } from "../home.content";
+import { TestimonialQuotes } from "./testimonial-quotes";
 
 const ACCENT = "/images/home/testimonial-accent.webp";
 
 export function TestimonialSection() {
-  const { eyebrow, quote, author } = testimonialContent;
+  const { eyebrow, items } = testimonialContent;
 
   return (
     <section
@@ -51,7 +52,7 @@ export function TestimonialSection() {
           {eyebrow}
         </Eyebrow>
 
-        <figure className="relative mt-6 flex min-h-[307px] flex-col justify-between gap-6 overflow-clip bg-panel p-6 lg:absolute lg:top-[123px] lg:right-1.5 lg:left-[29.13%] lg:mt-0 lg:h-[445px] lg:bg-panel-raised lg:px-[18px] lg:pt-[168px] lg:pb-[18px]">
+        <TestimonialQuotes items={items}>
           <div aria-hidden="true" className="absolute inset-0 max-lg:hidden">
             <Image
               src={ACCENT}
@@ -79,23 +80,7 @@ export function TestimonialSection() {
             </svg>
             <CrossDotsIcon className="absolute right-[5px] bottom-2 h-[9px] text-white/60" />
           </div>
-          <blockquote className="relative max-w-[718px] text-lg leading-7 tracking-[-0.01em] text-white/80 max-md:max-w-[294px] lg:text-2xl lg:leading-[31px]">
-            <p>{quote}</p>
-          </blockquote>
-          <figcaption className="relative font-paper text-xs tracking-[-0.02em] text-white/40 uppercase lg:text-lg lg:leading-[22px]">
-            {author}
-          </figcaption>
-        </figure>
-
-        {/* Shows the position in the design. It becomes a control once there is more than one quote. */}
-        <div
-          aria-hidden="true"
-          className="mt-6 flex gap-1.5 lg:absolute lg:top-[600px] lg:left-[29.13%] lg:mt-0"
-        >
-          <span className="h-[7px] w-[49.6px] bg-rust" />
-          <span className="h-[7px] w-[21px] bg-[#2d2d2d]" />
-          <span className="h-[7px] w-[21px] bg-[#2d2d2d]" />
-        </div>
+        </TestimonialQuotes>
       </div>
     </section>
   );

@@ -6,17 +6,19 @@ type AutoAdvanceOptions = {
   /** The item shown now. The time starts over whenever it changes. */
   current: number;
   onAdvance: () => void;
+  /** Also runs below `lg`. Only for changes that keep the page's height. */
+  runsOnPhones?: boolean;
 };
 
 /**
  * Moves on by itself while the element is on screen. Waits while the pointer
  * or keyboard focus is inside, so nothing changes as someone reads or clicks.
- * Off below `lg`, where a change would push the page around, and for visitors
- * who prefer reduced motion.
+ * Off for visitors who prefer reduced motion and, unless `runsOnPhones`, below
+ * `lg`, where a change could push the page around.
  */
 export function useAutoAdvance(
   ref: RefObject<HTMLElement | null>,
-  { interval, current, onAdvance }: AutoAdvanceOptions,
+  { interval, current, onAdvance, runsOnPhones = false }: AutoAdvanceOptions,
 ) {
   const advance = useEffectEvent(onAdvance);
 
@@ -25,7 +27,7 @@ export function useAutoAdvance(
     if (!element) return;
 
     const allowed = window.matchMedia(
-      "(min-width: 64rem) and (prefers-reduced-motion: no-preference)",
+      `${runsOnPhones ? "" : "(min-width: 64rem) and "}(prefers-reduced-motion: no-preference)`,
     );
     let timer: ReturnType<typeof setTimeout> | undefined;
     let isOnScreen = false;
@@ -81,5 +83,5 @@ export function useAutoAdvance(
       observer.disconnect();
       events.abort();
     };
-  }, [ref, interval, current]);
+  }, [ref, interval, current, runsOnPhones]);
 }

@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Laptops with little room, and phones held sideways. */
+@custom-variant short (@media (max-height: 880px));
+@custom-variant landscape-phone (@media (max-height: 500px));
+
 /*
  * Design tokens, taken from the Figma file. Change values here, not in
  * components. White and black at reduced opacity use Tailwind's own
@@ -55,6 +59,8 @@
   --color-dots: #44444d;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Starts gently, for hovers that would look sudden with `ease-out`. */
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
   /* Starts and ends slowly, for things that travel a long way. */
   --ease-glide: cubic-bezier(0.5, 0, 0.15, 1);
 

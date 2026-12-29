@@ -75,7 +75,7 @@ export function ReportTabs({ active, panelId, onSelect }: ReportTabsProps) {
               aria-controls={panelId}
               tabIndex={isSelected ? 0 : -1}
               onClick={() => onSelect(index)}
-              className="group relative isolate h-46 w-[145px] shrink-0 text-left focus-visible:-outline-offset-2"
+              className="group relative isolate h-46 w-[145px] shrink-0 text-left focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-lilac/60"
             >
               <span
                 className={`absolute inset-0 -z-10 border-t-2 border-lilac bg-linear-to-b from-violet/12 to-transparent transition-opacity duration-400 ease-out ${isSelected ? "" : "opacity-0"}`}

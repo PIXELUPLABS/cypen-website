@@ -188,9 +188,24 @@ export const howItWorksContent = {
 
 export const testimonialContent = {
   eyebrow: "Testimonial",
-  quote:
-    "Cypen found a critical in our website and safely exploited. Our pentest firm had already shared the software was out of date, but they said it couldn't be abused. Cypen gave us the evidence to move it up the list.",
-  author: "Head of Cyber Security, Healthcare",
+  items: [
+    {
+      quote:
+        "Cypen found a critical in our website and safely exploited. Our pentest firm had already shared the software was out of date, but they said it couldn't be abused. Cypen gave us the evidence to move it up the list.",
+      author: "Head of Cyber Security, Healthcare",
+    },
+    // TODO: demo copy. Replace these two with real testimonials before launch.
+    {
+      quote:
+        "We used to spend days working out which alerts mattered. Cypen shows us what can really be exploited, with the proof attached, so the team starts with the right fix.",
+      author: "IT Director, Healthcare",
+    },
+    {
+      quote:
+        "When a new vulnerability makes the news, our board wants an answer the same day. Now we can show them what was tested, when, and what the result was.",
+      author: "Chief Technology Officer, Healthcare",
+    },
+  ],
 };
 
 export const faqContent = {

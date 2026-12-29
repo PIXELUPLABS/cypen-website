@@ -17,7 +17,7 @@ Horizontal text positions differ by up to 6px on desktop because the heading fon
 - Type check, lint, formatting and production build pass.
 - No console errors in Chromium or WebKit.
 - No sideways scroll at 320, 393, 768, 1024, 1440 or 1920.
-- Menus, forms, Solution steps and FAQ work. The header menus follow Figma 2219:7600: they open on hover (click or Enter for touch and keyboard), and the first tile is highlighted until another is pointed at.
+- Menus, forms, Solution steps and FAQ work. The header menus follow Figma 2219:7600: they open on hover (click or Enter for touch and keyboard), and the first tile is highlighted until another is pointed at. A menu opens downwards. Moving to another menu glides the same box there, and the highlight glides between tiles.
 - Lighthouse, production build (performance / accessibility / best practices / SEO): desktop 100 / 96 / 100 / 100, mobile 94 / 96 / 100 / 100.
 
 ## Decisions
@@ -26,8 +26,8 @@ Horizontal text positions differ by up to 6px on desktop because the heading fon
 - The dithered artwork is static WebP, not live shaders. All images come from 3x PNG exports and are served as WebP at quality 90.
 - The dithered originals in Figma are at most 1500px wide and the design enlarges them, so close up they show the same pixel edges as Figma.
 - Solution starts on step 01 and advances on scroll, as the Figma note says. The still frame shows step 02.
-- Problem opens with the storyboard "Are we exposed" (Figma 2193:34554). It plays once, when it scrolls into view. The heading keeps the homepage type sizes; the storyboard draws the text larger.
-- After that scene, the attack surface card takes its place and plays the storyboard "Problem Section Illustration" (Figma 2193:37217): seven frames, about 25 seconds, once per page load. The map is one drawing seen by four cameras (`attack-surface-map.tsx`); the scanner report is HTML (`scanner-report.tsx`). Timing is in `attack-surface-card.steps.ts`. On phones the report leaves out the host names, and two map labels that fall outside the crop are hidden.
+- Problem opens with the storyboard "Are we exposed" (Figma 2193:34554). Scrolling tells it, forwards and backwards, while the section stays pinned for 2.2 screens (`use-scroll-moments.ts`). The heading keeps the homepage type sizes; the storyboard draws the text larger.
+- After that scene, the attack surface card takes its place and plays the storyboard "Problem Section Illustration" (Figma 2193:37217): seven frames, about 25 seconds. It plays by itself, and starts over if the visitor scrolls back to the scene and returns. The map is one drawing seen by four cameras (`attack-surface-map.tsx`); the scanner report is HTML (`scanner-report.tsx`). Timing is in `attack-surface-card.steps.ts`. On phones the report leaves out the host names, and two map labels that fall outside the crop are hidden.
 - How it works opens one item at a time: on click or tap only, not on scroll. The screenshot is the same for every item for now.
 - The desktop layout starts at 1024px. Below that the phone layout is used.
 
@@ -38,7 +38,7 @@ Horizontal text positions differ by up to 6px on desktop because the heading fon
 - "ONE LINER" in Solution step 02 is placeholder text from the design.
 - `DEMO_WEBHOOK_URL`. Until it is set, the email forms show an error.
 - The pages the menus and buttons link to are not built, so they lead to the 404 page.
-- Blog posts and the single testimonial are the design's placeholders. The testimonial pager is decorative.
+- Blog posts and the first testimonial are the design's placeholders. The other two testimonials are demo copy and must be replaced before launch. Only the text changes, every 7 seconds; it waits under the pointer, and the bars below the card work too.
 - "Click ⌥+C" in the footer has no behaviour in the design.
 - The design's low-contrast greys fail WCAG contrast and hold accessibility at 96.
 - Menu says "Safety & Control", footer says "Guardrails & Safety", as designed.

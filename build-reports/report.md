@@ -9,6 +9,7 @@
 - The text beside those eight pages is not in the design. Descriptions are each page's own opening line, lists are its headings, and the audience labels come from an early draft.
 - The Executive Summary list differs between the desktop and mobile frames. Both use the desktop list, which matches the numbers on the page.
 - Any tab change is a single 0.4s slide, however far apart the pages are.
+- The icon of the chosen tab lifts with a small spring and its dots light up from left to right, in about 0.7s. Not in the design.
 - The hero button scrolls to the form in the viewer. Its label shrinks on phones narrower than 393px, so it fits the card.
 - The demo section is now shared with About (`src/components/sections/demo-section.tsx`).
 

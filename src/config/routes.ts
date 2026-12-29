@@ -9,9 +9,9 @@ const planned = (path: string) => path as Route;
 
 export const routes = {
   home: "/",
-  howCypenWorks: planned("/platform"),
-  safetyAndControl: planned("/platform#safety"),
-  integrations: planned("/platform#integrations"),
+  howCypenWorks: "/platform",
+  safetyAndControl: "/platform#safety",
+  integrations: "/platform#integrations",
   validateExposure: planned("/cve-exposure-assessment"),
   mapAttackSurface: "/attack-surface-assessment",
   sampleReport: "/report",
@@ -20,6 +20,7 @@ export const routes = {
   about: "/about",
   partners: "/partners",
   privacyPolicy: planned("/privacy-policy"),
+  trustHub: planned("/trust"),
   terms: planned("/terms-and-conditions"),
 } as const satisfies Record<string, Route>;
 

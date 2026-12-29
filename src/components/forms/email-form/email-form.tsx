@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { type ReactNode, useId } from "react";
 import { Button } from "@/components/ui/button";
 import { useEmailForm } from "./use-email-form";
 
@@ -14,6 +14,8 @@ type EmailFormProps = {
   /** Sets the width of the field from `lg`. */
   fieldClassName?: string;
   className?: string;
+  /** A second action, shown beside the button. */
+  children?: ReactNode;
 };
 
 const messageStyles =
@@ -26,15 +28,16 @@ export function EmailForm({
   isStacked = false,
   fieldClassName = "lg:w-[234px]",
   className = "",
+  children,
 }: EmailFormProps) {
   const id = useId();
   const form = useEmailForm();
 
   if (form.isSent) {
-    return (
+    const message = (
       <p
         role="status"
-        className={`flex h-[41px] w-full items-center gap-2.5 border-b border-green pl-1 lg:h-[29px] lg:max-w-[358px] ${className}`}
+        className={`flex h-[41px] w-full items-center gap-2.5 border-b border-green pl-1 lg:h-[29px] lg:max-w-[358px] ${children ? "lg:w-[358px]" : className}`}
       >
         <span aria-hidden="true" className="size-1.5 bg-green" />
         <span className="font-paper text-xs leading-4 text-green uppercase">
@@ -44,6 +47,15 @@ export function EmailForm({
           We’ll be in touch soon.
         </span>
       </p>
+    );
+    if (!children) return message;
+    return (
+      <div
+        className={`flex flex-col items-start gap-4 lg:flex-row lg:gap-3.5 ${className}`}
+      >
+        {message}
+        {children}
+      </div>
     );
   }
 
@@ -81,13 +93,16 @@ export function EmailForm({
             </p>
           )}
         </div>
-        <Button
-          type="submit"
-          size={isStacked ? "fit" : "sm"}
-          disabled={form.isPending}
-        >
-          {form.isPending ? "Sending…" : submitLabel}
-        </Button>
+        <div className="flex gap-3 lg:gap-3.5">
+          <Button
+            type="submit"
+            size={isStacked ? "fit" : "sm"}
+            disabled={form.isPending}
+          >
+            {form.isPending ? "Sending…" : submitLabel}
+          </Button>
+          {children}
+        </div>
       </div>
       {form.hasFailed && (
         <p role="alert" className={messageStyles}>

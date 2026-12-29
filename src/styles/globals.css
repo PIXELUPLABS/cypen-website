@@ -65,7 +65,15 @@
   --animate-glimmer: glimmer 12s ease-in-out infinite;
   --animate-tick: tick 480ms linear;
   --animate-crash: crash 320ms ease-out;
+  --animate-fill: fill 6s linear;
   --animate-caret: caret 1060ms step-end infinite;
+
+  /* A timer filling from left to right. */
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+  }
 
   /* The text cursor drawn in empty fields. */
   @keyframes caret {

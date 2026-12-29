@@ -9,6 +9,7 @@ const routes: Route[] = [
   "/blog",
   "/demo",
   "/partners",
+  "/platform",
   "/report",
 ];
 

@@ -4,6 +4,7 @@ import { Artwork } from "@/components/ui/artwork";
 import { useEffect, useRef } from "react";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { PlusIcon } from "@/components/ui/icons";
+import { isMac, useIsMac } from "@/lib/use-is-mac";
 import { createJumpGame } from "./jump-game";
 
 const crosses = [
@@ -21,14 +22,31 @@ const blocks = [
 const tones =
   "[--tone:var(--color-green)] data-[tone=lilac]:[--tone:var(--color-lilac)] data-[tone=orange]:[--tone:var(--color-orange)] data-[tone=lilac]:[&>img]:filter-[hue-rotate(165deg)_brightness(1.5)] data-[tone=orange]:[&>img]:filter-[hue-rotate(-85deg)_brightness(1.6)]";
 
+/** Option+C on a Mac, Control+C elsewhere, unless it is meant for typing or copying. */
+function isStartShortcut(event: KeyboardEvent) {
+  if (event.repeat || event.metaKey || event.shiftKey) return false;
+  const { target } = event;
+  if (
+    target instanceof HTMLElement &&
+    (target.isContentEditable || target.matches("input, textarea, select"))
+  )
+    return false;
+  // With Option held, the C key types another letter, so look at the key itself.
+  if (isMac()) return event.altKey && !event.ctrlKey && event.code === "KeyC";
+  if (!event.ctrlKey || event.altKey || event.key.toLowerCase() !== "c")
+    return false;
+  return !window.getSelection()?.toString();
+}
+
 /**
- * The strip above the footer links. A click starts a jump game: the label runs
- * and blocks come towards it, faster and in more ways the longer it lasts.
- * Desktop only, like the label.
+ * The strip above the footer links. A click, or the shortcut on the label,
+ * starts a jump game: the label runs and blocks come towards it, faster and in
+ * more ways the longer it lasts. Desktop only, like the label.
  */
 export function FooterGame() {
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const hasOptionKey = useIsMac();
 
   useEffect(() => {
     const root = rootRef.current;
@@ -37,10 +55,11 @@ export function FooterGame() {
 
     const all = (part: string) =>
       Array.from(root.querySelectorAll<HTMLElement>(`[data-part=${part}]`));
+    const [runner] = all("runner");
     const game = createJumpGame({
       root,
       stage: button,
-      runner: all("runner")[0],
+      runner,
       ground: all("ground")[0],
       blocks: all("block"),
       crosses: all("cross"),
@@ -54,16 +73,25 @@ export function FooterGame() {
     const isJumpKey = (event: KeyboardEvent) =>
       event.code === "Space" || event.code === "ArrowUp";
 
-    const onClick = () => {
+    const play = () => {
       hasKeyboard = true;
       if (game.getState() === "playing") return;
       game.press();
-      // On short screens the top of a jump would be out of view.
-      const { top } = button.getBoundingClientRect();
-      if (top < 0) {
+      // The top of a jump, or the ground, can be out of view.
+      const { top, bottom } = button.getBoundingClientRect();
+      const distance = Math.min(top, Math.max(0, bottom - window.innerHeight));
+      if (distance !== 0) {
         const isCalm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        window.scrollBy({ top, behavior: isCalm ? "instant" : "smooth" });
+        window.scrollBy({
+          top: distance,
+          behavior: isCalm ? "instant" : "smooth",
+        });
       }
+    };
+    // The shortcut only works while the visitor can see the label naming it.
+    const isLabelInView = () => {
+      const { top, bottom, height } = runner.getBoundingClientRect();
+      return height > 0 && bottom > 0 && top < window.innerHeight;
     };
     const onPointerDown = (event: PointerEvent) => {
       if (event.target !== button) hasKeyboard = false;
@@ -71,6 +99,15 @@ export function FooterGame() {
         game.press();
     };
     const onKeyDown = (event: KeyboardEvent) => {
+      if (
+        game.getState() !== "playing" &&
+        isStartShortcut(event) &&
+        isLabelInView()
+      ) {
+        event.preventDefault();
+        play();
+        return;
+      }
       if (!hasKeyboard) return;
       if (event.key === "Escape") {
         hasKeyboard = false;
@@ -98,7 +135,7 @@ export function FooterGame() {
     });
 
     observer.observe(button);
-    button.addEventListener("click", onClick);
+    button.addEventListener("click", play);
     window.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("keyup", onKeyUp);
@@ -106,7 +143,7 @@ export function FooterGame() {
     return () => {
       game.reset();
       observer.disconnect();
-      button.removeEventListener("click", onClick);
+      button.removeEventListener("click", play);
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
@@ -155,7 +192,7 @@ export function FooterGame() {
           className="absolute top-[301px] left-[75px] group-data-[state=over]/game:animate-crash"
         >
           <Eyebrow className="group-data-[state=over]/game:[--eye:var(--color-red)] group-data-[state=playing]/game:group-data-[tone=lilac]/game:[--eye:var(--color-lilac-bright)] group-data-[state=playing]/game:group-data-[tone=orange]/game:[--eye:var(--color-orange)] group-data-[state=over]/game:[&_*]:text-red">
-            click ⌥+c
+            {hasOptionKey ? "click ⌥+c" : "click ctrl+c"}
           </Eyebrow>
         </div>
         <div className="absolute inset-y-0 left-0 w-[63.4%] border-2 border-lilac opacity-0 group-data-[state=idle]/game:group-has-focus-visible/game:opacity-100" />
@@ -171,6 +208,7 @@ export function FooterGame() {
         ref={buttonRef}
         type="button"
         aria-label="Play the jump game. Press space to jump."
+        aria-keyshortcuts={hasOptionKey ? "Alt+C" : "Control+C"}
         className="absolute inset-y-0 right-[36.6%] left-[calc(50%-50vw)] z-10 touch-manipulation outline-none"
       />
     </div>

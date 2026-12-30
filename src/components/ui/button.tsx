@@ -34,12 +34,16 @@ type ButtonStyle = {
   accent?: keyof typeof accents;
 };
 
-const shell =
-  "tap-area inline-flex w-fit shrink-0 items-center gap-0.5 rounded-[2px] p-0.5 transition-[filter,opacity] duration-200 hover:brightness-115 disabled:opacity-60 disabled:hover:brightness-100";
+/** With a mouse, only the button itself reacts, not the tap area around it. */
+const target = "tap-area pointer-fine:after:hidden";
+
+const colorFade = "transition-colors duration-200 ease-out";
+
+const shell = `${target} group/button inline-flex w-fit shrink-0 items-center gap-0.5 rounded-[2px] p-0.5 transition-[background-color,opacity] duration-200 ease-out disabled:pointer-events-none disabled:opacity-60`;
 
 const shellVariants = {
-  primary: "bg-lilac",
-  secondary: "bg-control-border",
+  primary: "bg-lilac hover:bg-violet",
+  secondary: "bg-control-border hover:bg-control-border-hover",
 } as const;
 
 function ButtonContent({
@@ -53,14 +57,16 @@ function ButtonContent({
   return (
     <>
       <span
-        className={`font-paper font-semibold tracking-[-0.02em] whitespace-nowrap uppercase ${labelSizes[size]} ${
-          isPrimary ? "bg-violet text-white" : "bg-control text-white/90"
+        className={`font-paper font-semibold tracking-[-0.02em] whitespace-nowrap uppercase ${colorFade} ${labelSizes[size]} ${
+          isPrimary
+            ? "bg-violet text-white group-hover/button:bg-lilac group-hover/button:text-violet"
+            : "bg-control text-white/90 group-hover/button:bg-control-inverse group-hover/button:text-control"
         }`}
       >
         {children}
       </span>
       <DotsIcon
-        className={`${iconSizes[size]} ${isPrimary ? "text-violet" : accents[accent]}`}
+        className={`${colorFade} group-hover/button:text-white ${iconSizes[size]} ${isPrimary ? "text-violet" : accents[accent]}`}
       />
     </>
   );
@@ -123,11 +129,11 @@ export function TextLink({
   return (
     <Link
       prefetch={false}
-      className={`tap-area inline-flex w-fit items-center gap-1.5 py-1.5 font-paper text-sm leading-[1.2] font-semibold tracking-[-0.02em] text-white/70 uppercase transition-colors hover:text-white ${className}`}
+      className={`${target} ${colorFade} group/link inline-flex w-fit items-center gap-1.5 py-1.5 font-paper text-sm leading-[1.2] font-semibold tracking-[-0.02em] text-white/70 uppercase hover:text-white ${className}`}
       {...props}
     >
       {children}
-      <DotsIcon className="size-5" />
+      <DotsIcon className={`size-5 group-hover/link:text-lilac ${colorFade}`} />
     </Link>
   );
 }

@@ -23,6 +23,8 @@
   --color-control: #161616;
   --color-control-hover: #1c1c1c;
   --color-control-border: #3a3a3a;
+  --color-control-border-hover: #6b6b6b;
+  --color-control-inverse: #e6e6e6;
   --color-line: #353535;
   --color-line-nav: #33333c;
   --color-chip-inverse: #202020;

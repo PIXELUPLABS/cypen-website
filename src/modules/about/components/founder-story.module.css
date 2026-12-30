@@ -8,7 +8,8 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: var(--mark-top, 2px) -4px var(--mark-bottom, 2px) -3px;
+  inset: var(--mark-top, 2px) var(--mark-right, -4px) var(--mark-bottom, 2px)
+    var(--mark-left, -3px);
   border-radius: 2px;
   background: var(--mark);
   transform-origin: left;

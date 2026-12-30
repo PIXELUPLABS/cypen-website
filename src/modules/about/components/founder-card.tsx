@@ -83,7 +83,7 @@ export function FounderCard({
 
             <Eyebrow
               tone="light"
-              className="absolute! top-[25px] left-6 lg:top-[33px] lg:left-8"
+              className="absolute! top-[25.3px] left-6 max-lg:w-[163px] max-lg:[--brace-end:3.1px] lg:top-[33px] lg:left-8 max-lg:[&_svg:first-child]:-top-px"
             >
               Founder’s story
             </Eyebrow>
@@ -106,14 +106,22 @@ export function FounderCard({
             >
               Jacob Larsen
             </p>
-            <Image
-              src="/images/about/founder-mobile.webp"
-              alt="Jacob Larsen, founder of Cypen"
-              width={1035}
-              height={960}
-              unoptimized
-              className="ml-auto w-full max-w-[345px] lg:hidden"
-            />
+            {/* One dot is one pixel of the screen, so it is cut, not scaled. */}
+            <picture className="flex justify-end lg:hidden">
+              <source
+                srcSet="/images/about/founder-mobile-2x.webp 2x, /images/about/founder-mobile-3x.webp 3x"
+                width={345}
+                height={320}
+              />
+              <Image
+                src="/images/about/founder-mobile-2x.webp"
+                alt="Jacob Larsen, founder of Cypen"
+                width={345}
+                height={320}
+                unoptimized
+                className="min-[345px]:max-w-none"
+              />
+            </picture>
           </div>
         </Container>
       </div>

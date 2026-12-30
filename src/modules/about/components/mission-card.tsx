@@ -8,10 +8,22 @@ export function MissionCard() {
         src="/images/home/paper-texture.webp"
         alt=""
         fill
-        sizes="(min-width: 1280px) 1217px, (min-width: 1024px) 95vw, 110vw"
+        sizes="(min-width: 1280px) 1217px, (min-width: 768px) 95vw, 1px"
         loading="eager"
-        className="-z-10 object-cover opacity-10 mix-blend-color-burn"
+        className="-z-10 object-cover opacity-10 mix-blend-color-burn max-md:hidden"
       />
+      {/* The white behind it is part of the blend. */}
+      <div className="absolute top-0 left-0 -z-10 w-[768px] bg-white mix-blend-color-burn md:hidden">
+        <Image
+          src="/images/about/mission-paper.webp"
+          alt=""
+          width={1920}
+          height={1100}
+          sizes="(min-width: 768px) 1px, 768px"
+          loading="eager"
+          className="w-full opacity-10"
+        />
+      </div>
       <Image
         src="/images/about/mark.svg"
         alt=""

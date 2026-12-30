@@ -95,7 +95,10 @@ export function Eyebrow({
           {children}
         </span>
         <Brace className="top-[32.42px] left-[2.37px]" />
-        <Brace className="top-[31.66px] right-[2.45px]" isMirrored />
+        <Brace
+          className="top-[31.66px] right-[var(--brace-end,2.45px)]"
+          isMirrored
+        />
       </span>
     </p>
   );

@@ -10,7 +10,11 @@ const columns = [
     title: "lg:max-w-[250px]",
     text: "xl:w-[368px]",
   },
-  { column: "lg:basis-[380px]", title: "max-w-[215px] lg:max-w-[359px]" },
+  {
+    column: "lg:basis-[380px]",
+    icon: "max-lg:-my-px",
+    title: "max-w-[215px] lg:max-w-[359px]",
+  },
   {
     column: "lg:basis-[364px]",
     title: "max-w-[240px] lg:max-w-[342px]",
@@ -25,7 +29,7 @@ export function BeliefsSection() {
       className="overflow-clip bg-panel-raised pt-16 pb-10 lg:py-[120px]"
     >
       <Container className="relative z-10">
-        <h2 id="beliefs-title" className="type-heading">
+        <h2 id="beliefs-title" className="type-heading max-lg:leading-[31px]">
           {beliefsContent.title}
         </h2>
       </Container>
@@ -35,7 +39,7 @@ export function BeliefsSection() {
         width={1572}
         height={800}
         sizes="(min-width: 1024px) 1px, 100vw"
-        className="mt-8 w-full lg:hidden"
+        className="mt-8 aspect-[393/200] w-full lg:hidden"
       />
       <Image
         src="/images/about/belief-art.webp"
@@ -60,7 +64,7 @@ export function BeliefsSection() {
                 width={icon.width}
                 height={47}
                 unoptimized
-                className="h-[47px] w-auto self-start"
+                className={`h-[47px] w-auto self-start ${columns[index].icon ?? ""}`}
               />
               <h3
                 className={`text-xl leading-6 font-medium tracking-[-0.02em] lg:mt-5 lg:text-2xl lg:leading-[34px] ${columns[index].title}`}

@@ -11,7 +11,10 @@ export function InvestorsSection() {
   return (
     <section aria-labelledby="investors-title" className="bg-ink">
       <Container className="py-16 lg:grid lg:grid-cols-[703fr_673fr] lg:items-end lg:pt-[123px] lg:pb-[68px]">
-        <h2 id="investors-title" className="type-heading">
+        <h2
+          id="investors-title"
+          className="type-heading max-lg:leading-[31px] max-lg:tracking-[-0.004em]"
+        >
           {title[0]}
           <br />
           {title[1]}
@@ -21,7 +24,7 @@ export function InvestorsSection() {
         </p>
         {/* Phones and desktop show different versions of the logos. */}
         <ul className="mt-8 flex gap-3 lg:col-start-2 lg:mt-[47px] lg:gap-4">
-          <li className={tile}>
+          <li className={`${tile} max-md:flex-[166]`}>
             <Image
               src="/images/about/purpose-ventures-mobile.webp"
               alt="Purpose Ventures"
@@ -37,7 +40,7 @@ export function InvestorsSection() {
               className="max-lg:hidden"
             />
           </li>
-          <li className={tile}>
+          <li className={`${tile} max-md:flex-[167]`}>
             <Image
               src="/images/about/larsen-ventures-mobile.webp"
               alt="Larsen Ventures"

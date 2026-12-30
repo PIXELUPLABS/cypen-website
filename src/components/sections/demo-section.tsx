@@ -68,14 +68,16 @@ export function DemoSection({ source }: DemoSectionProps) {
           className="-z-10 scale-[1.17] object-cover opacity-10 mix-blend-color-burn max-lg:hidden"
         />
         <AsciiPlanet className="absolute top-[-46.1px] left-[759.5px] -z-10 opacity-45 max-lg:hidden" />
-        <Eyebrow>{eyebrow}</Eyebrow>
+        <Eyebrow className="max-lg:w-[50.1px] max-lg:[--brace-end:0px]">
+          {eyebrow}
+        </Eyebrow>
         <h2
           id="demo-title"
-          className="mt-5 max-w-[760px] type-page-title text-[32px] leading-[1.11] text-display lg:mt-[22px] lg:text-[60px] lg:leading-[1.1]"
+          className="mt-5 max-w-[760px] type-page-title text-[32px] leading-[1.11] text-display max-lg:leading-[36px] lg:mt-[22px] lg:text-[60px] lg:leading-[1.1]"
         >
           {title}
         </h2>
-        <p className="mt-5 max-w-[666px] leading-6 text-white/40 lg:mt-3.5 lg:text-lg lg:leading-[1.35]">
+        <p className="relative mt-5 max-w-[666px] leading-6 text-white/40 max-lg:top-px lg:mt-3.5 lg:text-lg lg:leading-[1.35]">
           <span className="text-white">{lead}</span> {text}
         </p>
         <EmailForm

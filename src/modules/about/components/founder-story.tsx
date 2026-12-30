@@ -39,7 +39,7 @@ export function FounderStory() {
         Why I started{" "}
         <Mark
           tone="lilac"
-          className="text-violet [--mark-bottom:3px] [--mark-top:5.6px]"
+          className="text-violet [--mark-bottom:3px] [--mark-top:5.6px] max-lg:[--mark-bottom:2.7px] max-lg:[--mark-top:6px]"
         >
           Cypen
         </Mark>
@@ -56,7 +56,10 @@ export function FounderStory() {
         </p>
         <p>
           Entire systems went{" "}
-          <Mark tone="orange" className="text-rust">
+          <Mark
+            tone="orange"
+            className="text-rust max-lg:[--mark-left:-1px] max-lg:[--mark-right:-6px]"
+          >
             undiscovered.
           </Mark>{" "}
           Vulnerabilities went unverified. Security teams were overwhelmed by
@@ -68,8 +71,14 @@ export function FounderStory() {
           through websites they didn’t even know existed.
         </p>
         <p>
-          And when a <Mark tone="green">critical vulnerability</Mark> made
-          headlines, even well-resourced security teams struggled to answer
+          And when a{" "}
+          <Mark
+            tone="green"
+            className="max-lg:[--mark-bottom:1px] max-lg:[--mark-right:-1.2px] max-lg:[--mark-top:3px]"
+          >
+            critical vulnerability
+          </Mark>{" "}
+          made headlines, even well-resourced security teams struggled to answer
           their board’s most immediate question.
         </p>
         <p className="text-lilac">“Are we exposed?”</p>
@@ -90,9 +99,14 @@ export function FounderStory() {
         </dl>
         <p>
           Having overseen security{" "}
-          <Mark tone="lilac">testing capabilities</Mark> across a team of more
-          than 185 penetration testers, I understood the limitations of the
-          tools and services our industry relied on.
+          <Mark
+            tone="lilac"
+            className="max-lg:[--mark-bottom:1px] max-lg:[--mark-left:-2px] max-lg:[--mark-top:3px]"
+          >
+            testing capabilities
+          </Mark>{" "}
+          across a team of more than 185 penetration testers, I understood the
+          limitations of the tools and services our industry relied on.
         </p>
         <p>
           I believe the responsibility of a security product shouldn’t end when
@@ -101,9 +115,14 @@ export function FounderStory() {
         <p className="text-chip-inverse">That’s why I started Cypen.</p>
         <p>
           To take the burden off security teams by{" "}
-          <Mark tone="orange">continuously discovering</Mark> what’s exposed,
-          proving what’s vulnerable and helping them fix it through the tools
-          and workflows they already use.
+          <Mark
+            tone="orange"
+            className="max-lg:[--mark-left:0px] max-lg:[--mark-right:-2px]"
+          >
+            continuously discovering
+          </Mark>{" "}
+          what’s exposed, proving what’s vulnerable and helping them fix it
+          through the tools and workflows they already use.
         </p>
         <p className="lg:hidden">Jacob Larsen — Founder &amp; CEO</p>
       </div>

@@ -87,8 +87,9 @@ function Cell({ letter, x, y, size }: CellData) {
 function getShove({ x, y }: CellData, { at, period, center }: Wave) {
   if (!center) {
     return {
-      // As fast as the scan.
+      // As fast as the scan, and once, like it.
       "--at": Math.round(at + (y - 30) * 4.9),
+      "--times": 1,
       "--period": `${period}ms`,
       "--x": "0px",
       "--y": "3px",

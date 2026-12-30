@@ -57,7 +57,7 @@
   .shove {
     animation-name: shove;
     animation-duration: var(--period);
-    animation-iteration-count: infinite;
+    animation-iteration-count: var(--times, infinite);
   }
 
   .ring {
@@ -96,7 +96,6 @@
   .scan {
     animation-name: scan;
     animation-duration: var(--period);
-    animation-iteration-count: infinite;
     animation-timing-function: linear;
   }
 

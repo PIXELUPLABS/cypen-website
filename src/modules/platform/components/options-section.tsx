@@ -8,7 +8,7 @@ const CARD_SIZES = "(min-width: 1440px) 591px, (min-width: 768px) 45vw";
 
 const art = {
   "attack-surface": (alt: string) => (
-    <div className="mt-4 md:mx-auto md:mt-8 md:w-[86.9%] lg:mt-[33px]">
+    <div className="mt-4 max-md:mb-[-7.2px] md:mx-auto md:mt-8 md:w-[86.9%] lg:mt-[33px]">
       <Art
         name="attack-surface"
         alt={alt}
@@ -24,7 +24,7 @@ const art = {
       width={1758}
       height={1125}
       sizes={`${CARD_SIZES}, 85vw`}
-      className="mx-auto mt-6 h-auto w-[86.6%] md:mt-10 md:w-[86.2%] lg:mt-[81px]"
+      className="mx-auto mt-6 h-auto w-[86.6%] max-md:mb-[0.9px] md:mt-10 md:w-[86.2%] lg:mt-[81px]"
     />
   ),
 };

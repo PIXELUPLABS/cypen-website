@@ -45,11 +45,14 @@ export function IntegrationsSection() {
   return (
     <section id="integrations" aria-labelledby="integrations-title">
       <Container className="py-16 lg:pt-[120px] lg:pb-[200px]">
-        <h2 id="integrations-title" className="max-w-[457px] type-heading">
+        <h2
+          id="integrations-title"
+          className="relative max-w-[457px] type-heading max-md:top-[1.3px] max-md:text-2xl max-md:leading-[26.86px] max-md:tracking-[-0.002em]"
+        >
           {title[0]} <br className="max-[360px]:hidden" />
           {title[1]}
         </h2>
-        <p className="mt-3 leading-[21px] tracking-[-0.02em] text-white/60 lg:mt-3 lg:tracking-[-0.03em]">
+        <p className="mt-3 leading-[21px] tracking-[-0.03em] text-white/60 md:max-lg:tracking-[-0.02em]">
           {text}
         </p>
         <ul className="mt-8 grid gap-3 md:grid-cols-2 md:gap-4 lg:mt-20 xl:grid-cols-4">

@@ -9,7 +9,12 @@ export function FindingSection() {
   return (
     <section aria-labelledby="finding-title">
       <Container className="py-16 lg:pt-20 lg:pb-[120px]">
-        <SectionHeading id="finding-title" eyebrow={eyebrow} title={title} />
+        <SectionHeading
+          id="finding-title"
+          eyebrow={eyebrow}
+          title={title}
+          titleClassName="max-md:tracking-[-0.02em]"
+        />
         <div className="mt-8 grid gap-8 md:gap-4 lg:mt-[68px] xl:grid-cols-[960fr_400fr]">
           <Art
             name="findings"
@@ -26,7 +31,7 @@ export function FindingSection() {
             {items.map((item, index) => (
               <li
                 key={item}
-                className="relative flex min-h-[49.9px] flex-1 items-center gap-3 py-1.5 tracking-[-0.02em]"
+                className="relative flex min-h-[49.9px] flex-1 items-center gap-3 py-1.5 tracking-[-0.02em] max-md:min-h-[50px] max-md:first:min-h-[49px]"
               >
                 {index > 0 && (
                   <span

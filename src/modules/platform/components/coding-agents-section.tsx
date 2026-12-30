@@ -38,6 +38,7 @@ export function CodingAgentsSection() {
               {title[1]}
             </>
           }
+          titleClassName="max-md:leading-[26.86px] max-md:tracking-[-0.003em]"
           text={text}
           textClassName="max-w-[492px] lg:mt-[19px]"
         />

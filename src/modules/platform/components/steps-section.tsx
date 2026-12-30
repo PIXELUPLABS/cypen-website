@@ -21,7 +21,12 @@ export function StepsSection() {
         className="absolute inset-x-0 top-0 -z-10 h-[811px] w-full object-cover max-lg:hidden"
       />
       <Container className="py-16 lg:py-[120px]">
-        <SectionHeading id="steps-title" eyebrow={eyebrow} title={title} />
+        <SectionHeading
+          id="steps-title"
+          eyebrow={eyebrow}
+          title={title}
+          titleClassName="max-md:-mx-2 max-md:tracking-[-0.017em]"
+        />
         <Steps steps={steps} />
       </Container>
     </section>

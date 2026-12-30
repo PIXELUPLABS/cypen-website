@@ -40,7 +40,7 @@ export function SafetySection() {
                 sizes: "(min-width: 768px) 698px",
               }}
               isLossless
-              className="max-md:-mx-3 max-md:w-[calc(100%+24px)] max-md:max-w-none md:mx-auto md:max-w-[698px]"
+              className="max-md:-ml-3 max-md:w-[calc(100%+26px)] max-md:max-w-none md:mx-auto md:max-w-[698px]"
             />
           </SafetyCard>
           <SafetyCard
@@ -55,7 +55,7 @@ export function SafetySection() {
               width={1019}
               height={665}
               sizes="(min-width: 768px) 340px, 85vw"
-              className="h-auto w-[339.7px] max-md:w-full lg:-translate-y-[43px]"
+              className="h-auto w-[339.7px] max-md:-mr-0.5 max-md:w-[calc(100%+2px)] max-md:max-w-none lg:-translate-y-[43px]"
             />
           </SafetyCard>
           <SafetyCard
@@ -71,7 +71,7 @@ export function SafetySection() {
               width={948}
               height={656}
               sizes="(min-width: 768px) 316px, 85vw"
-              className="h-auto w-[316px] max-md:w-full"
+              className="h-auto w-[316px] max-md:-mr-0.5 max-md:w-[calc(100%+2px)] max-md:max-w-none"
             />
           </SafetyCard>
           <SafetyCard
@@ -89,7 +89,7 @@ export function SafetySection() {
                 sizes: "(min-width: 768px) 299px",
               }}
               isLossless
-              className="md:mx-auto md:max-w-[298.7px]"
+              className="max-md:w-[calc(100%+2px)] max-md:max-w-none md:mx-auto md:max-w-[298.7px]"
             />
           </SafetyCard>
           <SafetyCard
@@ -104,7 +104,7 @@ export function SafetySection() {
               width={948}
               height={656}
               sizes="(min-width: 768px) 316px, 85vw"
-              className="h-auto w-[316px] max-md:w-full"
+              className="h-auto w-[316px] max-md:-mr-0.5 max-md:w-[calc(100%+2px)] max-md:max-w-none"
             />
           </SafetyCard>
           <li className="relative flex flex-col items-start justify-between gap-6 border border-hero/12 bg-[#eee] px-6 pt-6 md:col-span-2 md:min-h-[328px] md:pb-[13px] lg:col-span-full lg:px-[21px]">
@@ -126,7 +126,7 @@ export function SafetySection() {
               width={1492}
               height={697}
               sizes="(min-width: 768px) 497px, 85vw"
-              className="h-auto w-full md:absolute md:right-[14px] md:-bottom-px md:w-[min(497px,55%)]"
+              className="h-auto w-full max-md:aspect-[297/136] max-md:w-[calc(100%+2px)] max-md:max-w-none max-md:object-cover max-md:object-top md:absolute md:right-[14px] md:-bottom-px md:w-[min(497px,55%)]"
             />
           </li>
         </ul>

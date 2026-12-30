@@ -13,6 +13,7 @@ export function RisksSection() {
           id="risks-title"
           eyebrow={eyebrow}
           title={title}
+          titleClassName="max-md:tracking-[-0.002em]"
           text={text}
           textClassName="max-w-[841px] lg:mt-6 lg:text-lg lg:leading-[23px]"
         />

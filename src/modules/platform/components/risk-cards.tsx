@@ -64,7 +64,9 @@ export function RiskCards({ risks }: RiskCardsProps) {
               className={`shrink-0 basis-8 transition-[flex-grow] duration-300 ease-out md:basis-6 ${isOpen ? "grow-0" : "md:grow"}`}
             />
             <div>
-              <h3 className="type-title text-lg leading-[20.25px] md:text-2xl md:leading-[27px]">
+              <h3
+                className={`type-title text-lg max-md:tracking-[0] md:text-2xl md:leading-[27px] ${index < 3 ? "leading-[20.25px]" : "leading-[23px]"}`}
+              >
                 <button
                   type="button"
                   aria-expanded={isOpen}

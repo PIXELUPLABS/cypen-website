@@ -15,7 +15,7 @@ export function PlatformHero() {
     >
       <div className="absolute inset-x-0 bottom-0 -z-10 h-[240px] lg:h-[401px]">
         <Image
-          src="/images/platform/hero-band-mobile.webp"
+          src="/images/platform/hero-band-phone.webp"
           alt=""
           fill
           fetchPriority="low"
@@ -34,12 +34,12 @@ export function PlatformHero() {
       <div className="flex flex-col items-center px-6 md:px-8">
         <h1
           id="platform-title"
-          className="text-center type-page-title max-lg:text-balance"
+          className="text-center type-page-title max-lg:text-balance max-md:leading-[47px] max-md:tracking-[0.0033em]"
         >
           {title[0]} <br className="max-lg:hidden" />
           {title[1]}
         </h1>
-        <p className="mt-4 max-w-[768px] text-center type-body-lg text-white/60 max-lg:leading-[21.33px] lg:mt-[18px] lg:max-w-[750px]">
+        <p className="mt-4 max-w-[768px] text-center type-body-lg text-white/60 max-lg:leading-[21.33px] max-md:leading-[21.4px] lg:mt-[18px] lg:max-w-[750px]">
           {text}
         </p>
         <EmailForm

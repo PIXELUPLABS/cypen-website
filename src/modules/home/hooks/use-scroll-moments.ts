@@ -7,6 +7,9 @@ import { type RefObject, useEffect, useState } from "react";
  * stuck inside its taller parent. Scrolling back counts down again. Moments go
  * from 0, when it sticks, to 1, when it lets go; below 0 is on the way in.
  *
+ * `scroll-margin-top` on the pinned element says where it first sticks. Its
+ * `top` can then move while it is pinned without changing the count.
+ *
  * It starts at 0 on the server. Anything hidden at 0 needs a `noscript:` style
  * to show without JavaScript.
  */
@@ -26,7 +29,8 @@ export function useScrollMoments(
       frame = 0;
       const distance = track.offsetHeight - pinned.offsetHeight;
       if (distance <= 0) return;
-      const pinOffset = parseFloat(getComputedStyle(pinned).top) || 0;
+      const pinOffset =
+        parseFloat(getComputedStyle(pinned).scrollMarginTop) || 0;
       const travelled = pinOffset - track.getBoundingClientRect().top;
       const progress = travelled / distance;
       setReached(moments.filter((moment) => progress >= moment).length);

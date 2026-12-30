@@ -5,15 +5,22 @@ import { type ComponentProps, useRef } from "react";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { useIsNear } from "@/lib/use-is-near";
+import { useCardPosition } from "../hooks/use-card-position";
 import { useScrollMoments } from "../hooks/use-scroll-moments";
 import { AttackSurfaceCard } from "./attack-surface-card";
 import { ExposedScene, sceneSteps } from "./exposed-scene";
 
+/** How far the visitor scrolls while pinned, in `svh`. Same as `after:h-` below. */
+const PINNED_SCROLL = 320;
+
 /**
- * When each step of `sceneSteps` starts, then the card, as parts of the scroll
- * while the section is pinned. The laptop arrives on the way in.
+ * When each step of `sceneSteps` starts, then the card, in `svh` scrolled since
+ * the section was pinned. The laptop arrives on the way in. The card keeps the
+ * rest of the scroll to itself, so it is not scrolled past as it starts.
  */
-const MOMENTS = [-0.15, 0, 0.14, 0.28, 0.46, 0.55, 0.64, 0.73, 0.87] as const;
+const MOMENTS = [-33, 0, 31, 62, 101, 121, 141, 161, 191].map(
+  (distance) => distance / PINNED_SCROLL,
+);
 
 type ProblemIntroProps = {
   eyebrow: string;
@@ -39,7 +46,9 @@ export function ProblemIntro({
   slidesAlt,
 }: ProblemIntroProps) {
   const pinnedRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const step = useScrollMoments(pinnedRef, MOMENTS);
+  useCardPosition(pinnedRef, cardRef);
   // The drawing is below the fold, so it loads only when the page gets close.
   const isNear = useIsNear(pinnedRef, 1200);
   const isHandedOver = step > sceneSteps.newsAgain;
@@ -48,11 +57,15 @@ export function ProblemIntro({
 
   return (
     // The empty space at the end is how far the visitor scrolls while pinned.
-    <div className="after:block after:h-[220svh] noscript:after:hidden">
-      {/* Centres the scene on the screen, which is `--story` tall with its heading. */}
+    <div className="after:block after:h-[320svh] noscript:after:hidden">
+      {/*
+       * Centres the scene on the screen, which is `--story` tall with its
+       * heading. When the card takes over, all of it glides up just enough to
+       * show the whole card.
+       */}
       <div
         ref={pinnedRef}
-        className="sticky top-[clamp(-64px,(100svh-var(--story))/2-64px,0px)] [--story:530px] lg:top-[clamp(-100px,(100svh-var(--story))/2-120px,0px)] lg:[--story:746px]"
+        className={`sticky scroll-mt-(--scene-pin) transition-[top] duration-900 ease-glide [--card-pin:max(100svh-var(--card-bottom)-24px,24px-var(--card-top))] [--scene-pin:clamp(-64px,(100svh-var(--story))/2-64px,0px)] [--story:530px] lg:[--scene-pin:clamp(-100px,(100svh-var(--story))/2-120px,0px)] lg:[--story:746px] ${isHandedOver ? "top-[min(var(--scene-pin),var(--card-pin))]" : "top-(--scene-pin)"}`}
       >
         <Artwork
           src="/images/home/problem-texture"
@@ -102,6 +115,7 @@ export function ProblemIntro({
             </div>
             {/* Not fully see-through, so the browser draws it before it fades in. */}
             <div
+              ref={cardRef}
               className={`flex justify-center transition-[opacity,translate] duration-1100 ease-out will-change-[opacity,translate] noscript:translate-y-0 noscript:opacity-100 ${isHandedOver ? "delay-350" : "translate-y-8 opacity-[0.001]"}`}
             >
               <AttackSurfaceCard

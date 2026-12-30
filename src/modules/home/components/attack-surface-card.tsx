@@ -5,7 +5,11 @@ import { Artwork } from "@/components/ui/artwork";
 import { useRef } from "react";
 import type { problemContent } from "../home.content";
 import { useTimeline } from "../hooks/use-timeline";
-import { CARD_MOMENTS, cardSteps } from "./attack-surface-card.steps";
+import {
+  CARD_MOMENTS,
+  cardSteps,
+  STILL_STEPS,
+} from "./attack-surface-card.steps";
 import { AttackSurfaceMap } from "./attack-surface-map";
 import { ScannerReport } from "./scanner-report";
 
@@ -17,6 +21,8 @@ type AttackSurfaceCardProps = {
   /** The artwork loads when the page gets close to it. */
   isLoaded: boolean;
   isPlaying: boolean;
+  /** Shows one slide as a still picture, for visitors who want less motion. */
+  still?: number;
 };
 
 function getSlide(step: number) {
@@ -55,16 +61,22 @@ function SlideMarks({ current }: { current: number }) {
 /**
  * The Figma storyboard "Problem Section Illustration": the attack surface
  * grows, a critical CVE drops, and the scanner buries the team in maybes. It
- * plays by itself.
+ * plays by itself, unless `still` picks the slide.
  */
 export function AttackSurfaceCard({
   slides,
   artAlt,
   isLoaded,
   isPlaying,
+  still,
 }: AttackSurfaceCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const step = useTimeline(cardRef, CARD_MOMENTS, isPlaying);
+  const played = useTimeline(
+    cardRef,
+    CARD_MOMENTS,
+    isPlaying && still === undefined,
+  );
+  const step = still === undefined ? played : STILL_STEPS[still];
   const current = getSlide(step);
 
   return (

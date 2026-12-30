@@ -5,6 +5,7 @@ import { type ComponentProps, useRef } from "react";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { useIsNear } from "@/lib/use-is-near";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useCardPosition } from "../hooks/use-card-position";
 import { useScrollMoments } from "../hooks/use-scroll-moments";
 import { AttackSurfaceCard } from "./attack-surface-card";
@@ -21,6 +22,12 @@ const PINNED_SCROLL = 320;
 const MOMENTS = [-33, 0, 31, 62, 101, 121, 141, 161, 191].map(
   (distance) => distance / PINNED_SCROLL,
 );
+
+/**
+ * For visitors who want less motion: the finished scene from the start, then
+ * the three slides of the card as still pictures. Only scrolling changes them.
+ */
+const CALM_MOMENTS = [80, 160, 240].map((distance) => distance / PINNED_SCROLL);
 
 type ProblemIntroProps = {
   eyebrow: string;
@@ -47,7 +54,9 @@ export function ProblemIntro({
 }: ProblemIntroProps) {
   const pinnedRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
-  const step = useScrollMoments(pinnedRef, MOMENTS);
+  const isCalm = useReducedMotion();
+  const reached = useScrollMoments(pinnedRef, isCalm ? CALM_MOMENTS : MOMENTS);
+  const step = isCalm ? sceneSteps.newsAgain + reached : reached;
   useCardPosition(pinnedRef, cardRef);
   // The drawing is below the fold, so it loads only when the page gets close.
   const isNear = useIsNear(pinnedRef, 1200);
@@ -123,6 +132,7 @@ export function ProblemIntro({
                 artAlt={slidesAlt}
                 isLoaded={isNear}
                 isPlaying={isHandedOver}
+                still={isCalm ? Math.max(0, reached - 1) : undefined}
               />
             </div>
           </div>

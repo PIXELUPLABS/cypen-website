@@ -4,6 +4,7 @@
  *
  * `data-phase` is set by the component. `data-gait` can be set on any parent
  * to take over: `walk` keeps the feet going, `still` stops everything.
+ * `--stride` is the time two steps take.
  */
 
 .foot {
@@ -68,15 +69,16 @@
   }
 
   [data-gait="walk"] .root :is(.head, .label) {
-    animation: bob 0.25s steps(2, end) infinite;
+    animation: bob var(--stride, 0.25s) steps(2, end) infinite;
   }
 
   [data-gait="walk"] .root .foot {
-    animation: step 0.25s steps(2, end) infinite;
+    animation: step var(--stride, 0.25s) steps(2, end) infinite;
   }
 
   [data-gait="walk"] .root .foot:last-child {
-    animation: step 0.25s steps(2, end) -0.125s infinite;
+    animation: step var(--stride, 0.25s) steps(2, end)
+      calc(var(--stride, 0.25s) / -2) infinite;
   }
 
   [data-gait="still"] .root :is(.head, .label, .eye, .foot, .foot:last-child) {

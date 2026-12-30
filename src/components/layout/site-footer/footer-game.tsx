@@ -14,15 +14,17 @@ const crosses = [
 /** The first block is the picture in the design, the others wait off screen. */
 const blocks = [
   "left-[41.25%] h-[100px] w-[14.8%]",
-  "invisible",
-  "invisible",
-  "invisible",
-  "invisible",
+  ...Array<string>(8).fill("invisible"),
 ];
+
+/** The picture is green. These turn it into the colour of the level. */
+const tones =
+  "[--tone:var(--color-green)] data-[tone=lilac]:[--tone:var(--color-lilac)] data-[tone=orange]:[--tone:var(--color-orange)] data-[tone=lilac]:[&>img]:filter-[hue-rotate(165deg)_brightness(1.5)] data-[tone=orange]:[&>img]:filter-[hue-rotate(-85deg)_brightness(1.6)]";
 
 /**
  * The strip above the footer links. A click starts a jump game: the label runs
- * and the green blocks come towards it. Desktop only, like the label.
+ * and blocks come towards it, faster and in more ways the longer it lasts.
+ * Desktop only, like the label.
  */
 export function FooterGame() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -78,6 +80,9 @@ export function FooterGame() {
       } else if (isJumpKey(event)) {
         event.preventDefault();
         if (!event.repeat) game.press();
+      } else if (event.key === "ArrowDown" && game.getState() === "playing") {
+        event.preventDefault();
+        game.dive();
       }
     };
     // Some browsers click a focused button when the space bar is released.
@@ -134,7 +139,7 @@ export function FooterGame() {
           <div
             key={index}
             data-part="block"
-            className={`absolute bottom-0 overflow-clip after:absolute after:inset-0 after:border after:border-green after:opacity-0 group-data-[state=over]/game:after:opacity-100 group-data-[state=playing]/game:after:opacity-100 group-data-[state=over]/game:data-hit:after:border-red ${position}`}
+            className={`absolute bottom-0 overflow-clip after:absolute after:inset-0 after:border after:border-(--tone) after:opacity-0 group-data-[state=over]/game:after:opacity-100 group-data-[state=playing]/game:after:opacity-100 group-data-[state=over]/game:data-hit:after:border-red ${tones} ${position}`}
           >
             <Image
               src="/images/layout/footer-green.webp"
@@ -149,7 +154,7 @@ export function FooterGame() {
           data-part="runner"
           className="absolute top-[301px] left-[75px] group-data-[state=over]/game:animate-crash"
         >
-          <Eyebrow className="group-data-[state=over]/game:[--eye:var(--color-red)] group-data-[state=over]/game:[&_*]:text-red">
+          <Eyebrow className="group-data-[state=over]/game:[--eye:var(--color-red)] group-data-[state=playing]/game:group-data-[tone=lilac]/game:[--eye:var(--color-lilac-bright)] group-data-[state=playing]/game:group-data-[tone=orange]/game:[--eye:var(--color-orange)] group-data-[state=over]/game:[&_*]:text-red">
             click ⌥+c
           </Eyebrow>
         </div>

@@ -3,10 +3,21 @@
  * React, so nothing re-renders while it runs.
  */
 
+import {
+  createParts,
+  DRONE_BOTTOM,
+  getLevel,
+  getNewKind,
+  LIFT,
+  type ObstacleKind,
+  pickKind,
+  TONES,
+} from "./jump-obstacles";
+
 export type GameState = "idle" | "playing" | "over";
 
 type GameElements = {
-  /** Gets `data-state`, for the styles. */
+  /** Gets `data-state` and `data-tone`, for the styles. */
   root: HTMLElement;
   /** The visible strip. Its right edge is where blocks come in. */
   stage: HTMLElement;
@@ -26,25 +37,34 @@ type Block = {
   element: HTMLElement;
   picture: HTMLElement;
   isUsed: boolean;
+  kind: ObstacleKind;
   x: number;
   width: number;
   height: number;
+  /** How high its lower edge is. Below the ground it is out of sight. */
+  bottom: number;
+  /** How fast it comes in, compared to the ground. */
+  pace: number;
+  /** When it came in or, for a riser, when it started to rise. */
+  since: number;
 };
 
-/** The top speed is 13/6 of the first, as in Chrome's dinosaur game. */
+/** The speed triples. Most of it is gained early, and it never quite stops. */
 const START_SPEED = 400;
-const MAX_SPEED = 870;
-/** Pixels per second gained every second. Top speed takes half a minute. */
-const ACCELERATION = 15;
+const MAX_SPEED = 1250;
+/** After this many seconds, 63% of the way to the top speed. */
+const SPEED_UP_TIME = 28;
 /** Time to get from standing still to full speed. */
 const EASE_IN = 0.5;
 
 const GRAVITY = 2600;
+/** Jumps stay as high, but get quicker along with the game, up to this much. */
+const MAX_GRAVITY = 1.6;
 const JUMP_HEIGHT = 175;
-const JUMP_VELOCITY = Math.sqrt(2 * GRAVITY * JUMP_HEIGHT);
-const JUMP_TIME = (2 * JUMP_VELOCITY) / GRAVITY;
-/** The small hop when a game starts. */
-const HOP_VELOCITY = JUMP_VELOCITY * 0.55;
+/** The height of the small hop when a game starts. */
+const HOP_HEIGHT = 53;
+/** The speed of cutting a jump short. */
+const DIVE_VELOCITY = -1100;
 /** A press this long before landing still counts. */
 const JUMP_BUFFER = 0.13;
 
@@ -53,7 +73,22 @@ const FORGIVENESS = 8;
 /** How much too early or late a jump can be and still clear a block. */
 const JUMP_LEEWAY = 0.15;
 /** Time a block takes to cross the strip at top speed. */
-const MIN_REACTION_TIME = 0.65;
+const MIN_REACTION_TIME = 0.6;
+/** The same for a rushing block, and how much faster than the rest it can be. */
+const MIN_RUSH_TIME = 0.5;
+const MAX_RUSH = 1.35;
+/** Time between landing and the next obstacle, at first and at top speed. */
+const REST_TIME = { first: 0.35, last: 0.15 };
+/** At most this much is added to it by chance. */
+const EXTRA_TIME = { first: 0.7, last: 0.2 };
+/** From the runner's feet to its head, a little less than it looks. */
+const RUNNER_HEIGHT = 40;
+
+/** A riser starts this long before it reaches the runner. */
+const RISER_WARNING = 0.75;
+const RISER_TIME = 0.26;
+/** How much of a riser shows before it rises. */
+const RISER_STUB = 14;
 /** Stops the press that caused a crash from starting a new game. */
 const RESTART_DELAY = 450;
 
@@ -69,9 +104,15 @@ const BLINK_TIME = 1.5;
 const BLINK_PERIOD = 0.5;
 const BEST_KEY = "cypen-jump-best";
 
+/** Time the runner takes for two steps, in seconds. */
+const STRIDE = { first: 0.25, last: 0.12 };
+
 const random = (min: number, max: number) => min + Math.random() * (max - min);
 const clamp = (value: number, min: number, max: number) =>
   Math.min(Math.max(value, min), max);
+
+const mix = (from: number, to: number, amount: number) =>
+  from + (to - from) * amount;
 
 const formatPoints = (points: number) => String(points).padStart(5, "0");
 
@@ -96,9 +137,13 @@ export function createJumpGame(elements: GameElements) {
     element,
     picture: element.firstElementChild as HTMLElement,
     isUsed: false,
+    kind: "block",
     x: 0,
     width: 0,
     height: 0,
+    bottom: 0,
+    pace: 1,
+    since: 0,
   }));
 
   let state: GameState = "idle";
@@ -109,7 +154,11 @@ export function createJumpGame(elements: GameElements) {
   let elapsed = 0;
   let speed = 0;
   let distance = 0;
-  let nextBlockAt = 0;
+  /** From 0 at the first speed to 1 at the top speed. */
+  let progress = 0;
+  let level = 0;
+  let nextKind: ObstacleKind = "block";
+  let nextObstacleAt = 0;
 
   let best = loadBest();
   let points = 0;
@@ -117,6 +166,7 @@ export function createJumpGame(elements: GameElements) {
 
   let height = 0;
   let velocity = 0;
+  let gravity = GRAVITY;
   let bufferedJump = 0;
 
   // Measured when a game starts.
@@ -162,11 +212,13 @@ export function createJumpGame(elements: GameElements) {
       element.style.transform = "";
     }
     elements.score.style.opacity = "";
+    runner.style.removeProperty("--stride");
     for (const block of blocks) {
       block.isUsed = false;
       block.element.removeAttribute("style");
       block.picture.style.transform = "";
       delete block.element.dataset.hit;
+      delete block.element.dataset.tone;
     }
   }
 
@@ -179,30 +231,63 @@ export function createJumpGame(elements: GameElements) {
     style.height = `${tall}px`;
   }
 
-  function addBlock() {
-    const block = blocks.find(({ isUsed }) => !isUsed);
-    if (!block) return;
+  const getGravity = () => GRAVITY * mix(1, MAX_GRAVITY, progress);
+  const getJumpTime = () => 2 * Math.sqrt((2 * JUMP_HEIGHT) / getGravity());
 
-    const tall = Math.round(random(34, 100));
-    // The widest block of this height that a full jump clears at this speed.
-    const timeAbove = 2 * Math.sqrt((2 * (JUMP_HEIGHT - tall - 4)) / GRAVITY);
-    const widest =
-      speed * (timeAbove - JUMP_LEEWAY) - (runnerWidth - 2 * FORGIVENESS);
-    const width = Math.round(random(26, clamp(widest, 28, 130)));
-
-    placeBlock(block, stageRight, width, tall);
-    // Each block shows another part of the picture, at the same scale.
-    const x = -Math.round(random(0, PICTURE.width - width));
-    const y = Math.round(random(0, PICTURE.height - tall));
-    block.picture.style.transform = `translate(${x}px, ${y}px)`;
-
-    // Always leaves room to land and jump again.
-    nextBlockAt =
-      distance + width + speed * (JUMP_TIME + 0.35 + random(0, 0.9));
+  /** How much faster than the ground a rushing block is at this speed. */
+  function getRush() {
+    const fastest = (stageRight - runnerLeft - runnerWidth) / MIN_RUSH_TIME;
+    return clamp(fastest / speed, 1, MAX_RUSH);
   }
 
-  function jump(initialVelocity = JUMP_VELOCITY) {
-    velocity = initialVelocity;
+  function addObstacle() {
+    const kind = nextKind;
+    const pace = kind === "rush" ? getRush() : 1;
+    const parts = createParts(kind, (tall) => {
+      const room = JUMP_HEIGHT - tall - 4;
+      const timeAbove = 2 * Math.sqrt((2 * room) / getGravity());
+      return (
+        speed * pace * (timeAbove - JUMP_LEEWAY) -
+        (runnerWidth - 2 * FORGIVENESS)
+      );
+    });
+    const free = blocks.filter(({ isUsed }) => !isUsed);
+    if (free.length < parts.length) return;
+
+    parts.forEach(({ offset, width, height: tall }, index) => {
+      const block = free[index];
+      placeBlock(block, stageRight + offset, width, tall);
+      Object.assign(block, { kind, pace, bottom: 0, since: elapsed });
+      if (kind === "riser") block.since = Infinity;
+      block.element.dataset.tone = TONES[level % TONES.length];
+      // Each block shows another part of the picture, at the same scale.
+      const x = -Math.round(random(0, PICTURE.width - width));
+      const y = Math.round(random(0, Math.max(PICTURE.height - tall, 0)));
+      block.picture.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    const last = parts[parts.length - 1];
+    const newLevel = getLevel(points);
+    nextKind =
+      (newLevel > level && getNewKind(newLevel)) || pickKind(newLevel, kind);
+    level = newLevel;
+    root.dataset.tone = TONES[level % TONES.length];
+
+    // Always leaves room to land and jump again.
+    const rest =
+      mix(REST_TIME.first, REST_TIME.last, progress) +
+      random(0, mix(EXTRA_TIME.first, EXTRA_TIME.last, progress));
+    nextObstacleAt =
+      distance + last.offset + last.width + speed * (getJumpTime() + rest);
+    // A rushing block catches up with the one before it.
+    if (nextKind === "rush") {
+      nextObstacleAt += (stageRight - runnerLeft) * (1 - 1 / getRush());
+    }
+  }
+
+  function jump(tall = JUMP_HEIGHT) {
+    gravity = getGravity();
+    velocity = Math.sqrt(2 * gravity * tall);
     height = Math.max(height, 0.01);
     bufferedJump = 0;
     runner.dataset.gait = "still";
@@ -211,42 +296,60 @@ export function createJumpGame(elements: GameElements) {
   function moveRunner(delta: number) {
     bufferedJump = Math.max(0, bufferedJump - delta);
     if (height > 0) {
-      height += velocity * delta - (GRAVITY * delta * delta) / 2;
-      velocity -= GRAVITY * delta;
+      height += velocity * delta - (gravity * delta * delta) / 2;
+      velocity -= gravity * delta;
       if (height <= 0) {
         height = 0;
         runner.dataset.gait = "walk";
+        const stride = mix(STRIDE.first, STRIDE.last, progress);
+        runner.style.setProperty("--stride", `${stride.toFixed(3)}s`);
         if (bufferedJump > 0) jump();
       }
     }
     runner.style.transform = `translateY(${restHeight - height}px)`;
   }
 
+  /** Moves the kinds that go up and down. */
+  function getBottom(block: Block) {
+    const time = elapsed - block.since;
+    if (block.kind === "drone") return DRONE_BOTTOM + 4 * Math.sin(time * 7);
+    if (block.kind === "lift") {
+      const turn = (time / LIFT.period) * 2 * Math.PI;
+      return (LIFT.travel * (1 - Math.cos(turn))) / 2;
+    }
+    if (block.kind === "riser") {
+      const gap = block.x - runnerLeft - runnerWidth;
+      if (time < 0 && gap < speed * RISER_WARNING) block.since = elapsed;
+      const rise = clamp((elapsed - block.since) / RISER_TIME, 0, 1);
+      return (RISER_STUB - block.height) * (1 - rise) ** 3;
+    }
+    return 0;
+  }
+
   function moveBlocks(step: number) {
     for (const block of blocks) {
       if (!block.isUsed) continue;
-      block.x -= step;
+      block.x -= step * block.pace;
       if (block.x + block.width < stageLeft) {
         block.isUsed = false;
         block.element.style.visibility = "hidden";
       } else {
-        block.element.style.transform = `translateX(${block.x}px)`;
+        block.bottom = getBottom(block);
+        block.element.style.transform = `translate(${block.x}px, ${-block.bottom}px)`;
       }
     }
-    if (distance >= nextBlockAt) addBlock();
+    if (distance >= nextObstacleAt) addObstacle();
   }
 
   /** The wide block of the resting layout shrinks to a size one can jump. */
   function shrinkFirstBlock() {
     const block = blocks[0];
-    const progress = clamp(elapsed / EASE_IN, 0, 1);
-    const eased = 1 - (1 - progress) ** 3;
-    const mix = (from: number, to: number) => from + (to - from) * eased;
+    const eased = 1 - (1 - clamp(elapsed / EASE_IN, 0, 1)) ** 3;
     placeBlock(
       block,
       block.x,
-      mix(restingBlock.width, FIRST_BLOCK.width),
-      mix(restingBlock.height, FIRST_BLOCK.height),
+      mix(restingBlock.width, FIRST_BLOCK.width, eased),
+      mix(restingBlock.height, FIRST_BLOCK.height, eased),
     );
   }
 
@@ -303,7 +406,8 @@ export function createJumpGame(elements: GameElements) {
         block.isUsed &&
         block.x + 2 < right &&
         block.x + block.width - 2 > left &&
-        height < block.height - 4,
+        height < block.bottom + block.height - 4 &&
+        height + RUNNER_HEIGHT > block.bottom,
     );
   }
 
@@ -312,8 +416,9 @@ export function createJumpGame(elements: GameElements) {
     lastTime = time;
     elapsed += delta;
 
-    const cruising = Math.min(START_SPEED + ACCELERATION * elapsed, maxSpeed);
-    speed = cruising * Math.min(elapsed / EASE_IN, 1);
+    progress = 1 - Math.exp(-elapsed / SPEED_UP_TIME);
+    const cruising = mix(START_SPEED, MAX_SPEED, progress);
+    speed = Math.min(cruising, maxSpeed) * Math.min(elapsed / EASE_IN, 1);
     const step = speed * delta;
     distance += step;
 
@@ -346,6 +451,9 @@ export function createJumpGame(elements: GameElements) {
     elapsed = 0;
     speed = 0;
     distance = 0;
+    progress = 0;
+    level = 0;
+    nextKind = "block";
     height = 0;
     bufferedJump = 0;
     points = 0;
@@ -356,15 +464,17 @@ export function createJumpGame(elements: GameElements) {
     if (isFirstGame) {
       const { x, width, height: tall } = restingBlock;
       placeBlock(blocks[0], x, width, tall);
+      Object.assign(blocks[0], { kind: "block", pace: 1, bottom: 0 });
       blocks[0].element.style.transform = `translateX(${x}px)`;
-      nextBlockAt = START_SPEED * 1.1;
+      nextObstacleAt = START_SPEED * 1.1;
     } else {
       blocks[0].element.style.visibility = "hidden";
-      nextBlockAt = START_SPEED * 0.3;
+      nextObstacleAt = START_SPEED * 0.3;
     }
 
+    root.dataset.tone = TONES[0];
     setState("playing");
-    jump(HOP_VELOCITY);
+    jump(HOP_HEIGHT);
     lastTime = performance.now();
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(tick);
@@ -377,14 +487,22 @@ export function createJumpGame(elements: GameElements) {
     else jump();
   }
 
+  /** Cuts a jump short, to be ready for the next one. */
+  function dive() {
+    if (state === "playing" && height > 0) {
+      velocity = Math.min(velocity, DIVE_VELOCITY);
+    }
+  }
+
   /** Puts everything back where the page layout has it. */
   function reset() {
     cancelAnimationFrame(frame);
     if (state === "idle") return;
     clearStyles();
     delete runner.dataset.gait;
+    delete root.dataset.tone;
     setState("idle");
   }
 
-  return { press, reset, getState: () => state };
+  return { press, dive, reset, getState: () => state };
 }

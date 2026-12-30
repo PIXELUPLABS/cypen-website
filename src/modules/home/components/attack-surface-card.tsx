@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Artwork } from "@/components/ui/artwork";
 import { useRef } from "react";
 import type { problemContent } from "../home.content";
 import { useTimeline } from "../hooks/use-timeline";
@@ -99,12 +100,11 @@ export function AttackSurfaceCard({
           </noscript>
           {isLoaded && (
             <>
-              <Image
-                src="/images/home/map-paper.webp"
-                alt=""
-                fill
-                sizes="(min-width: 1206px) 1110px, 92vw"
-                className="object-cover"
+              <Artwork
+                src="/images/home/map-paper"
+                widths={[1110, 2220, 3330]}
+                sizes="(min-width: 1206px) 1110px, (min-width: 768px) 92vw, 135vw"
+                className="absolute inset-0 size-full object-cover"
               />
               <AttackSurfaceMap step={step} />
               <ScannerReport step={step} />

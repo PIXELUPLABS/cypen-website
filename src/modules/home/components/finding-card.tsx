@@ -30,7 +30,7 @@ export function FindingCard({ finding }: FindingCardProps) {
       {slivers.map((position) => (
         <div
           key={position}
-          className={`absolute left-0 w-[0.221em] bg-[url(/images/home/finding-sliver.webp)] bg-size-[100%_100%] opacity-70 ${position}`}
+          className={`absolute left-0 w-[0.221em] bg-[url(/images/home/finding-sliver-10.webp)] bg-size-[100%_100%] opacity-70 ${position}`}
         />
       ))}
 

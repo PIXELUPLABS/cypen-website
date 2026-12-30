@@ -112,8 +112,8 @@ export const waves: Partial<Record<SolutionIllustrationName, Wave>> = {
 
 /** The part of the dithered picture behind the window. */
 export const textures: Record<SolutionIllustrationName, string> = {
-  visibility: "/images/home/solution-visibility.webp",
-  depth: "/images/home/solution-depth.webp",
-  remediate: "/images/home/solution-testing.webp",
-  continuous: "/images/home/solution-testing.webp",
+  visibility: "/images/home/solution-visibility",
+  depth: "/images/home/solution-depth",
+  remediate: "/images/home/solution-testing",
+  continuous: "/images/home/solution-testing",
 };

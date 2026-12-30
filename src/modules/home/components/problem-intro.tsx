@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Artwork } from "@/components/ui/artwork";
 import { type ComponentProps, useRef } from "react";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -54,13 +54,13 @@ export function ProblemIntro({
         ref={pinnedRef}
         className="sticky top-[clamp(-64px,(100svh-var(--story))/2-64px,0px)] [--story:530px] lg:top-[clamp(-100px,(100svh-var(--story))/2-120px,0px)] lg:[--story:746px]"
       >
-        <Image
-          src="/images/home/dither-texture.webp"
-          alt=""
-          width={850}
-          height={431}
-          sizes="100vw"
-          className="absolute top-0 hidden w-full opacity-[0.012] lg:block"
+        <Artwork
+          src="/images/home/problem-texture"
+          width={1440}
+          height={811}
+          widths={[1440, 2160, 2880, 4320]}
+          sizes="(min-width: 1440px) 100vw, 1440px"
+          className="absolute top-0 hidden w-full lg:block"
         />
         <Container className="relative flex flex-col items-center pt-16 pb-[65px] lg:pt-[120px] lg:pb-[116.2px]">
           <Eyebrow>{eyebrow}</Eyebrow>

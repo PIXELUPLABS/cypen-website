@@ -344,7 +344,7 @@ export function AttackSurfaceMap({ step }: AttackSurfaceMapProps) {
       <World camera={camera}>
         <Tiles step={step} isFront={false} />
         <image
-          href="/images/home/known-assets-tile.webp"
+          href="/images/home/known-assets-tile-1221.webp"
           x="-85.31"
           y="-49.05"
           width="170.88"
@@ -437,7 +437,7 @@ export function AttackSurfaceMap({ step }: AttackSurfaceMapProps) {
         className={`transition-[transform,opacity] duration-700 ease-out ${isCve ? "delay-700" : "-translate-y-[40px] opacity-0"}`}
       >
         <image
-          href="/images/home/cve-beacon.webp"
+          href="/images/home/cve-beacon-344.webp"
           x="503"
           y="47"
           width="86"

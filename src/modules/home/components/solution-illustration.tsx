@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Artwork } from "@/components/ui/artwork";
 import { type CSSProperties, useRef, useState } from "react";
 import type { SolutionIllustrationName } from "../home.types";
 import { useInView } from "@/lib/use-in-view";
@@ -134,14 +134,12 @@ export function SolutionIllustration({
     >
       <div className="absolute top-[43.2px] left-0 h-[254.2px] w-full opacity-90">
         {names.map((name, index) => (
-          <Image
+          <Artwork
             key={name}
             src={textures[name]}
-            alt=""
-            width={880}
-            height={763}
-            sizes="293px"
-            quality={90}
+            widths={[293, 587, 880]}
+            width={293}
+            height={254}
             className={`absolute inset-0 size-full ${getLayer(index === active)}`}
           />
         ))}

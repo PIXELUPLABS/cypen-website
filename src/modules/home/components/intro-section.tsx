@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Artwork } from "@/components/ui/artwork";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { PlusIcon } from "@/components/ui/icons";
@@ -19,38 +19,33 @@ export function IntroSection() {
       className="relative overflow-clip bg-panel-raised lg:bg-ink"
     >
       <div className="absolute inset-x-0 bottom-0 h-[200px] opacity-20 lg:top-[266px] lg:h-auto lg:opacity-100">
-        <Image
-          src="/images/home/intro-art-mobile.webp"
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 1px, (min-width: 808px) 100vw, 808px"
-          className="object-cover object-[55%_50%] lg:hidden"
+        <Artwork
+          src="/images/home/intro-art-mobile"
+          widths={[2423]}
+          className="absolute inset-0 size-full object-cover object-[55%_50%] lg:hidden"
         />
-        <Image
-          src="/images/home/intro-art.webp"
-          alt=""
-          fill
-          sizes="(min-width: 1440px) 100vw, (min-width: 1024px) 1440px, 1px"
-          className="object-cover max-lg:hidden"
+        <Artwork
+          src="/images/home/intro-art"
+          widths={[1440, 2160, 2880, 4320]}
+          sizes="(min-width: 1440px) 100vw, 1440px"
+          className="absolute inset-0 size-full object-cover max-lg:hidden"
         />
       </div>
 
       <Container className="relative pt-16 pb-[248px] lg:pt-[57px] lg:pb-[136px]">
         <div className="relative isolate flex flex-col gap-[76px] overflow-clip lg:min-h-[528px] lg:w-[66.25%] lg:justify-between lg:bg-[#101010] lg:px-[33px] lg:pt-[26px] lg:pb-[33px]">
-          <Image
-            src="/images/home/paper-texture.webp"
-            alt=""
-            fill
-            sizes="(min-width: 1440px) 66vw, (min-width: 1024px) 945px, 1px"
-            className="hidden object-cover opacity-10 mix-blend-color-burn lg:block"
+          <Artwork
+            src="/images/home/intro-panel"
+            widths={[912, 1824, 2736]}
+            sizes="(min-width: 1440px) 911px, 66vw"
+            className="absolute inset-0 hidden size-full object-cover lg:block"
           />
           <div aria-hidden="true" className="absolute inset-0 max-lg:hidden">
-            <Image
-              src="/images/home/intro-key.webp"
-              alt=""
+            <Artwork
+              src="/images/home/intro-key"
+              widths={[287, 574, 861]}
               width={287}
               height={224}
-              sizes="(min-width: 1024px) 287px, 1px"
               className="absolute top-[186px] right-[-143px] max-w-none -rotate-[29.39deg]"
             />
             {pluses.map((position) => (

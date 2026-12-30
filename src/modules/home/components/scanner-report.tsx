@@ -109,7 +109,7 @@ function ExploitableRow({ step }: { step: number }) {
 
   return (
     <div
-      className={`absolute top-(--phone-top) left-[1%] w-[98%] bg-[url(/images/home/exploitable-frame.webp)] bg-size-[100%_100%] transition-[opacity,translate] duration-900 ease-glide md:top-(--top) md:left-(--left) md:w-(--width) ${isShown ? "delay-200" : "opacity-0 md:translate-x-(--from)"}`}
+      className={`absolute top-(--phone-top) left-[1%] w-[98%] bg-[url(/images/home/exploitable-frame-1998.webp)] bg-size-[100%_100%] transition-[opacity,translate] duration-900 ease-glide md:top-(--top) md:left-(--left) md:w-(--width) ${isShown ? "delay-200" : "opacity-0 md:translate-x-(--from)"}`}
       style={
         {
           "--top": em(363),

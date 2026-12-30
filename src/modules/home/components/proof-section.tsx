@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Artwork } from "@/components/ui/artwork";
 import { Container } from "@/components/ui/container";
 import { proofContent } from "../home.content";
 import { FindingCard } from "./finding-card";
@@ -11,13 +11,18 @@ export function ProofSection() {
       className="relative overflow-clip bg-ink-mobile lg:bg-ink"
     >
       <div className="absolute inset-x-0 top-0 h-[86px] overflow-clip bg-cover lg:h-[195px]">
-        <Image
-          src="/images/home/dither-texture.webp"
-          alt=""
-          width={850}
-          height={431}
-          sizes="100vw"
-          className="absolute top-[-0.3px] w-full opacity-8 lg:-top-[173px]"
+        <Artwork
+          src="/images/home/proof-texture-mobile"
+          widths={[1179]}
+          width={393}
+          height={87}
+          className="absolute top-[-0.3px] w-full opacity-8 lg:hidden"
+        />
+        <Artwork
+          src="/images/home/proof-texture"
+          widths={[1440, 2160, 2880, 4320]}
+          sizes="(min-width: 1440px) 100vw, 1440px"
+          className="absolute inset-0 size-full object-cover max-lg:hidden"
         />
         <div className="absolute inset-0 bg-ink/35" />
       </div>

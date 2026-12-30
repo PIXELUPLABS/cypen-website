@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Artwork } from "@/components/ui/artwork";
 import { EmailForm } from "@/components/forms/email-form";
 import { AsciiPlanet } from "@/components/ui/ascii-planet";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -8,12 +8,10 @@ import { FaqList } from "./faq-list";
 function FaqStrip() {
   return (
     <div className="relative h-6 lg:hidden">
-      <Image
-        src="/images/home/faq-strip-mobile.webp"
-        alt=""
-        fill
-        sizes="(min-width: 1024px) 1px, 100vw"
-        className="object-cover object-left"
+      <Artwork
+        src="/images/home/faq-strip-mobile"
+        widths={[1179]}
+        className="absolute inset-0 size-full object-cover object-left"
       />
     </div>
   );
@@ -29,12 +27,11 @@ export function FaqSection() {
     >
       <FaqStrip />
       <div className="absolute top-0 right-0 hidden h-[924px] w-[71.2%] lg:block">
-        <Image
-          src="/images/home/faq-art.webp"
-          alt=""
-          fill
-          sizes="(min-width: 1440px) 72vw, (min-width: 1024px) 1025px, 1px"
-          className="object-cover"
+        <Artwork
+          src="/images/home/faq-art"
+          widths={[1025, 1538, 2050, 3075]}
+          sizes="(min-width: 1440px) 71.1vw, 1025px"
+          className="absolute inset-0 size-full object-cover"
         />
       </div>
 

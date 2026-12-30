@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Artwork } from "@/components/ui/artwork";
 import { ButtonLink } from "@/components/ui/button";
 import type { BlogPost } from "../home.types";
 
@@ -28,20 +28,18 @@ export function BlogCard({ post }: BlogCardProps) {
             {post.title}
           </h3>
         </div>
-        <Image
+        <Artwork
           src={post.image.src}
-          alt=""
-          width={post.image.width * 3}
-          height={post.image.height * 3}
-          sizes="(min-width: 1024px) 269px, 1px"
+          widths={[269, 538, 807]}
+          width={post.image.width}
+          height={post.image.height}
           className="w-full max-lg:hidden"
         />
-        <Image
+        <Artwork
           src={post.mobileImage}
-          alt=""
-          width={924}
-          height={858}
-          sizes="(min-width: 1024px) 1px, 308px"
+          widths={[924]}
+          width={308}
+          height={286}
           className="w-full lg:hidden"
         />
         <ButtonLink

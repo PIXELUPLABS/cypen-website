@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Artwork } from "@/components/ui/artwork";
 import { PlusIcon } from "@/components/ui/icons";
 
 /** Desktop positions, relative to the 1440px frame. `FooterGame` has two more. */
@@ -31,21 +31,18 @@ export function FooterArt() {
           />
         ))}
         <div className="absolute top-0 right-0 h-[235px] w-[200px]">
-          <Image
-            src="/images/layout/footer-purple-mobile.webp"
-            alt=""
-            fill
-            sizes="200px"
-            className="object-cover"
+          <Artwork
+            src="/images/layout/footer-purple-mobile"
+            widths={[600]}
+            className="absolute inset-0 size-full object-cover"
           />
         </div>
         <div className="absolute top-[104px] right-[170px] h-[61.5px] w-[131px]">
-          <Image
-            src="/images/layout/footer-green.webp"
-            alt=""
-            fill
+          <Artwork
+            src="/images/layout/footer-green"
+            widths={[213, 426, 639]}
             sizes="131px"
-            className="object-cover"
+            className="absolute inset-0 size-full object-cover"
           />
         </div>
       </div>
@@ -72,21 +69,19 @@ export function FooterArt() {
           />
         ))}
         <div className="absolute top-[458px] left-[88.25%] h-[262px] w-[168.5px]">
-          <Image
-            src="/images/layout/footer-code.webp"
-            alt=""
-            fill
-            sizes="169px"
-            className="object-cover"
+          <Artwork
+            src="/images/layout/footer-code"
+            widths={[169, 337, 506]}
+            sizes="168px"
+            className="absolute inset-0 size-full object-cover"
           />
         </div>
         <div className="absolute top-[152px] left-[63.4%] h-[429px] w-[25.35%]">
-          <Image
-            src="/images/layout/footer-purple.webp"
-            alt=""
-            fill
+          <Artwork
+            src="/images/layout/footer-purple"
+            widths={[365, 730, 1094]}
             sizes="(min-width: 1440px) 365px, 26vw"
-            className="object-cover"
+            className="absolute inset-0 size-full object-cover"
           />
         </div>
       </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Artwork } from "@/components/ui/artwork";
 import { useEffect, useRef } from "react";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { PlusIcon } from "@/components/ui/icons";
@@ -141,9 +141,9 @@ export function FooterGame() {
             data-part="block"
             className={`absolute bottom-0 overflow-clip after:absolute after:inset-0 after:border after:border-(--tone) after:opacity-0 group-data-[state=over]/game:after:opacity-100 group-data-[state=playing]/game:after:opacity-100 group-data-[state=over]/game:data-hit:after:border-red ${tones} ${position}`}
           >
-            <Image
-              src="/images/layout/footer-green.webp"
-              alt=""
+            <Artwork
+              src="/images/layout/footer-green"
+              widths={[213, 426, 639]}
               width={213}
               height={100}
               className="absolute bottom-0 left-0 h-[100px] w-[213px] max-w-none"

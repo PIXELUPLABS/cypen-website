@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Artwork } from "@/components/ui/artwork";
 import { EmailForm } from "@/components/forms/email-form";
 import { heroContent } from "../home.content";
 
@@ -10,24 +10,21 @@ export function HeroSection() {
     >
       {/* Phones and tablets show the artwork below the copy. */}
       <div className="absolute inset-x-0 top-[122px] bottom-0 hidden lg:block">
-        <Image
-          src="/images/home/hero-art.webp"
-          alt=""
-          fill
-          preload
-          fetchPriority="high"
-          sizes="(min-width: 1440px) 100vw, (min-width: 1024px) 1440px, 1px"
-          className="object-cover object-top"
+        <Artwork
+          src="/images/home/hero-art"
+          widths={[1440, 2160, 2880, 4320]}
+          sizes="(min-width: 1440px) 100vw, 1440px"
+          preload="(min-width: 1024px)"
+          className="size-full object-cover object-top"
         />
       </div>
 
       <div className="px-6 pt-[100px] pb-12 md:px-8 lg:absolute lg:top-[220px] lg:bottom-0 lg:left-0 lg:isolate lg:flex lg:w-[65.65%] lg:flex-col lg:justify-between lg:bg-panel-raised lg:px-0 lg:pt-[39px] lg:pb-14 min-[90rem]:w-[calc(50%+225px)]">
-        <Image
-          src="/images/home/paper-texture.webp"
-          alt=""
-          fill
-          sizes="(min-width: 1440px) 66vw, (min-width: 1024px) 945px, 1px"
-          className="hidden object-cover opacity-60 mix-blend-color-burn lg:block"
+        <Artwork
+          src="/images/home/hero-panel"
+          widths={[945, 1890, 2835]}
+          sizes="(min-width: 1440px) 65.6vw, 945px"
+          className="absolute inset-0 hidden size-full object-cover lg:block"
         />
         <h1
           id="hero-title"
@@ -42,14 +39,11 @@ export function HeroSection() {
       </div>
 
       <div className="relative h-[360px] md:h-[440px] lg:hidden">
-        <Image
-          src="/images/home/hero-art-mobile.webp"
-          alt=""
-          fill
-          preload
-          fetchPriority="high"
-          sizes="(min-width: 1024px) 1px, 100vw"
-          className="object-cover"
+        <Artwork
+          src="/images/home/hero-art-mobile"
+          widths={[1179]}
+          preload="(max-width: 1023.98px)"
+          className="absolute inset-0 size-full object-cover"
         />
       </div>
     </section>

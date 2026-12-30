@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Artwork } from "@/components/ui/artwork";
 import { type CSSProperties, useState } from "react";
 import type { NavMenu } from "@/types/navigation";
 import { NavTileLink } from "./nav-tile-link";
@@ -120,13 +120,11 @@ export function NavMenuPanel({
             ))}
           </ul>
         </div>
-        {/* Exported at four times its size; resizing it again would blur it. */}
-        <Image
-          src={`/images/nav/${menu.art}.webp`}
-          alt=""
+        <Artwork
+          src={`/images/nav/${menu.art}`}
+          widths={[112, 224, 336, 448]}
           width={112}
           height={102}
-          unoptimized
           className={`absolute top-0 right-0 h-[102px] w-28 max-w-none ${fade} ${look}`}
         />
       </div>

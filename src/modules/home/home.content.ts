@@ -231,20 +231,20 @@ export const blogContent = {
     {
       ...placeholderPost,
       accent: "lilac",
-      image: { src: "/images/home/blog-1.webp", width: 269, height: 269 },
-      mobileImage: "/images/home/blog-1-mobile.webp",
+      image: { src: "/images/home/blog-1", width: 269, height: 269 },
+      mobileImage: "/images/home/blog-1-mobile",
     },
     {
       ...placeholderPost,
       accent: "orange",
-      image: { src: "/images/home/blog-2.webp", width: 269, height: 161 },
-      mobileImage: "/images/home/blog-2-mobile.webp",
+      image: { src: "/images/home/blog-2", width: 269, height: 161 },
+      mobileImage: "/images/home/blog-2-mobile",
     },
     {
       ...placeholderPost,
       accent: "green",
-      image: { src: "/images/home/blog-3.webp", width: 269, height: 77 },
-      mobileImage: "/images/home/blog-3-mobile.webp",
+      image: { src: "/images/home/blog-3", width: 269, height: 77 },
+      mobileImage: "/images/home/blog-3-mobile",
     },
   ] satisfies BlogPost[],
 };

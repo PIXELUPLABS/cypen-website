@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Artwork } from "@/components/ui/artwork";
 import { type MouseEvent, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ButtonLink } from "@/components/ui/button";
@@ -108,13 +108,13 @@ export function HowItWorksTabs({ items, screenshotAlt }: HowItWorksTabsProps) {
                     <p className="pt-6 type-body text-white/80">
                       {item.description}
                     </p>
-                    <Image
-                      src="/images/home/product-screen-mobile.webp"
+                    <Artwork
+                      src="/images/home/product-screen-mobile"
+                      widths={[1035]}
                       alt={screenshotAlt}
-                      width={1035}
-                      height={623}
-                      sizes="(min-width: 1024px) 1px, 100vw"
-                      className="mt-6 w-full lg:hidden"
+                      width={345}
+                      height={208}
+                      className="mt-6 h-auto w-full lg:hidden"
                     />
                     <ButtonLink
                       href={routes.howCypenWorks}
@@ -134,12 +134,13 @@ export function HowItWorksTabs({ items, screenshotAlt }: HowItWorksTabsProps) {
         </ol>
       </div>
 
-      <Image
-        src="/images/home/product-screen.webp"
+      <Artwork
+        src="/images/home/product-screen"
+        widths={[794, 1588, 2382]}
         alt={screenshotAlt}
-        width={2382}
-        height={1467}
-        sizes="(min-width: 1440px) 794px, (min-width: 1024px) 56vw, 1px"
+        width={794}
+        height={489}
+        sizes="(min-width: 1440px) 794px, 56vw"
         className="hidden h-auto w-[794px] min-w-0 shrink lg:block"
       />
     </div>

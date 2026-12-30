@@ -73,6 +73,7 @@ export function SolutionStepsMobile({
                 <div className="pt-[31.4px] pb-1.5 md:flex md:items-center md:gap-10">
                   <SolutionIllustration
                     names={[step.illustration]}
+                    isPlaying={isActive}
                     className="mx-auto max-[341px]:left-0 max-[341px]:-ml-2.5 max-md:-left-[3.5px] md:mx-0 md:shrink-0"
                   />
                   <div className="mt-10 flex gap-[11px] md:mt-0">

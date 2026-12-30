@@ -66,6 +66,50 @@ export const grids: Record<SolutionIllustrationName, readonly string[]> = {
   continuous: ["kkkkkk", "kgkkck", "kkT kk", "kk  kk", "kkkkfk", "kkkkkk"],
 };
 
+/** What the grids look like before their story starts. */
+export const gridsBefore: Record<SolutionIllustrationName, readonly string[]> =
+  {
+    visibility: ["kkkk..", "kkkkk.", ".kkk..", "kkk...", "kk....", "k....."],
+    depth: Array<string>(6).fill("kkkkkk"),
+    remediate: ["bkkkkk", "kkdkkk", "kkkkkk", "kkkekk", "kkkkE ", "kkkk  "],
+    continuous: Array<string>(6).fill("kkkkkk"),
+  };
+
+/** When cells change, in milliseconds, by their row and column. */
+export const cellMoments: Record<
+  SolutionIllustrationName,
+  Record<string, number>
+> = {
+  visibility: { "2-0": 460, "2-4": 460, "4-4": 820 },
+  depth: {
+    "0-0": 0,
+    "1-0": 200,
+    "1-1": 380,
+    "1-2": 520,
+    "2-2": 720,
+    "3-2": 890,
+    "3-3": 1060,
+    "4-4": 1400,
+  },
+  remediate: { "4-4": 1350, "3-3": 1650, "1-2": 1850, "0-0": 2050 },
+  continuous: { "2-2": 0, "1-1": 250, "1-4": 750, "4-4": 1250 },
+};
+
+export type Wave = {
+  /** When it first starts, and how long until the next one. */
+  at: number;
+  period: number;
+  /** Where it spreads from. Without it, it goes down the grid. */
+  center?: { x: number; y: number };
+};
+
+/** The movement that goes through the grid again and again. */
+export const waves: Partial<Record<SolutionIllustrationName, Wave>> = {
+  visibility: { at: 0, period: 6000 },
+  depth: { at: 1420, period: 5000, center: { x: 200.25, y: 215.5 } },
+  remediate: { at: 1370, period: 6000, center: { x: 200.25, y: 215.5 } },
+};
+
 /** The part of the dithered picture behind the window. */
 export const textures: Record<SolutionIllustrationName, string> = {
   visibility: "/images/home/solution-visibility.webp",

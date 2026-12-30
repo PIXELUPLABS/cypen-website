@@ -23,7 +23,7 @@ export function FooterArt() {
     <>
       {/* Phone and tablet */}
       <div aria-hidden="true" className="relative h-[264px] lg:hidden">
-        <div className="absolute top-[152px] left-1/2 dash-x w-screen -translate-x-1/2 text-white/25" />
+        <div className="absolute top-[152px] left-1/2 dash-x h-0.5 w-screen -translate-x-1/2 text-white/25" />
         {phonePluses.map((position) => (
           <PlusIcon
             key={position}

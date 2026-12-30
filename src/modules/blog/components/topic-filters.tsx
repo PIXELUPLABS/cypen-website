@@ -15,7 +15,7 @@ export function TopicFilters({ selected, onSelect, count }: TopicFiltersProps) {
       <div
         role="group"
         aria-label="Filter by topic"
-        className="flex [scrollbar-width:none] gap-2 max-lg:-mx-6 max-lg:overflow-x-auto max-lg:px-6 max-lg:pt-px md:max-lg:-mx-8 md:max-lg:px-8 lg:gap-3"
+        className="flex [scrollbar-width:none] gap-2 max-lg:-mx-6 max-lg:overflow-x-auto max-lg:px-6 md:max-lg:-mx-8 md:max-lg:px-8 lg:gap-3"
       >
         {[null, ...topics].map((topic) => {
           const isSelected = topic === selected;
@@ -26,7 +26,7 @@ export function TopicFilters({ selected, onSelect, count }: TopicFiltersProps) {
               type="button"
               aria-pressed={isSelected}
               onClick={() => onSelect(topic)}
-              className={`shrink-0 border px-4 py-2 type-tag whitespace-nowrap transition-colors duration-200 ease-out first:-mx-px first:-mt-px first:mb-px focus-visible:-outline-offset-2 lg:px-3 lg:py-1 ${
+              className={`shrink-0 border px-[16.4px] py-2 type-tag whitespace-nowrap transition-colors duration-200 ease-out first:-mx-px first:-mt-px first:mb-px focus-visible:-outline-offset-2 lg:px-3 lg:py-1 ${
                 isSelected
                   ? "border-transparent bg-chip-inverse bg-clip-padding text-white"
                   : "border-white/25 text-white/60 hover:border-white/60 hover:text-white"

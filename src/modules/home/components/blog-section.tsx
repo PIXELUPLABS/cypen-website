@@ -16,8 +16,9 @@ export function BlogSection() {
         <h2 id="blog-title">
           <Eyebrow>{blogContent.eyebrow}</Eyebrow>
         </h2>
-        {/* A swipeable row until the three cards fit side by side. */}
-        <ul className="-mx-6 mt-10 flex snap-x snap-mandatory scroll-px-6 [scrollbar-width:none] gap-1.5 overflow-x-auto px-6 md:-mx-8 md:scroll-px-8 md:px-8 lg:mx-0 lg:mt-[68px] lg:grid lg:grid-cols-[repeat(3,281px)] lg:gap-[clamp(40px,calc((100%-843px)/2),180px)] lg:overflow-visible lg:px-0">
+        {/* A swipeable row until the three cards fit side by side. The space below
+            holds the tap areas of the links, which could be scrolled to otherwise. */}
+        <ul className="-mx-6 mt-10 -mb-2 flex snap-x snap-mandatory scroll-px-6 [scrollbar-width:none] gap-1.5 overflow-x-auto overflow-y-hidden px-6 pb-2 md:-mx-8 md:scroll-px-8 md:px-8 lg:mx-0 lg:mt-[68px] lg:mb-0 lg:grid lg:grid-cols-[repeat(3,281px)] lg:gap-[clamp(40px,calc((100%-843px)/2),180px)] lg:overflow-visible lg:px-0 lg:pb-0">
           {blogContent.posts.map((post) => (
             <li
               key={post.accent}
@@ -27,7 +28,7 @@ export function BlogSection() {
             </li>
           ))}
         </ul>
-        <div className="mt-[37.5px] flex items-center justify-between lg:mt-[38.7px]">
+        <div className="mt-[39px] flex items-center justify-between max-lg:-mb-0.5 lg:mt-[38.7px]">
           <CrossDotsIcon className="hidden h-[9px] text-white/60 lg:block" />
           <TextLink href={routes.blog}>View all blogs</TextLink>
         </div>

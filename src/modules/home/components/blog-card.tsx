@@ -12,7 +12,7 @@ const chipAccents = {
 
 export function BlogCard({ post }: BlogCardProps) {
   return (
-    <article className="flex gap-3">
+    <article className="flex gap-[11px] lg:gap-3">
       <div className="dash-y shrink-0 text-white/25" />
       <div className="flex w-full max-w-[308px] min-w-0 flex-col gap-6 lg:w-[269px] lg:gap-[46px]">
         <div className="flex flex-col gap-4 lg:gap-8">
@@ -24,7 +24,7 @@ export function BlogCard({ post }: BlogCardProps) {
             </p>
             <p className="type-label text-white/70">{post.meta}</p>
           </div>
-          <h3 className="w-[321px] max-w-[calc(100%+13px)] type-title text-2xl leading-[1.2] text-white/80 lg:w-auto lg:pt-px">
+          <h3 className="relative w-[321px] max-w-[calc(100%+13px)] type-title text-2xl leading-[29px] text-white/80 max-lg:top-[0.5px] max-lg:tracking-[-0.011em] lg:w-auto lg:pt-px">
             {post.title}
           </h3>
         </div>

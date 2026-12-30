@@ -88,7 +88,7 @@ export function Eyebrow({
         </svg>
         <span
           ref={labelRef}
-          className={`flex h-[19px] items-center px-[5px] font-paper text-sm leading-none font-medium tracking-[0.13em] whitespace-nowrap text-white/70 uppercase ${styles.label} ${
+          className={`flex h-[19px] items-center pr-[calc(5px-0.13em)] pl-[5px] font-paper text-sm leading-none font-medium tracking-[0.13em] whitespace-nowrap text-white/70 uppercase ${styles.label} ${
             tone === "light" ? "bg-chip-inverse" : "bg-white/10"
           }`}
         >

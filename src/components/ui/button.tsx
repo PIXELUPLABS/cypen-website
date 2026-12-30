@@ -13,11 +13,11 @@ const accents = {
  * `fit` is the small size, shrinking so a long label fits a card on narrow phones.
  */
 const labelSizes = {
-  sm: "px-2 py-1 text-sm",
-  lg: "px-2.5 py-[5px] text-base",
+  sm: "px-2 py-1 text-sm leading-[17px]",
+  lg: "px-2.5 py-[5px] text-base leading-[19px]",
   responsive:
-    "px-2 py-1 text-sm max-[345px]:px-1 max-[345px]:text-[13px] lg:px-2.5 lg:py-[5px] lg:text-base",
-  fit: "px-2 py-1 text-[min(14px,calc((100vw-138px)/18.2))]",
+    "px-2 py-1 text-sm leading-[17px] max-[345px]:px-1 max-[345px]:text-[13px] lg:px-2.5 lg:py-[5px] lg:text-base lg:leading-[19px]",
+  fit: "px-2 py-1 text-[min(14px,calc((100vw-138px)/18.2))] leading-[17px]",
 } as const;
 
 const iconSizes = {
@@ -53,7 +53,7 @@ function ButtonContent({
   return (
     <>
       <span
-        className={`font-paper leading-[1.2] font-semibold tracking-[-0.02em] whitespace-nowrap uppercase ${labelSizes[size]} ${
+        className={`font-paper font-semibold tracking-[-0.02em] whitespace-nowrap uppercase ${labelSizes[size]} ${
           isPrimary ? "bg-violet text-white" : "bg-control text-white/90"
         }`}
       >

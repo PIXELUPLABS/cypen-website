@@ -47,7 +47,7 @@ export function BlogBrowser() {
         {archived.length > 0 && (
           <ArchiveSection
             posts={archived}
-            className="mt-10 first:mt-0 lg:mt-[130px] lg:first:mt-16"
+            className="mt-[39.5px] first:mt-0 lg:mt-[130px] lg:first:mt-16"
           />
         )}
       </div>

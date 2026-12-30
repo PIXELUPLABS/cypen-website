@@ -26,7 +26,7 @@ export function PostCard({ post }: { post: PostWithImage }) {
               {post.meta}
             </p>
           </div>
-          <h2 className="type-title text-2xl leading-[1.2] text-balance text-white/80">
+          <h2 className="relative type-title text-2xl leading-[29px] text-balance text-white/80 max-lg:top-[0.5px] max-lg:tracking-[-0.009em] lg:leading-[1.2]">
             {post.title}
           </h2>
         </div>

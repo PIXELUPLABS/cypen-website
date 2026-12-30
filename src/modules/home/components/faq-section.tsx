@@ -45,7 +45,7 @@ export function FaqSection() {
           <div className="lg:w-[428px] lg:shrink-0 max-xl:lg:w-[360px]">
             <h2
               id="faq-title"
-              className="max-w-[285px] type-heading lg:max-w-none"
+              className="relative max-w-[285px] type-heading max-lg:top-px lg:max-w-none"
             >
               {title}
             </h2>

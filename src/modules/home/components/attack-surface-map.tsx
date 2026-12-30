@@ -13,6 +13,10 @@ const SPRITE = "/images/home/attack-surface-map.svg";
 const CAMERA_MOVE = "transition-transform duration-1400 ease-glide";
 const FADE = "transition-opacity duration-500";
 
+/** On phones the design starts closer to the known systems. */
+const PHONE_CLOSE_UP =
+  "max-md:transform-[translate(-1.92%,-3.76%)_scale(1.1795)]";
+
 type Camera = keyof typeof cameras;
 type System = (typeof grownSystems)[number];
 
@@ -300,7 +304,7 @@ export function AttackSurfaceMap({ step }: AttackSurfaceMapProps) {
     <svg
       viewBox="0 0 1110 611"
       fill="none"
-      className={`absolute top-0 left-1/2 aspect-[1110/611] h-full max-w-none -translate-x-1/2 overflow-visible transition-opacity duration-700 ${step >= cardSteps.report ? "opacity-0" : ""}`}
+      className={`absolute top-0 left-1/2 aspect-[1110/611] h-full max-w-none -translate-x-1/2 overflow-visible [transition:opacity_700ms,transform_1400ms_var(--ease-glide)] ${camera === "known" ? PHONE_CLOSE_UP : ""} ${step >= cardSteps.report ? "opacity-0" : ""}`}
     >
       <defs>
         <pattern

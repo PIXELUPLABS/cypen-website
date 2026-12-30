@@ -31,7 +31,7 @@ function slideLook(index: number, current: number) {
 /** Shows which of the three slides is playing. */
 function SlideMarks({ current }: { current: number }) {
   return (
-    <div className="absolute top-[calc(var(--unit)*9.88)] left-[calc(var(--unit)*10.5)] flex flex-col gap-[calc(var(--unit)*6)]">
+    <div className="absolute top-[calc(var(--unit)*9.88)] left-[calc(var(--unit)*10.5)] flex flex-col gap-[calc(var(--unit)*6)] max-md:[--unit:calc(100cqw/321)]">
       {[0, 1, 2].map((index) => {
         const distance = Math.abs(index - current);
         const look = [
@@ -120,17 +120,19 @@ export function AttackSurfaceCard({
             key={title}
             className={`flex flex-col-reverse justify-end gap-4 md:flex-row md:items-center md:justify-between md:gap-10 ${slideLook(index, current)}`}
           >
-            <p className="flex shrink-0 items-center gap-[18px] lg:gap-[27px]">
+            <p className="flex shrink-0 items-center gap-4 md:gap-[18px] lg:gap-[27px]">
               <span className="text-[40px] leading-[48px] tracking-[-0.02em] text-lilac-bright lg:text-[42px] lg:leading-[55px]">
                 {stat}
               </span>
               <span
-                className={`max-w-[254px] type-body max-md:shrink ${isStatWide ? "lg:max-w-[344px]" : ""}`}
+                className={`max-w-[254px] type-body max-md:-my-1.5 max-md:shrink max-md:tracking-normal ${isStatWide ? "lg:max-w-[344px]" : ""}`}
               >
                 {statText}
               </span>
             </p>
-            <p className="type-body md:max-w-[505px] lg:pb-[10px]">{text}</p>
+            <p className="type-body max-md:tracking-normal md:max-w-[505px] lg:pb-[10px]">
+              {text}
+            </p>
           </div>
         ))}
       </div>

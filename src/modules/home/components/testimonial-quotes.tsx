@@ -45,7 +45,7 @@ export function TestimonialQuotes({ items, children }: TestimonialQuotesProps) {
             <blockquote className="max-w-[718px] text-lg leading-7 tracking-[-0.01em] text-white/80 max-md:max-w-[294px] lg:text-2xl lg:leading-[31px]">
               <p>{quote}</p>
             </blockquote>
-            <figcaption className="font-paper text-xs tracking-[-0.02em] text-white/40 uppercase lg:text-lg lg:leading-[22px]">
+            <figcaption className="font-paper text-xs leading-[14px] tracking-[-0.02em] text-white/40 uppercase max-lg:relative max-lg:top-px lg:text-lg lg:leading-[22px]">
               {author}
             </figcaption>
           </figure>

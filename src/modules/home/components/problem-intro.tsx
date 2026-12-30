@@ -66,7 +66,7 @@ export function ProblemIntro({
           <Eyebrow>{eyebrow}</Eyebrow>
           <h2
             id="problem-title"
-            className={`mt-4 text-center type-heading transition-[opacity,translate] duration-600 ease-glide lg:mt-6 ${isAsked ? "" : "translate-y-3 opacity-0 noscript:translate-y-0 noscript:opacity-100"}`}
+            className={`relative mt-4 text-center type-heading transition-[opacity,translate] duration-600 ease-glide max-lg:top-px lg:mt-6 ${isAsked ? "" : "translate-y-3 opacity-0 noscript:translate-y-0 noscript:opacity-100"}`}
           >
             {title}
           </h2>

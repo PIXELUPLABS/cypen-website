@@ -23,9 +23,9 @@ export function SiteFooter() {
           {footerNavigation.map((group) => (
             <div
               key={group.label}
-              className="flex flex-col gap-[18px] max-[345px]:nth-4:ml-4 max-md:nth-4:mr-auto max-md:nth-4:min-w-[116px] max-md:nth-5:mr-[126px] lg:gap-8"
+              className="flex flex-col gap-[18px] max-[345px]:nth-4:ml-4 max-md:nth-4:min-w-[116px] max-md:nth-5:mr-auto lg:gap-8 max-md:nth-2:[&>ul]:max-w-24"
             >
-              <h2 className="flex h-[19px] w-fit items-center bg-white/10 px-[5px] font-paper text-xs leading-none font-medium tracking-[0.13em] text-white/70 uppercase">
+              <h2 className="flex h-[19px] w-fit items-center bg-white/10 pr-[calc(5px-0.13em)] pl-[5px] font-paper text-xs leading-none font-medium tracking-[0.13em] text-white/70 uppercase md:mr-[0.13em]">
                 {group.label}
               </h2>
               <ul className="flex max-w-[101px] flex-col gap-3 text-xs leading-4 tracking-[-0.02em] text-white/80">

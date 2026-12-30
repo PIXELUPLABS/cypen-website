@@ -78,18 +78,20 @@ export function HowItWorksTabs({ items, screenshotAlt }: HowItWorksTabsProps) {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={(event) => select(event, index)}
-                    className={`tap-area flex w-fit items-end gap-2 rounded-[2px] text-left type-title text-2xl leading-[1.2] ease-glide lg:transition-[padding,color,background-color] lg:duration-450 ${
+                    className={`tap-area flex w-fit items-end gap-2 rounded-[2px] text-left type-title text-2xl leading-[29px] ease-glide lg:transition-[padding,color,background-color] lg:duration-450 ${
                       isOpen
                         ? "bg-control p-2 text-white/90"
                         : "bg-control/0 text-white/40 hover:text-white/70 lg:text-white/32"
                     }`}
                   >
                     <span
-                      className={`pb-[2px] type-label leading-[17px] tracking-[0.13em] ${isOpen ? "opacity-78" : ""}`}
+                      className={`mr-[-0.13em] pb-[2px] type-label tracking-[0.13em] ${isOpen ? "opacity-78 max-lg:pb-0" : ""}`}
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    {item.title}
+                    <span className="relative max-lg:top-[0.5px]">
+                      {item.title}
+                    </span>
                   </button>
                 </h3>
                 <div

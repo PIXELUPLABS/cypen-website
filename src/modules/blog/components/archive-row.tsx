@@ -41,14 +41,14 @@ export function ArchiveRow({ post, isLit, onLight }: ArchiveRowProps) {
           </time>
           <span
             aria-hidden="true"
-            className="order-2 font-mono text-xs leading-4 text-white/40 lg:hidden"
+            className="order-2 w-2 font-mono text-xs leading-4 text-white/40 lg:hidden"
           >
             ·
           </span>
           <TopicChip
             topic={post.topic}
             accent={post.accent}
-            className="px-2 py-0.5 lg:px-3 lg:py-1"
+            className="px-[8.25px] py-0.5 lg:px-3 lg:py-1"
           />
         </div>
         <div className="flex items-start gap-4 lg:contents">
@@ -66,7 +66,7 @@ export function ArchiveRow({ post, isLit, onLight }: ArchiveRowProps) {
             >
               Read
             </span>
-            <ArrowRightIcon className="size-[9px]" />
+            <ArrowRightIcon className="size-[9px] max-lg:relative max-lg:top-px max-lg:right-[0.5px] max-lg:scale-112" />
           </span>
         </div>
       </Link>

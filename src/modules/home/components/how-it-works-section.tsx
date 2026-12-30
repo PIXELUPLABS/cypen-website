@@ -11,7 +11,7 @@ export function HowItWorksSection() {
       aria-labelledby="how-it-works-title"
       className="bg-ink-mobile lg:bg-ink"
     >
-      <Container className="pt-16 pb-[65px] lg:pt-[120px] lg:pb-[128px]">
+      <Container className="py-16 lg:pt-[120px] lg:pb-[128px]">
         <Eyebrow>{eyebrow}</Eyebrow>
         <h2
           id="how-it-works-title"

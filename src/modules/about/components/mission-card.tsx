@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { PhonePaper } from "@/components/ui/phone-paper";
 import { missionContent } from "../about.content";
 
 export function MissionCard() {
@@ -12,18 +13,7 @@ export function MissionCard() {
         loading="eager"
         className="-z-10 object-cover opacity-10 mix-blend-color-burn max-md:hidden"
       />
-      {/* The white behind it is part of the blend. */}
-      <div className="absolute top-0 left-0 -z-10 w-[768px] bg-white mix-blend-color-burn md:hidden">
-        <Image
-          src="/images/about/mission-paper.webp"
-          alt=""
-          width={1920}
-          height={1100}
-          sizes="(min-width: 768px) 1px, 768px"
-          loading="eager"
-          className="w-full opacity-10"
-        />
-      </div>
+      <PhonePaper />
       <Image
         src="/images/about/mark.svg"
         alt=""

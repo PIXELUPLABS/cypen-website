@@ -82,7 +82,7 @@ export function ReportViewer() {
           <PageStack sheets={sheets} />
           <p
             aria-live="polite"
-            className="absolute bottom-[20px] left-[19px] z-10 font-paper text-sm leading-[14px] text-[#bdbdb5] lg:bottom-[22px] lg:text-xs"
+            className="absolute bottom-[20px] left-[19px] z-10 font-paper text-xs leading-[14px] text-[#bdbdb5] lg:bottom-[22px]"
           >
             <span className="sr-only">Page </span>
             {pad(active + 1)} / {pad(count)}
@@ -107,10 +107,10 @@ export function ReportViewer() {
             <p className="font-mono text-sm leading-5 lg:text-base">
               {pad(active + 1)}
             </p>
-            <h3 className="mt-3 type-title text-2xl leading-[1.11] text-white/80 lg:leading-[1.2]">
+            <h3 className="mt-3 type-title text-2xl leading-[27px] text-white/80 lg:leading-[1.2]">
               {section.title}
             </h3>
-            <p className="mt-3 w-fit border border-lilac/15 bg-violet-surface px-2 py-1 type-tag text-[#be89d2]">
+            <p className="mt-3 w-fit border border-lilac/15 bg-violet-surface px-2 py-1 type-tag text-[#be89d2] max-lg:pr-[9px]">
               {section.audience}
             </p>
             {section.text && (
@@ -126,7 +126,7 @@ export function ReportViewer() {
                 >
                   <span
                     aria-hidden="true"
-                    className="grid size-5 shrink-0 place-items-center rounded-[2px] border border-white/5 bg-white/13 font-mono text-[11px] leading-none text-white/80"
+                    className="grid size-5 shrink-0 place-items-center rounded-[2px] border border-white/5 bg-white/13 font-mono text-[11px] leading-none text-white/80 max-lg:border-white/4 max-lg:bg-white/10"
                   >
                     {index + 1}
                   </span>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Container } from "@/components/ui/container";
+import { PhonePaper } from "@/components/ui/phone-paper";
 import { heroContent } from "../report.content";
 import { DownloadLink } from "./download-link";
 
@@ -11,11 +12,13 @@ export function ReportHero() {
       <Container className="text-center">
         <h1
           id="report-title"
-          className="mx-auto max-w-[345px] type-page-title text-balance md:max-w-none"
+          className="mx-auto max-w-[345px] type-page-title text-balance max-lg:tracking-[0.0058em] md:max-w-none"
         >
           {title}
         </h1>
-        <p className="mt-4 type-body-lg text-white/60">{subtitle}</p>
+        <p className="relative mt-4 type-body-lg text-white/60 max-lg:top-px">
+          {subtitle}
+        </p>
       </Container>
 
       <div className="relative isolate mt-10 pb-10 lg:mt-20 lg:pb-[112.5px]">
@@ -44,8 +47,9 @@ export function ReportHero() {
               sizes="(min-width: 1280px) 1213px, (min-width: 1024px) 96vw, 1px"
               className="-z-10 object-cover opacity-10 mix-blend-color-burn max-lg:hidden"
             />
+            <PhonePaper />
             <div className="flex flex-col items-start justify-between gap-6 p-6 pb-0 lg:min-w-0 lg:gap-8 lg:py-8 lg:pr-0 lg:pl-[32.6px] xl:w-[769px] xl:shrink-0">
-              <div className="flex flex-col gap-6 tracking-[-0.02em] text-white/60 lg:gap-[29px] lg:text-[22px] lg:leading-[29px]">
+              <div className="relative flex flex-col gap-6 tracking-[-0.02em] text-white/60 max-lg:top-px lg:gap-[29px] lg:text-[22px] lg:leading-[29px]">
                 {paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
@@ -59,7 +63,7 @@ export function ReportHero() {
               height={1000}
               sizes="(min-width: 1024px) 1px, (min-width: 768px) 420px, 88vw"
               preload
-              className="mx-auto mt-6 w-[calc(100%-48px)] max-w-[420px] lg:hidden"
+              className="mx-auto mt-6 aspect-[297/250] w-[calc(100%-48px)] max-w-[420px] lg:hidden"
             />
             <Image
               src="/images/report/cover.webp"

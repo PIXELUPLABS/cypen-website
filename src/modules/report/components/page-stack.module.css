@@ -58,6 +58,14 @@
   }
 }
 
+/* The smallest phones, where the page would touch the frame. */
+@media (max-width: 359px) {
+  .stack {
+    top: 40px;
+    transform: translateX(-50%) scale(0.55);
+  }
+}
+
 @media (min-width: 48rem) {
   .stack {
     --next: translate(23.1px, -33.2px) scale(1.041, 0.9746);

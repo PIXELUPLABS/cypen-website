@@ -13,9 +13,14 @@ export function PlatformSection() {
       className="py-16 lg:pt-[120px] lg:pb-[120px]"
     >
       <Container>
-        <Eyebrow>{eyebrow}</Eyebrow>
+        <Eyebrow className="max-lg:w-[194px] max-lg:[--brace-end:-0.2px]">
+          {eyebrow}
+        </Eyebrow>
         <div className="mt-4 flex flex-col gap-4 lg:mt-6 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
-          <h2 id="platform-title" className="type-heading">
+          <h2
+            id="platform-title"
+            className="type-heading max-lg:leading-[31px] max-lg:tracking-[-0.011em]"
+          >
             {title[0]} <br />
             {title[1]}
           </h2>
@@ -33,7 +38,7 @@ export function PlatformSection() {
             width={1372}
             height={1192}
             sizes="(min-width: 768px) 1px, 88vw"
-            className="w-full border border-white/12 md:hidden"
+            className="aspect-[345/300] w-full border border-white/12 md:hidden"
           />
           <Image
             src="/images/report/platform-dashboard.webp"

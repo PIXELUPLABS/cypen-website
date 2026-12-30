@@ -15,14 +15,12 @@ type ReportTabsProps = {
 /** A row that scrolls sideways when it does not fit. */
 export function ReportTabs({ active, panelId, onSelect }: ReportTabsProps) {
   const rowRef = useRef<HTMLDivElement>(null);
-  const isFirstRender = useRef(true);
+  const shown = useRef(active);
 
   // Keep the selected tab in sight. Only the row moves, never the page.
   useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
+    if (shown.current === active) return;
+    shown.current = active;
     const row = rowRef.current;
     const tab = row?.children[active] as HTMLElement | undefined;
     if (!row || !tab) return;
@@ -78,11 +76,11 @@ export function ReportTabs({ active, panelId, onSelect }: ReportTabsProps) {
               className="group relative isolate h-46 w-[145px] shrink-0 text-left focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-lilac/60"
             >
               <span
-                className={`absolute inset-0 -z-10 border-t-2 border-lilac bg-linear-to-b from-violet/12 to-transparent transition-opacity duration-400 ease-out ${isSelected ? "" : "opacity-0"}`}
+                className={`absolute inset-0 -z-10 border-t-2 border-lilac bg-linear-to-b from-violet/12 to-transparent transition-opacity duration-400 ease-out max-lg:bg-[linear-gradient(rgb(131_32_197/0.12),rgb(2_2_2/0.12)_123%)] ${isSelected ? "" : "opacity-0"}`}
               />
               <TabTile index={index} isSelected={isSelected} />
               <span
-                className={`absolute top-28 left-2.5 font-paper text-xs leading-[14px] transition-colors duration-400 ${isSelected ? "text-lilac" : "text-[#8a8a85]"}`}
+                className={`absolute top-28 left-2.5 font-paper text-xs leading-[14px] transition-colors duration-400 ${isSelected ? "text-lilac" : "text-[#6e6e6a] lg:text-[#8a8a85]"}`}
               >
                 {String(index + 1).padStart(2, "0")}
               </span>

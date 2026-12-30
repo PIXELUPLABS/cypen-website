@@ -20,18 +20,21 @@ export const audiencesContent = {
   items: [
     {
       image: "/images/report/engineers.webp",
+      phoneImage: "/images/report/engineers-mobile.webp",
       label: "For your engineers",
       title: ["Know what to fix", "and how to fix it."],
       text: "Give your engineers the evidence to reproduce each finding, understand its impact and implement the recommended fix.",
     },
     {
       image: "/images/report/customers.webp",
+      phoneImage: "/images/report/customers-mobile.webp",
       label: "For your customers",
       title: ["Give them confidence", "in your security."],
       text: "When an enterprise customer asks for your latest penetration test, you have a clear executive summary and an attestation ready to share.",
     },
     {
       image: "/images/report/auditors.webp",
+      phoneImage: "/images/report/auditors-mobile.webp",
       label: "For your auditors",
       title: ["Provide evidence", "of security testing."],
       text: "Give your auditors a record of what was tested, how it was tested, what was found and how findings were addressed.",
@@ -55,6 +58,7 @@ export const reportSections: readonly ReportSection[] = [
   {
     title: "Executive Summary",
     image: "/images/report/page-executive-summary.webp",
+    phoneImage: "/images/report/page-executive-summary-mobile.webp",
     audience: "For leadership and customers",
     text: "Understand the overall risk to your organisation, the most significant findings and what we recommend addressing first, without having to read the technical details.",
     contents: [

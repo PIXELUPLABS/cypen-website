@@ -28,7 +28,7 @@ export function PartnerTypesSection() {
   return (
     <section
       aria-labelledby="types-title"
-      className="relative isolate px-6 pt-[116.2px] pb-16 md:px-8 lg:pt-[208.7px] lg:pb-[120px]"
+      className="relative isolate px-6 pt-[115.2px] pb-16 md:px-8 md:pt-[116.2px] lg:pt-[208.7px] lg:pb-[120px]"
     >
       {art.map(({ name, width, height, className }) => (
         <Image
@@ -41,27 +41,32 @@ export function PartnerTypesSection() {
           className={`absolute -z-10 ${className}`}
         />
       ))}
-      <h2 id="types-title" className="text-center type-heading">
+      <h2
+        id="types-title"
+        className="relative text-center type-heading max-md:top-[1.7px] max-md:text-2xl max-md:leading-8 max-md:tracking-[-0.0125em]"
+      >
         {title}
       </h2>
-      <ul className="mx-auto mt-[32.4px] grid max-w-[914px] gap-4 md:grid-cols-2 lg:mt-[83.7px] lg:grid-cols-[repeat(2,447px)] lg:gap-[18px]">
+      <ul className="mx-auto mt-8 grid max-w-[914px] gap-4 md:mt-[32.4px] md:grid-cols-2 lg:mt-[83.7px] lg:grid-cols-[repeat(2,447px)] lg:gap-[18px]">
         {types.map(({ icon, title: name, text }, index) => (
           <li
             key={icon}
             className="relative isolate flex min-h-60 flex-col justify-between overflow-hidden bg-[#101010] p-6 pb-[23px] lg:min-h-[324px] lg:p-[22px] lg:pb-[21px]"
           >
             {index === 0 && (
-              <Image
-                src="/images/partners/grain.webp"
-                alt=""
-                fill
-                // In view on phones when the page opens.
-                loading="eager"
-                fetchPriority="high"
-                // Already small. The optimizer would make it heavier.
-                unoptimized
-                className="-z-10 object-cover object-left-top opacity-10 mix-blend-color-burn"
-              />
+              <picture className="contents">
+                <source
+                  media="(min-width: 768px)"
+                  srcSet="/images/partners/grain.webp"
+                  className="hidden"
+                />
+                <img
+                  src="/images/partners/grain-phone.webp"
+                  alt=""
+                  decoding="async"
+                  className="absolute top-0 left-0 -z-10 h-[300px] w-[720px] max-w-none mix-blend-multiply md:size-full md:object-cover md:object-left-top md:opacity-10 md:mix-blend-color-burn"
+                />
+              </picture>
             )}
             <div
               aria-hidden="true"
@@ -74,7 +79,9 @@ export function PartnerTypesSection() {
               height={47}
             />
             <div>
-              <h3 className="type-title text-2xl leading-[1.4]">{name}</h3>
+              <h3 className="type-title text-2xl leading-[1.4] max-md:tracking-[-0.002em]">
+                {name}
+              </h3>
               <p className="mt-2.5 max-w-[304px] leading-[22px] tracking-[-0.02em] text-white/64">
                 {text}
               </p>

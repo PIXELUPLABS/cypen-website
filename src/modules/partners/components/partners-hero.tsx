@@ -21,13 +21,16 @@ export function PartnersHero() {
     >
       <Pluses positions={pluses} className="text-[#535353]" />
       <div className="flex flex-col items-center px-6 text-center">
-        <h1 id="partners-title" className="type-page-title">
+        <h1
+          id="partners-title"
+          className="type-page-title max-md:tracking-[-0.0096em]"
+        >
           {title}
         </h1>
-        <p className="mt-4 type-body-lg text-white/60 max-lg:leading-[21.33px]">
+        <p className="mt-4 type-body-lg text-white/60 max-lg:leading-[21.33px] max-md:mt-[15.4px] max-md:leading-[21.5px]">
           {text}
         </p>
-        <div className="mt-[23.5px] flex lg:mt-[34px]">
+        <div className="mt-[23.5px] flex max-md:mt-6 lg:mt-[34px]">
           <ApplyLink>{button}</ApplyLink>
         </div>
       </div>

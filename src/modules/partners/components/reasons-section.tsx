@@ -13,12 +13,15 @@ export function ReasonsSection() {
   return (
     <section
       aria-labelledby="reasons-title"
-      className="overflow-x-clip pt-[61.9px] pb-16 lg:pt-[96.2px] lg:pb-[100px]"
+      className="overflow-x-clip pt-16 pb-16 md:pt-[61.9px] lg:pt-[96.2px] lg:pb-[100px]"
     >
-      <h2 id="reasons-title" className="px-6 text-center type-heading">
+      <h2
+        id="reasons-title"
+        className="relative px-6 text-center type-heading max-md:top-[1.7px] max-md:text-2xl max-md:leading-[26.86px] max-md:tracking-[-0.011em]"
+      >
         {title}
       </h2>
-      <div className="relative isolate mt-[58px] px-6 md:px-8 lg:mt-[93.2px]">
+      <div className="relative isolate mt-15 px-6 md:mt-[58px] md:px-8 lg:mt-[93.2px]">
         <div className="mx-auto max-w-[1224px] lg:relative">
           {bands.map(({ side, position }) => (
             <picture key={side}>
@@ -31,7 +34,7 @@ export function ReasonsSection() {
                 srcSet={`/images/partners/veins-${side}.webp`}
               />
               <img
-                src={`/images/partners/band-${side}-mobile.webp`}
+                src={`/images/partners/band-${side}-phone.webp`}
                 alt=""
                 loading="lazy"
                 decoding="async"
@@ -43,7 +46,7 @@ export function ReasonsSection() {
             {reasons.map(({ icon, title: name, text }, index) => (
               <li
                 key={icon}
-                className={`relative flex flex-col gap-10 p-6 pb-[23px] xl:justify-between ${index > 0 ? "max-md:pt-[25px] xl:pl-[25px]" : ""}`}
+                className={`relative flex flex-col gap-10 p-6 md:pb-[23px] xl:justify-between ${index > 0 ? "max-md:pt-[25px] xl:pl-[25px]" : ""}`}
               >
                 {index > 0 && (
                   <span
@@ -68,7 +71,7 @@ export function ReasonsSection() {
                   <h3 className="type-title text-xl leading-[22.5px]">
                     {name}
                   </h3>
-                  <p className="mt-[13px] leading-[21px] tracking-[-0.02em] text-white/64">
+                  <p className="mt-3 leading-[21px] tracking-[-0.02em] text-white/64 md:mt-[13px]">
                     {text}
                   </p>
                 </div>

@@ -18,7 +18,7 @@ export function ApplySection() {
       id={APPLY_ID}
       tabIndex={-1}
       aria-labelledby="apply-title"
-      className="relative isolate pt-[66.7px] pb-16 outline-none lg:pt-40 lg:pb-[142px]"
+      className="relative isolate pt-16 pb-16 outline-none md:pt-[66.7px] lg:pt-40 lg:pb-[142px]"
     >
       <Pluses positions={pluses} className="text-rust" />
       <Image
@@ -31,14 +31,17 @@ export function ApplySection() {
       />
       <Container className="lg:grid lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)] lg:justify-between lg:gap-x-10 xl:grid-cols-[471px_607px]">
         <div className="lg:pt-[9.7px] xl:pl-[5px]">
-          <h2 id="apply-title" className="type-heading">
+          <h2
+            id="apply-title"
+            className="type-heading max-md:text-2xl max-md:leading-[36.57px] max-md:tracking-[-0.005em]"
+          >
             {title}
           </h2>
-          <p className="mt-[15.7px] leading-6 tracking-[-0.02em] text-white/60 lg:mt-[17.7px]">
+          <p className="mt-[12.8px] leading-6 tracking-[-0.02em] text-white/60 md:mt-[15.7px] lg:mt-[17.7px]">
             {text}
           </p>
         </div>
-        <div className="relative mt-[39px] max-lg:[--field-gap:16px] lg:mt-0 lg:pl-[13px]">
+        <div className="relative mt-[39.2px] max-lg:[--field-gap:16px] md:mt-[39px] lg:mt-0 lg:pl-[13px]">
           <div
             aria-hidden="true"
             className="absolute top-[3px] bottom-0 left-0 dash-y text-white/25 max-lg:hidden"

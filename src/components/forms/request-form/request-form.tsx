@@ -128,6 +128,14 @@ export function RequestForm({
             {...getTextFieldProps("phone")}
             type="tel"
             autoComplete="tel"
+            hint={
+              look === "lined" ? (
+                <>
+                  {fieldLabels.phone}
+                  <span className="lg:hidden"> no.</span>
+                </>
+              ) : undefined
+            }
           />
         </div>
         {requestFields[source].includes("domains") && (

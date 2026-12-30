@@ -98,7 +98,9 @@ export function FeaturesSection() {
         <FeatureCard
           icon="icon-know"
           paper={{ name: "grain-profile", sizes: "(min-width: 1440px) 1382px" }}
-          title={profile.title}
+          title={
+            <span className="max-md:tracking-[-0.011em]">{profile.title}</span>
+          }
           text={profile.text}
           textClassName="md:max-w-[485px] xl:absolute xl:top-[289.35px] xl:left-[0.5px] xl:pt-0"
           className="lg:col-span-2 xl:h-[480px]"

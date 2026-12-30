@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { Field, getControlStyles, hintLooks } from "./field";
 import type { FieldLook } from "./request-form.types";
 
@@ -25,7 +25,11 @@ const getInputProps = ({ id, name, error }: FieldProps) => ({
   "aria-describedby": error ? `${id}-error` : undefined,
 });
 
-type HintProps = { look: FieldLook; className?: string; children: string };
+type HintProps = {
+  look: keyof typeof hintLooks;
+  className?: string;
+  children: ReactNode;
+};
 
 /** Shown in braces while the field is empty, with the caret drawn before it. */
 function Hint({ look, className = "inset-0", children }: HintProps) {
@@ -47,7 +51,10 @@ function Hint({ look, className = "inset-0", children }: HintProps) {
 }
 
 type TextFieldProps = Omit<ComponentProps<"input">, keyof FieldProps> &
-  FieldProps;
+  FieldProps & {
+    /** Shown while the field is empty, in place of the label. */
+    hint?: ReactNode;
+  };
 
 export function TextField({
   id,
@@ -56,6 +63,7 @@ export function TextField({
   look,
   error,
   className,
+  hint = label,
   ...props
 }: TextFieldProps) {
   const field = { id, name, label, look, error, className };
@@ -67,7 +75,7 @@ export function TextField({
         className={`${inputStyles} ${getControlStyles(look)}`}
         {...props}
       />
-      <Hint look={look}>{label}</Hint>
+      <Hint look={look}>{hint}</Hint>
     </Field>
   );
 }
@@ -91,10 +99,10 @@ export function TextAreaField({
     <Field {...field}>
       <textarea
         {...getInputProps(field)}
-        className={`${inputStyles} block min-h-[120px] resize-none py-[7px] ${getControlStyles(look)}`}
+        className={`${inputStyles} block h-[120px] resize-none py-[7px] ${getControlStyles("area")}`}
         {...props}
       />
-      <Hint look={look} className="inset-x-0 top-2">
+      <Hint look="area" className="inset-x-0 top-2">
         {hint}
       </Hint>
     </Field>

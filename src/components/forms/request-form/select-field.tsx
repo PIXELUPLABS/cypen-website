@@ -74,7 +74,7 @@ export function SelectField({
         {value || (
           <span
             aria-hidden="true"
-            className={`flex uppercase ${look === "boxed" ? "gap-[8.6px] lg:gap-2" : "gap-2"}`}
+            className="flex gap-[8.6px] uppercase lg:gap-2"
           >
             <span className="text-white/40">{"{"}</span>
             <span
@@ -86,7 +86,7 @@ export function SelectField({
           </span>
         )}
         <ChevronDownIcon
-          className={`ml-auto size-3 text-white/60 transition-transform duration-200 ease-out ${isOpen ? "rotate-180" : ""}`}
+          className={`ml-auto size-3 text-white/60 transition-transform duration-200 ease-out ${look === "lined" ? "max-lg:-translate-y-px" : ""} ${isOpen ? "rotate-180" : ""}`}
         />
       </button>
       <div

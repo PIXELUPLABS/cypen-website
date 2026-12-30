@@ -1,46 +1,8 @@
 import { featuresContent } from "../attack-surface.content";
 import { AssetProfile } from "./asset-profile";
 import { FeatureCard } from "./feature-card";
-
-type IllustrationProps = {
-  /** File name in `public/images/attack-surface`, without "-mobile". */
-  name: string;
-  alt: string;
-  size: { width: number; height: number };
-  mobileSize: { width: number; height: number };
-  /** For the drawing that is on screen when the page opens. */
-  priority?: boolean;
-  className: string;
-};
-
-/** The phone design has its own drawing, with larger labels. */
-function Illustration({
-  name,
-  alt,
-  size,
-  mobileSize,
-  priority = false,
-  className,
-}: IllustrationProps) {
-  return (
-    <picture>
-      <source
-        media="(min-width: 768px)"
-        srcSet={`/images/attack-surface/${name}.svg`}
-        {...size}
-      />
-      <img
-        src={`/images/attack-surface/${name}-mobile.svg`}
-        alt={alt}
-        {...mobileSize}
-        loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : undefined}
-        decoding="async"
-        className={`h-auto w-[calc(100%+1px)] max-w-none md:absolute md:-bottom-px md:-left-px ${className}`}
-      />
-    </picture>
-  );
-}
+import { FindIllustration } from "./find-illustration";
+import { ViewIllustration } from "./view-illustration";
 
 export function FeaturesSection() {
   const { find, view, profile } = featuresContent;
@@ -62,14 +24,7 @@ export function FeaturesSection() {
           textClassName="md:max-w-[454px]"
           className="md:h-[600px] xl:h-[680px]"
         >
-          <Illustration
-            name="find-map"
-            alt={find.imageAlt}
-            size={{ width: 796, height: 594 }}
-            mobileSize={{ width: 344, height: 290 }}
-            priority
-            className="md:w-[99.25%]"
-          />
+          <FindIllustration alt={find.imageAlt} />
         </FeatureCard>
         <FeatureCard
           icon="icon-view"
@@ -87,13 +42,7 @@ export function FeaturesSection() {
           textClassName="md:max-w-[479px]"
           className="md:h-[770px] lg:h-[600px] xl:h-[680px]"
         >
-          <Illustration
-            name="edge-map"
-            alt={view.imageAlt}
-            size={{ width: 562, height: 446 }}
-            mobileSize={{ width: 344, height: 286 }}
-            className="mt-1 md:mt-0 md:w-[calc(100%+2px)]"
-          />
+          <ViewIllustration alt={view.imageAlt} />
         </FeatureCard>
         <FeatureCard
           icon="icon-know"

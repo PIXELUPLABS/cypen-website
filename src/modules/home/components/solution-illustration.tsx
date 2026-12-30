@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { type CSSProperties, useRef, useState } from "react";
 import type { SolutionIllustrationName } from "../home.types";
-import { useInView } from "../hooks/use-in-view";
+import { useInView } from "@/lib/use-in-view";
 import { solutionDetails } from "./solution-details";
 import { SolutionGrid } from "./solution-grid";
 import { textures } from "./solution-illustration.data";

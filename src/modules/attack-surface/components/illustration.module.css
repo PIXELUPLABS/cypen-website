@@ -1,0 +1,174 @@
+/*
+ * Motion of the illustrations. Without any of it they are the drawings from the
+ * design, so everything ends there. `--at` is when an element starts, in
+ * milliseconds from the start of the illustration.
+ */
+
+/* Only seen while they move. */
+.pulse,
+.sheen,
+.ring,
+.outline {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .stage * {
+    animation-delay: calc(250ms + var(--at, 0) * 1ms);
+    animation-fill-mode: backwards;
+  }
+
+  .stage:not([data-playing]) * {
+    animation-play-state: paused;
+  }
+
+  /* Once */
+
+  .draw {
+    animation-name: draw;
+    animation-duration: var(--for, 700ms);
+    animation-timing-function: var(--ease, var(--ease-soft));
+  }
+
+  .land {
+    animation-name: land;
+    animation-duration: 600ms;
+    animation-timing-function: var(--ease-out);
+  }
+
+  .appear {
+    animation-name: appear;
+    animation-duration: 500ms;
+    animation-timing-function: ease-out;
+  }
+
+  .pop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-name: pop;
+    animation-duration: 400ms;
+    animation-timing-function: var(--ease-out);
+  }
+
+  /* The line is only drawn by this one. Then the one with the glow takes over. */
+  .outline {
+    animation:
+      draw var(--for) linear,
+      hand-over calc(var(--for) + 600ms) linear;
+    animation-delay: calc(250ms + var(--at, 0) * 1ms);
+    animation-fill-mode: backwards;
+  }
+
+  /* Again and again */
+
+  .pulse {
+    animation-name: travel;
+    animation-duration: var(--period);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .sheen {
+    animation-name: sheen;
+    animation-duration: var(--period);
+    animation-iteration-count: infinite;
+  }
+
+  .ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-name: ring;
+    animation-duration: var(--period);
+    animation-iteration-count: infinite;
+  }
+
+  /* Out of sight until its first time. */
+  .stage .ring {
+    animation-fill-mode: none;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.01;
+  }
+  to {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hand-over {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+/* A light going along a line. It is `--length` long, and there after 22%. */
+@keyframes travel {
+  0% {
+    stroke-dashoffset: var(--length);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 1;
+  }
+  22%,
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+
+/* A cube catching the light just before it goes. */
+@keyframes sheen {
+  0%,
+  16%,
+  100% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+}
+
+@keyframes ring {
+  0% {
+    scale: 1;
+    opacity: 0.8;
+    animation-timing-function: var(--ease-out);
+  }
+  16%,
+  100% {
+    scale: 2.4;
+    opacity: 0;
+  }
+}

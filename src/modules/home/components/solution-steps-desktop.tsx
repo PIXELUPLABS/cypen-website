@@ -12,7 +12,6 @@ type SolutionStepsProps = {
 /** The space between two names, and the room for the number above the current. */
 const NAME_STEP = 107;
 const NUMBER_HEIGHT = 24;
-const NAMES_SHOWN = 3;
 
 /** The small plus sits where the picture behind the window leaves room. */
 const plusPositions: Record<SolutionIllustrationName, string> = {
@@ -43,9 +42,6 @@ export function SolutionStepsDesktop({
   active,
   onSelect,
 }: SolutionStepsProps) {
-  // Three names show at a time. The list moves up once the current one is below.
-  const firstShown = Math.max(0, active - (NAMES_SHOWN - 1));
-
   return (
     <div className="relative flex h-full items-center justify-between gap-8 pl-[18px]">
       <div className="absolute top-[-14px] left-0 h-[740px] dash-y text-black/25" />
@@ -55,10 +51,11 @@ export function SolutionStepsDesktop({
       <ul className="relative h-[273px] w-[315.3px] shrink">
         {steps.map((step, index) => {
           const isCurrent = index === active;
-          const isHidden =
-            index < firstShown || index >= firstShown + NAMES_SHOWN;
+          // The current name stays in the middle and the list moves up through it,
+          // with only the names right above and below it showing.
+          const isHidden = Math.abs(index - active) > 1;
           const top =
-            (index - firstShown) * NAME_STEP +
+            (index - active + 1) * NAME_STEP +
             (index < active ? 0 : NUMBER_HEIGHT);
 
           return (

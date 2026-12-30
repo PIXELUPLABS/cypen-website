@@ -5,10 +5,8 @@ export type FindingRow = {
   tone: "neutral" | "alert" | "fixed";
 };
 
-export type RequestRow = {
-  label: string;
-  isFlagged?: boolean;
-};
+export type SolutionIllustrationName =
+  "visibility" | "depth" | "remediate" | "continuous";
 
 export type SolutionStep = {
   name: string;
@@ -16,12 +14,7 @@ export type SolutionStep = {
   label: string;
   description: string;
   href: Route;
-  card: {
-    title: string;
-    /** Shown before each row, `{}` or `*` in the design. */
-    marker: string;
-    rows: readonly RequestRow[];
-  };
+  illustration: SolutionIllustrationName;
 };
 
 export type HowItWorksItem = {

@@ -121,19 +121,11 @@ export const solutionContent = {
   steps: [
     {
       name: "Visibility",
-      label: "01",
+      label: "One liner",
       description:
-        "Find internet-facing assets missing from your inventory and keep them in view as your attack surface changes.",
+        "Find internet-facing assets missing from your Known Assets and keep them in view as your attack surface changes.",
       href: routes.howCypenWorks,
-      card: {
-        title: "acme.com",
-        marker: "*",
-        rows: [
-          { label: "api.acme.com" },
-          { label: "staging.acme.com", isFlagged: true },
-          { label: "vpn.acme.com" },
-        ],
-      },
+      illustration: "visibility",
     },
     {
       name: "Depth",
@@ -141,29 +133,23 @@ export const solutionContent = {
       description:
         "Cypen reasons and tests like an attacker to identify unintended behaviours in applications. Minor weaknesses are changed into a single exploit path with elevated impact.",
       href: routes.howCypenWorks,
-      card: {
-        title: "/api/users",
-        marker: "{}",
-        rows: [
-          { label: "GET" },
-          { label: "POST", isFlagged: true },
-          { label: "PUT" },
-        ],
-      },
+      illustration: "depth",
     },
     {
       name: "Remediate",
-      label: "03",
-      description: COPY_TO_COME,
+      label: "One liner",
+      description:
+        "Reduce your Mean-Time-To-Remediate (MTTR) to 1 day, 98.5% faster than the industry average. Drop a copy-paste remediation prompt straight into your AI-coding assistant.",
       href: routes.howCypenWorks,
-      card: { title: "", marker: "", rows: [] },
+      illustration: "remediate",
     },
     {
       name: "Continuous",
-      label: "04",
-      description: COPY_TO_COME,
+      label: "One liner",
+      description:
+        "See how changes to your systems affect your exposure. Check whether new vulnerabilities apply and retest fixes before closing findings.",
       href: routes.howCypenWorks,
-      card: { title: "", marker: "", rows: [] },
+      illustration: "continuous",
     },
   ] satisfies SolutionStep[],
 };

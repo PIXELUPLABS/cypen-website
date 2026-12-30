@@ -2,7 +2,7 @@ import type { MouseEvent } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import type { SolutionStep } from "../home.types";
 import { useSteadyScroll } from "../hooks/use-steady-scroll";
-import { SolutionCard, SolutionIllustration } from "./solution-illustration";
+import { SolutionIllustration } from "./solution-illustration";
 
 type SolutionStepsProps = {
   steps: readonly SolutionStep[];
@@ -71,9 +71,10 @@ export function SolutionStepsMobile({
             >
               <div className={getFade(isActive)}>
                 <div className="pt-[31.4px] pb-1.5 md:flex md:items-center md:gap-10">
-                  <SolutionIllustration className="mx-auto max-[341px]:left-0 max-[341px]:-ml-2.5 max-md:-left-[3.5px] max-md:h-[272px] md:mx-0 md:shrink-0">
-                    <SolutionCard card={step.card} />
-                  </SolutionIllustration>
+                  <SolutionIllustration
+                    names={[step.illustration]}
+                    className="mx-auto max-[341px]:left-0 max-[341px]:-ml-2.5 max-md:-left-[3.5px] md:mx-0 md:shrink-0"
+                  />
                   <div className="mt-10 flex gap-[11px] md:mt-0">
                     <div className="dash-y shrink-0 text-black/25" />
                     <div className="flex flex-col gap-[35px]">

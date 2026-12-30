@@ -18,7 +18,7 @@ export const getControlStyles = (look: FieldLook) =>
 
 /** The size and spacing of the name shown in an empty field. */
 export const hintLooks = {
-  boxed: "pl-2 text-lg [--gap:8px]",
+  boxed: "pl-2 text-lg [--gap:8.6px] lg:[--gap:8px]",
   lined: "pb-px pl-3 text-base [--gap:8px] lg:pl-2 lg:text-lg lg:[--gap:11px]",
 } as const;
 

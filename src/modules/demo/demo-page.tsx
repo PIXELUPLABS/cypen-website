@@ -16,7 +16,7 @@ export function DemoPage() {
       <Container className="lg:grid lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:justify-between lg:gap-x-10 xl:grid-cols-[453px_607px]">
         <h1
           id="demo-title"
-          className="type-page-title text-[40px] leading-[1.1] tracking-[calc(-0.03em+var(--display-tracking-offset))] lg:text-[60px] lg:leading-[1.1]"
+          className="relative type-page-title text-[40px] leading-[1.1] tracking-[calc(-0.03em+var(--display-tracking-offset))] max-lg:left-[0.5px] max-lg:tracking-[-0.005em] lg:text-[60px] lg:leading-[1.1]"
         >
           {title[0]} <br />
           {title[1]}
@@ -26,7 +26,7 @@ export function DemoPage() {
             aria-hidden="true"
             className="absolute top-[3px] bottom-0 left-0 dash-y-fit text-white/25 [--dash-length:6.03px] [--dash-period:8.04px] max-lg:hidden"
           />
-          <div className="max-w-[594px]">
+          <div className="max-w-[594px] max-lg:[&_[type=submit]>span]:pr-[11px]">
             <RequestForm
               source="demo"
               look="boxed"
@@ -53,13 +53,22 @@ export function DemoPage() {
         aria-hidden="true"
         className="absolute bottom-0 left-[calc(50%+2.5px)] h-2.5 overflow-hidden lg:left-[calc(50%-313px)] lg:h-[39px]"
       >
+        {/* Fine dots, which would blur if the picture was compressed again. */}
+        <Image
+          src="/images/demo/footer-art-mobile.webp"
+          alt=""
+          width={152}
+          height={10}
+          unoptimized
+          className="max-w-none lg:hidden"
+        />
         <Image
           src="/images/demo/footer-art.webp"
           alt=""
           width={832}
           height={156}
-          sizes="(min-width: 1024px) 208px, 152px"
-          className="h-auto w-[152px] max-w-none lg:w-[208px]"
+          sizes="(min-width: 1024px) 208px, 1px"
+          className="h-auto w-[208px] max-w-none max-lg:hidden"
         />
       </div>
     </section>

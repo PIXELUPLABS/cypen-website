@@ -72,7 +72,10 @@ export function SelectField({
         className={`${getControlStyles(look)} flex items-center gap-2 focus-visible:not-aria-invalid:border-lilac aria-expanded:border-lilac aria-expanded:bg-control`}
       >
         {value || (
-          <span aria-hidden="true" className="flex gap-2 uppercase">
+          <span
+            aria-hidden="true"
+            className={`flex uppercase ${look === "boxed" ? "gap-[8.6px] lg:gap-2" : "gap-2"}`}
+          >
             <span className="text-white/40">{"{"}</span>
             <span
               className={look === "lined" ? "text-white/60" : "text-white/80"}

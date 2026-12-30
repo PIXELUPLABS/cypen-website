@@ -56,8 +56,8 @@ type NavMenuPanelProps = NavMenuBox & {
 };
 
 /**
- * The tiles under a header menu. The highlight starts on the first and glides
- * to the one that is pointed at or focused.
+ * The tiles under a header menu. None is highlighted until one is pointed at
+ * or focused. The highlight fades in there, and glides from tile to tile.
  */
 export function NavMenuPanel({
   id,
@@ -67,8 +67,15 @@ export function NavMenuPanel({
   onNavigate,
   ...box
 }: NavMenuPanelProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const reset = () => setActiveIndex(0);
+  const [highlight, setHighlight] = useState({
+    /** Stays after leaving, so it fades out where it was. */
+    index: 0,
+    isShown: false,
+    glides: false,
+  });
+  const activate = (index: number) =>
+    setHighlight(({ isShown }) => ({ index, isShown: true, glides: isShown }));
+  const clear = () => setHighlight((last) => ({ ...last, isShown: false }));
   const fade = box.isSwitching
     ? `transition-[opacity,visibility,translate] ease-glide ${offset === 0 ? "duration-350" : "duration-250"}`
     : "";
@@ -83,24 +90,31 @@ export function NavMenuPanel({
       )}
       <div
         id={id}
-        onPointerLeave={reset}
-        onBlur={reset}
         className={`${place} mt-[21.5px] h-[104px] overflow-clip border border-transparent ${getMotion(box)} ${isOpen ? "" : "pointer-events-none"}`}
         style={getPlace(box)}
       >
         <div className={`relative w-max ${fade} ${look} ${slide}`}>
           <div
-            className="absolute inset-y-0 left-0 w-(--tile) border-t-2 border-lilac bg-violet-surface transition-[translate] duration-300 ease-glide"
-            style={{ translate: `${activeIndex * 100}%` }}
+            className={`absolute inset-y-0 left-0 w-(--tile) border-t-2 border-lilac bg-violet-surface ease-glide ${highlight.glides ? "transition-[translate,opacity] duration-300" : "transition-opacity duration-200"} ${highlight.isShown ? "" : "opacity-0"}`}
+            style={{ translate: `${highlight.index * 100}%` }}
           />
-          <ul className="relative flex">
+          <ul
+            className="relative flex"
+            onPointerLeave={clear}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) clear();
+            }}
+          >
             {menu.tiles.map((tile, index) => (
               <li key={tile.label}>
                 <NavTileLink
                   tile={tile}
-                  isActive={index === activeIndex}
-                  onActivate={() => setActiveIndex(index)}
-                  onNavigate={onNavigate}
+                  isActive={highlight.isShown && index === highlight.index}
+                  onActivate={() => activate(index)}
+                  onNavigate={() => {
+                    clear();
+                    onNavigate();
+                  }}
                 />
               </li>
             ))}

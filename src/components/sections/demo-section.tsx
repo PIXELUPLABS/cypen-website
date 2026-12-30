@@ -82,7 +82,7 @@ export function DemoSection({ source }: DemoSectionProps) {
         </p>
         <EmailForm
           source={source}
-          fieldClassName="lg:w-[300px]"
+          fieldWidth={300}
           className="mt-10 md:max-w-[457px] lg:mt-[83px] lg:max-w-none"
         />
       </div>

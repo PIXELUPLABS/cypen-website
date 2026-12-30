@@ -54,8 +54,9 @@ export function SiteFooter() {
           </div>
           <EmailForm
             source="footer"
-            className="w-full max-w-[315px] md:max-w-[457px] lg:mr-[7px] lg:mb-[3px] lg:w-[31.8vw]"
-            fieldClassName="lg:flex-1"
+            // On phones the message under the form may be wider than the field.
+            className="w-full max-w-[315px] md:max-w-[457px] lg:mr-[7px] lg:mb-[3px] lg:w-[31.8vw] max-md:[&>[role=alert]]:w-[calc(100vw-48px)]"
+            fieldWidth="full"
           />
         </div>
       </div>

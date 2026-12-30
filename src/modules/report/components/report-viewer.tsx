@@ -141,7 +141,7 @@ export function ReportViewer() {
               placeholder="Enter email"
               submitLabel={downloadLabel}
               isStacked
-              fieldClassName="lg:w-[285px]"
+              fieldWidth={285}
               className="mt-6 lg:mt-0"
             />
           </div>

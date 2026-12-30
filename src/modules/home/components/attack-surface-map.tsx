@@ -147,7 +147,7 @@ const pings = [
     y: 218,
     colour: "#F5BF8F",
     label: "3389",
-    origin: "max-md:origin-right max-md:-translate-y-2",
+    origin: "max-md:origin-right max-md:-translate-x-5 max-md:-translate-y-2",
   },
   { x: 390.8, y: 438.1, colour: "#DBABF2", label: "22", origin: "" },
 ];

@@ -12,12 +12,18 @@ const em = (pixels: number) => `${pixels / TEXT}em`;
 /** Rows are 40px apart. The exploitable one takes the eighth place. */
 const HIDDEN_PLACE = 7;
 
-/** Phones show less of the report, so it sits higher there. */
-type View = { height: number; top: number; phoneTop: number };
+/** Phones show less of the report. It sits higher there, below the slide marks. */
+type View = {
+  height: number;
+  top: number;
+  phoneTop: number;
+  phoneHeight?: number;
+};
 
 function getView(step: number): View {
-  if (step >= cardSteps.flood) return { height: 646, top: 44, phoneTop: 44 };
-  if (step >= cardSteps.faster) return { height: 326, top: 149, phoneTop: 38 };
+  if (step >= cardSteps.flood) return { height: 646, top: 44, phoneTop: 58 };
+  if (step >= cardSteps.faster)
+    return { height: 326, top: 149, phoneTop: 58, phoneHeight: 311 };
   return { height: 166, top: 229, phoneTop: 117 };
 }
 
@@ -113,7 +119,7 @@ function ExploitableRow({ step }: { step: number }) {
       style={
         {
           "--top": em(363),
-          "--phone-top": em(285),
+          "--phone-top": em(299),
           height: em(43),
           "--left": em(177),
           "--width": em(666),
@@ -171,7 +177,7 @@ type ScannerReportProps = { step: number };
 /** Frames 3a, 3b and 3c of the storyboard: findings pile up. */
 export function ScannerReport({ step }: ScannerReportProps) {
   const isShown = step >= cardSteps.report;
-  const { height, top, phoneTop } = getView(step);
+  const { height, top, phoneTop, phoneHeight = height } = getView(step);
   const isFast = step >= cardSteps.faster;
   const count = report.counts[Math.max(0, step - cardSteps.report)];
   const sheet = "absolute border border-white/10 max-md:hidden";
@@ -181,12 +187,13 @@ export function ScannerReport({ step }: ScannerReportProps) {
       className={`absolute inset-0 font-paper text-[length:calc(var(--unit)*10.283)] leading-[1.33] tracking-[0.06em] uppercase transition-opacity duration-600 ${isShown ? "delay-300" : "opacity-0"}`}
     >
       <div
-        className="absolute transition-[top,height] duration-1000 ease-glide max-md:inset-x-[3%] max-md:top-(--phone-top) md:top-(--top) md:left-(--left) md:w-(--width)"
+        className="absolute transition-[top,height] duration-1000 ease-glide max-md:inset-x-[3%] max-md:top-(--phone-top) max-md:h-(--phone-height) md:top-(--top) md:left-(--left) md:h-(--height) md:w-(--width)"
         style={
           {
             "--top": em(top),
             "--phone-top": em(phoneTop),
-            height: em(height),
+            "--height": em(height),
+            "--phone-height": em(phoneHeight),
             "--left": em(259),
             "--width": em(643),
           } as CSSProperties
@@ -228,8 +235,8 @@ export function ScannerReport({ step }: ScannerReportProps) {
             <Row key={row.id} row={row} index={index} step={step} />
           ))}
           <div
-            className="absolute"
-            style={{ bottom: em(14.3), left: em(12.14), right: em(12) }}
+            className="absolute bottom-[0.78em] md:bottom-[1.39em]"
+            style={{ left: em(12.14), right: em(12) }}
           >
             <FooterText isShown={!isFast} className="text-white/80">
               {report.scanning}

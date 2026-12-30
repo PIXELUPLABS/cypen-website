@@ -33,11 +33,3 @@ export const requestFields: Record<RequestSource, FieldName[]> = {
 
 /** The first one is chosen to begin with. */
 export const partnerTypes = ["Reseller", "Service provider"];
-
-export const countries = [
-  "Australia",
-  "New Zealand",
-  "Singapore",
-  "United Kingdom",
-  "United States",
-];

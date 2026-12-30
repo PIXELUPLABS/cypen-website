@@ -1,6 +1,7 @@
+import { COUNTRIES } from "@/lib/countries";
 import { isEmail, isPersonalEmail } from "@/lib/email";
+import { isPhone } from "@/lib/phone";
 import {
-  countries,
   fieldLabels,
   partnerTypes,
   requestFields,
@@ -17,12 +18,18 @@ export const emptyValues = {
   partnerType: partnerTypes[0],
 } as FormValues;
 
-export const getMaxLength = (name: FieldName) =>
-  name === "domains" ? 2000 : 254;
+const maxLengths: Partial<Record<FieldName, number>> = {
+  phone: 40,
+  domains: 2000,
+};
 
-function validateField(name: FieldName, value: string) {
+export const getMaxLength = (name: FieldName) => maxLengths[name] ?? 254;
+
+function validateField(name: FieldName, value: string, country: string) {
   if (name === "country") {
-    return countries.includes(value) ? undefined : "Select your country";
+    return COUNTRIES.some((country) => country.name === value)
+      ? undefined
+      : "Select your country";
   }
   if (name === "partnerType") {
     return partnerTypes.includes(value) ? undefined : "Select a partner type";
@@ -38,6 +45,11 @@ function validateField(name: FieldName, value: string) {
     if (!isEmail(value)) return "Enter a valid business email";
     if (isPersonalEmail(value)) return "Use your business email";
   }
+  if (name === "phone" && !isPhone(value, country)) {
+    return value.startsWith("+")
+      ? "Enter a valid phone number"
+      : "Check the number or add a country code";
+  }
 }
 
 /** Returns a message for each field that needs fixing. */
@@ -47,7 +59,7 @@ export function validateRequest(
 ): FormErrors {
   const errors: FormErrors = {};
   for (const name of requestFields[source]) {
-    const error = validateField(name, values[name].trim());
+    const error = validateField(name, values[name].trim(), values.country);
     if (error) errors[name] = error;
   }
   return errors;

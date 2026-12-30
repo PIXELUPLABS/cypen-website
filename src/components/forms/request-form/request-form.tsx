@@ -2,9 +2,10 @@
 
 import type { ChangeEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { cleanPhone } from "@/lib/phone";
+import { CountryField } from "./country-field";
 import { FieldMessage } from "./field";
 import {
-  countries,
   fieldLabels,
   partnerTypes,
   requestFields,
@@ -14,7 +15,6 @@ import type { FieldLook, FieldName, RequestSource } from "./request-form.types";
 import { getMaxLength } from "./request-form.utils";
 import { RadioField } from "./radio-field";
 import { RequestSent } from "./request-sent";
-import { SelectField } from "./select-field";
 import { TextAreaField, TextField } from "./text-field";
 import { useRequestForm } from "./use-request-form";
 
@@ -30,6 +30,18 @@ const looks = {
     button: "mt-8 lg:mt-16",
   },
 } as const;
+
+/** Takes out what can't be in a phone number, and keeps the caret in place. */
+function cleanPhoneInput(input: HTMLInputElement) {
+  const { value, selectionStart } = input;
+  const cleaned = cleanPhone(value);
+  if (cleaned !== value) {
+    const caret = cleanPhone(value.slice(0, selectionStart ?? undefined));
+    input.value = cleaned;
+    input.setSelectionRange(caret.length, caret.length);
+  }
+  return cleaned;
+}
 
 type RequestFormProps = {
   source: RequestSource;
@@ -118,14 +130,16 @@ export function RequestForm({
           />
         )}
         <div className={`grid md:grid-cols-2 ${looks[look].row}`}>
-          <SelectField
+          <CountryField
             {...getFieldProps("country")}
-            options={countries}
             isLocked={form.isPending}
             onChange={(value) => form.setValue("country", value)}
           />
           <TextField
             {...getTextFieldProps("phone")}
+            onChange={(event) =>
+              form.setValue("phone", cleanPhoneInput(event.target))
+            }
             type="tel"
             autoComplete="tel"
             hint={

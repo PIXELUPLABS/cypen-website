@@ -8,7 +8,7 @@ export function NotFoundPage() {
   return (
     <main className="relative isolate grid flex-1 place-items-center overflow-clip p-6">
       <Backdrop />
-      <div className="w-full max-w-[400px] bg-panel p-3 sm:mb-[7px]">
+      <div className="w-full max-w-[400px] bg-panel p-3 max-sm:mb-[0.8px] sm:mb-[7px]">
         <div className="relative flex flex-col items-center gap-6 px-[9px] py-[33px] text-center sm:px-[25px]">
           <span className={`inset-x-0 top-0 dash-x-fit ${dash}`} />
           <span className={`inset-x-0 bottom-0 dash-x-fit ${dash}`} />

@@ -12,6 +12,7 @@ type SolutionStepsProps = {
 /** The space between two names, and the room for the number above the current. */
 const NAME_STEP = 107;
 const NUMBER_HEIGHT = 24;
+const NAMES_SHOWN = 3;
 
 /** The small plus sits where the picture behind the window leaves room. */
 const plusPositions: Record<SolutionIllustrationName, string> = {
@@ -42,22 +43,29 @@ export function SolutionStepsDesktop({
   active,
   onSelect,
 }: SolutionStepsProps) {
+  // Three names show at a time. The list moves up once the current one is below.
+  const firstShown = Math.max(0, active - (NAMES_SHOWN - 1));
+
   return (
     <div className="relative flex h-full items-center justify-between gap-8 pl-[18px]">
       <div className="absolute top-[-14px] left-0 h-[740px] dash-y text-black/25" />
       <CrossDotsIcon className="absolute top-[743px] left-0 h-[9px] text-[#585858]" />
       <CrossDotsIcon className="absolute top-[743px] right-0 h-[9px] -scale-x-100 text-[#585858]" />
 
-      <ul className="relative h-[380px] w-[315.3px] shrink">
+      <ul className="relative h-[273px] w-[315.3px] shrink">
         {steps.map((step, index) => {
           const isCurrent = index === active;
-          const top = index * NAME_STEP + (index < active ? 0 : NUMBER_HEIGHT);
+          const isHidden =
+            index < firstShown || index >= firstShown + NAMES_SHOWN;
+          const top =
+            (index - firstShown) * NAME_STEP +
+            (index < active ? 0 : NUMBER_HEIGHT);
 
           return (
             <li
               key={step.name}
               style={{ translate: `0 ${top}px` }}
-              className="absolute top-0 left-0 transition-[translate] duration-500 ease-glide"
+              className={`absolute top-0 left-0 transition-[translate,opacity,visibility] duration-600 ease-glide ${isHidden ? "invisible opacity-0" : ""}`}
             >
               <span
                 className={`absolute bottom-full left-0 pb-[7px] type-label leading-[17px] tracking-[-0.02em] text-[#313131]/60 transition-opacity duration-500 ease-glide ${isCurrent ? "" : "opacity-0"}`}

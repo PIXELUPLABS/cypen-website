@@ -55,6 +55,17 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Addresses on the previous site. The terms themselves refer to `/privacy`.
+  async redirects() {
+    return [
+      { source: "/privacy", destination: "/privacy-policy", permanent: true },
+      {
+        source: "/terms.pdf",
+        destination: "/terms-and-conditions",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

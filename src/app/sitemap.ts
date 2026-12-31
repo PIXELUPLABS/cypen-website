@@ -11,7 +11,9 @@ const routes: Route[] = [
   "/demo",
   "/partners",
   "/platform",
+  "/privacy-policy",
   "/report",
+  "/terms-and-conditions",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -24,7 +24,7 @@ export function BlogCard({ post }: BlogCardProps) {
             </p>
             <p className="type-label text-white/70">{post.meta}</p>
           </div>
-          <h3 className="relative w-[321px] max-w-[calc(100%+13px)] type-title text-2xl leading-[29px] text-white/80 max-lg:top-[0.5px] max-lg:tracking-[-0.011em] lg:w-auto lg:pt-px">
+          <h3 className="w-[321px] max-w-[calc(100%+13px)] type-title text-2xl leading-[29px] text-white/80 lg:w-auto">
             {post.title}
           </h3>
         </div>

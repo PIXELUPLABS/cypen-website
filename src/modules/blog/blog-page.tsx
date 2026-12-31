@@ -9,7 +9,7 @@ export function BlogPage() {
     <Container className="pt-28 pb-[55.5px] lg:pt-[211px] lg:pb-[120px]">
       <div className="mb-10 flex flex-col gap-4 lg:mb-[83px] lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:pr-[3px]">
         {/* Phones have their own title and intro in the design. */}
-        <h1 className="type-page-title">
+        <h1 className="type-page-title font-sans">
           <span className="max-lg:hidden">{desktop.title}</span>
           <span className="lg:hidden">{mobile.title}</span>
         </h1>

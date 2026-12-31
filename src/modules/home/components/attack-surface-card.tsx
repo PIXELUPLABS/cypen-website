@@ -133,7 +133,7 @@ export function AttackSurfaceCard({
             className={`flex flex-col-reverse justify-end gap-4 md:flex-row md:items-center md:justify-between md:gap-10 ${slideLook(index, current)}`}
           >
             <p className="flex shrink-0 items-center gap-4 md:gap-[18px] lg:gap-[27px]">
-              <span className="text-[40px] leading-[48px] tracking-[-0.02em] text-lilac-bright lg:text-[42px] lg:leading-[55px]">
+              <span className="text-[40px] leading-[48px] tracking-[-0.03em] text-lilac-bright lg:text-[42px] lg:leading-[55px] lg:tracking-[-0.02em]">
                 {stat}
               </span>
               <span

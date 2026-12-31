@@ -49,7 +49,7 @@ export function BeliefsSection() {
         sizes="(min-width: 1024px) 100vw, 1px"
         className="-mt-[16.6px] w-full max-lg:hidden"
       />
-      <Container className="pt-6 lg:flex lg:justify-between lg:gap-6 lg:pt-0.5 xl:pr-[31px] xl:pl-[33px]">
+      <Container className="pt-6 lg:flex lg:justify-between lg:gap-6 lg:pt-0.5 xl:pl-[33px]">
         {beliefsContent.items.map(({ icon, title, text }, index) => (
           <Fragment key={title}>
             {index > 0 && (

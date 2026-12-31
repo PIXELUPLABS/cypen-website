@@ -73,10 +73,10 @@ export function SolutionStepsDesktop({
                 type="button"
                 aria-current={isCurrent ? "step" : undefined}
                 onClick={() => onSelect(index)}
-                className={`relative type-title text-[32px] leading-[1.1] tracking-[var(--display-tracking-offset)] transition-colors duration-500 hover:text-black/80 ${isCurrent ? "text-black/80" : "text-black/20"}`}
+                className={`relative type-title text-[32px] leading-[1.1] tracking-normal transition-colors duration-500 hover:text-black/80 ${isCurrent ? "text-black/80" : "text-black/20"}`}
               >
                 <span
-                  className={`absolute top-[4.2px] left-0 h-[30.4px] w-[calc(100%+1px)] origin-left bg-highlight transition-transform duration-500 ease-glide ${isCurrent ? "" : "scale-x-0"}`}
+                  className={`absolute top-[4.2px] left-0 h-[30.4px] w-[calc(100%+3.6px)] origin-left bg-highlight transition-transform duration-500 ease-glide ${isCurrent ? "" : "scale-x-0"}`}
                 />
                 <span className="relative">{step.name}</span>
               </button>

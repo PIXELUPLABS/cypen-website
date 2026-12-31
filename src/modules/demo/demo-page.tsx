@@ -16,7 +16,7 @@ export function DemoPage() {
       <Container className="lg:grid lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:justify-between lg:gap-x-10 xl:grid-cols-[453px_607px]">
         <h1
           id="demo-title"
-          className="relative type-page-title text-[40px] leading-[1.1] tracking-[calc(-0.03em+var(--display-tracking-offset))] max-lg:left-[0.5px] max-lg:tracking-[-0.005em] lg:text-[60px] lg:leading-[1.1]"
+          className="relative type-page-title text-[40px] leading-[1.1] tracking-[-0.03em] lg:text-[60px] lg:leading-[1.1]"
         >
           {title[0]} <br />
           {title[1]}

@@ -82,7 +82,7 @@ export function ReportViewer() {
           <PageStack sheets={sheets} />
           <p
             aria-live="polite"
-            className="absolute bottom-[20px] left-[19px] z-10 font-paper text-xs leading-[14px] text-[#bdbdb5] lg:bottom-[22px]"
+            className="absolute bottom-[20px] left-[19px] z-10 font-paper text-xs leading-[14px] text-[#bdbdb5] lg:bottom-[21px]"
           >
             <span className="sr-only">Page </span>
             {pad(active + 1)} / {pad(count)}
@@ -104,17 +104,17 @@ export function ReportViewer() {
 
         <div className="lg:w-[36%] lg:max-w-[436px] lg:shrink-0 lg:pt-6">
           <div key={active} className={`${styles.details} lg:min-h-[484px]`}>
-            <p className="font-mono text-sm leading-5 lg:text-base">
+            <p className="font-mono text-sm leading-5 lg:text-base lg:leading-[21px]">
               {pad(active + 1)}
             </p>
-            <h3 className="mt-3 type-title text-2xl leading-[27px] text-white/80 lg:leading-[1.2]">
+            <h3 className="mt-3 type-title text-2xl leading-[27px] text-white/80 lg:mt-[11px] lg:leading-[1.2]">
               {section.title}
             </h3>
-            <p className="mt-3 w-fit border border-lilac/15 bg-violet-surface px-2 py-1 type-tag text-[#be89d2] max-lg:pr-[9px]">
+            <p className="mt-3 w-fit border border-lilac/15 bg-violet-surface px-2 py-1 type-tag text-[#be89d2] max-lg:pr-[9px] lg:mt-[11px]">
               {section.audience}
             </p>
             {section.text && (
-              <p className="mt-3 max-w-[420px] text-sm leading-5 text-[#bdbdb5]/70 lg:mt-2.5 lg:text-base lg:leading-[21px]">
+              <p className="mt-3 max-w-[420px] text-sm leading-5 text-[#bdbdb5]/70 lg:mt-[11px] lg:text-base lg:leading-[21px]">
                 {section.text}
               </p>
             )}

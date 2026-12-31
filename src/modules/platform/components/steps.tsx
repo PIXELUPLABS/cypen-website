@@ -60,7 +60,7 @@ export function Steps({ steps }: StepsProps) {
                 sizes="(min-width: 1024px) 1px, (min-width: 768px) 640px, 100vw"
                 className="mb-4 h-auto w-full max-md:aspect-[345/256] lg:hidden"
               />
-              <h3 className="type-title text-xl leading-6 max-md:tracking-[-0.011em] lg:text-2xl lg:leading-[30px]">
+              <h3 className="type-title text-xl leading-6 lg:text-2xl lg:leading-[30px] lg:tracking-normal">
                 <span className="flex items-center gap-3 lg:hidden">
                   <span className="type-label tracking-normal text-lilac">
                     {number}

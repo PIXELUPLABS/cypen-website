@@ -26,7 +26,7 @@ export function RequestSent({ firstName, email, nextStep }: RequestSentProps) {
         <span aria-hidden="true" className="size-1.5 bg-green" />
         Request sent
       </p>
-      <h2 className="type-title text-[28px] leading-[34px] tracking-(--display-tracking-offset) lg:text-[40px] lg:leading-[48px]">
+      <h2 className="type-title text-[28px] leading-[34px] tracking-normal lg:text-[40px] lg:leading-[48px]">
         Thanks, {firstName}. We’ll be in touch.
       </h2>
       <p className="leading-6 text-white/60 lg:text-lg lg:leading-7">

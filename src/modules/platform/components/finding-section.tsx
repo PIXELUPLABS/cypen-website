@@ -8,12 +8,12 @@ export function FindingSection() {
 
   return (
     <section aria-labelledby="finding-title">
-      <Container className="py-16 lg:pt-20 lg:pb-[120px]">
+      <Container className="py-16 lg:pt-[79px] lg:pb-[119px]">
         <SectionHeading
           id="finding-title"
           eyebrow={eyebrow}
           title={title}
-          titleClassName="max-md:tracking-[-0.02em]"
+          titleClassName="tracking-[-0.03em]"
         />
         <div className="mt-8 grid gap-8 md:gap-4 lg:mt-[68px] xl:grid-cols-[960fr_400fr]">
           <Art

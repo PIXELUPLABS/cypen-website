@@ -46,7 +46,7 @@ export function AudiencesSection() {
                     {title[0]} <br className="lg:hidden" />
                     {title[1]}
                   </h3>
-                  <p className="mt-2 type-body text-white/60 lg:mt-2.5 lg:max-w-[378px] lg:leading-[21px]">
+                  <p className="mt-2 type-body text-white/60 lg:mt-2.5 lg:max-w-[373px] lg:leading-[21px]">
                     {text}
                   </p>
                 </div>

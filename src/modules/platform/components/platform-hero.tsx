@@ -34,7 +34,7 @@ export function PlatformHero() {
       <div className="flex flex-col items-center px-6 md:px-8">
         <h1
           id="platform-title"
-          className="text-center type-page-title max-lg:text-balance max-md:leading-[47px] max-md:tracking-[0.0033em]"
+          className="text-center type-page-title max-lg:text-balance max-md:font-sans max-md:leading-[47px]"
         >
           {title[0]} <br className="max-lg:hidden" />
           {title[1]}

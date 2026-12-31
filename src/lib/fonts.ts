@@ -1,32 +1,44 @@
-import { Geist, Geist_Mono, Inter_Tight } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 
-/**
- * Headings. The design uses TWK Lausanne (400), a paid font that is not in the
- * repository. Inter Tight stands in until the file is added. To switch, load it
- * here with `localFont` under the same variable, then reset the two `--display-*`
- * values in `src/styles/globals.css`.
+/*
+ * Each file from the design keeps its real name, instead of the name of its
+ * constant. `src/styles/globals.css` uses the same names. The variables there
+ * add the fallbacks.
  */
-export const fontDisplay = Inter_Tight({
+
+/** Headings. */
+export const fontDisplay = localFont({
   variable: "--font-display-face",
-  subsets: ["latin"],
+  src: "../assets/fonts/twk-lausanne-400.woff2",
+  weight: "400",
+  declarations: [{ prop: "font-family", value: "'TWK Lausanne'" }],
+});
+
+/** The few headings that are heavier. Loads only on pages that have one. */
+export const fontDisplayMedium = localFont({
+  variable: "--font-display-medium-face",
+  src: "../assets/fonts/twk-lausanne-500.woff2",
+  weight: "500",
+  declarations: [{ prop: "font-family", value: "'TWK Lausanne'" }],
+  preload: false,
 });
 
 /** Body text. */
-export const fontSans = Geist({
+export const fontSans = localFont({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  src: "../assets/fonts/geist-variable.woff2",
+  weight: "100 900",
+  declarations: [{ prop: "font-family", value: "'Geist'" }],
 });
 
-/** Labels, buttons and navigation. Bold stands in for the design's SemiBold. */
+/** Labels, buttons and navigation. */
 export const fontPaperMono = localFont({
   variable: "--font-paper-mono",
-  src: [
-    { path: "../assets/fonts/paper-mono-regular.woff2", weight: "400" },
-    { path: "../assets/fonts/paper-mono-medium.woff2", weight: "500" },
-    { path: "../assets/fonts/paper-mono-bold.woff2", weight: "600" },
-  ],
-  // Three files: preloading them all would compete with the hero.
+  src: "../assets/fonts/paper-mono-variable.woff2",
+  weight: "100 800",
+  declarations: [{ prop: "font-family", value: "'Paper Mono'" }],
+  // Preloading it would compete with the hero.
   preload: false,
   adjustFontFallback: false,
   fallback: ["ui-monospace", "monospace"],
@@ -41,6 +53,7 @@ export const fontMono = Geist_Mono({
 
 export const fontVariables = [
   fontDisplay.variable,
+  fontDisplayMedium.variable,
   fontSans.variable,
   fontPaperMono.variable,
   fontMono.variable,

@@ -7,7 +7,7 @@ const dot = "size-[8px] rounded-full border-[1.1px] border-white/35";
 function Screenshot() {
   return (
     <div className="relative h-[227.4px] w-[295.7px] shrink-0 border border-white/10 bg-[#141414]">
-      <p className="flex h-[25.7px] items-center border-b border-white/10 bg-[#1b1b1b] pl-2 font-paper text-[7.9px] text-white/45 uppercase">
+      <p className="flex h-[25.7px] items-center border-b border-white/10 bg-[#1b1b1b] pt-[2.4px] pl-2 font-paper text-[7.9px] text-white/45 uppercase">
         {assetProfile.screenshot}
       </p>
       <div className="mx-auto flex w-[61.9%] flex-col items-center">
@@ -62,10 +62,10 @@ export function AssetProfile({ className = "" }: { className?: string }) {
         </div>
         <div className="px-[26.2px] pt-[23.4px] pb-6">
           <div className="flex flex-wrap items-center gap-x-[14px] gap-y-3">
-            <h3 className="relative top-[1.5px] text-[20.5px] leading-[30.7px] tracking-[-0.02em]">
+            <h3 className="relative top-[1.5px] text-[20.5px] leading-[30.7px] tracking-[-0.02em] xl:top-[2.8px]">
               {domain}
             </h3>
-            <p className="relative top-[1.5px] border border-white/10 bg-control px-2 py-1 font-paper text-[11.9px] leading-[15.8px] tracking-[-0.02em] text-white/70 uppercase max-md:left-[1.8px]">
+            <p className="relative top-[1.5px] border border-white/10 bg-control px-2 py-1 font-paper text-[11.9px] leading-[15.8px] tracking-[-0.02em] text-white/70 uppercase max-md:left-[1.8px] xl:top-[2.8px] xl:left-[1.3px]">
               {tag}
             </p>
             <p className="ml-auto flex items-center gap-[9.1px] border border-orange-muted/30 bg-[#3a220e] px-[11.4px] py-2 font-mono text-[11.4px] leading-[14.8px] tracking-[0.06em] text-orange-light shadow-[0_0_2px_rgb(192_117_47/0.45)]">

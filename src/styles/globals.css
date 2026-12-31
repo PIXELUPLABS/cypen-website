@@ -151,40 +151,35 @@
 }
 
 @theme inline {
-  --font-display: var(--font-display-face), ui-sans-serif, sans-serif;
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-paper: var(--font-paper-mono), ui-monospace, monospace;
+  --font-display:
+    "TWK Lausanne", var(--font-display-face), ui-sans-serif, sans-serif;
+  --font-sans:
+    "Geist", var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-paper: "Paper Mono", var(--font-paper-mono), ui-monospace, monospace;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 :root {
   color-scheme: dark;
-
-  /*
-   * Match Inter Tight to TWK Lausanne's width and stroke. With the real font,
-   * use 0em and 400. See `src/lib/fonts.ts`.
-   */
-  --display-tracking-offset: 0.015em;
-  --display-weight: 475;
 }
 
 /* ---------- Type styles: phone size first, desktop size from `lg` ---------- */
 
 @utility type-display {
   font-family: var(--font-display);
-  font-weight: var(--display-weight);
+  font-weight: 400;
   font-size: clamp(1.875rem, 1.171rem + 2.865vw, 3.75rem);
   line-height: 1;
-  letter-spacing: calc(-0.02em + var(--display-tracking-offset));
+  letter-spacing: -0.02em;
 }
 
 /* Page titles. The home page uses `type-display` instead. */
 @utility type-page-title {
   font-family: var(--font-display);
-  font-weight: var(--display-weight);
+  font-weight: 400;
   font-size: 2.25rem;
   line-height: 2.5rem;
-  letter-spacing: calc(-0.02em + var(--display-tracking-offset));
+  letter-spacing: -0.02em;
 
   @variant lg {
     font-size: 3.75rem;
@@ -194,10 +189,10 @@
 
 @utility type-heading {
   font-family: var(--font-display);
-  font-weight: var(--display-weight);
+  font-weight: 400;
   font-size: 1.75rem;
   line-height: 1.11;
-  letter-spacing: calc(-0.03em + var(--display-tracking-offset));
+  letter-spacing: -0.03em;
 
   @variant lg {
     font-size: 2.625rem;
@@ -207,8 +202,8 @@
 /* Smaller display text. Pair with a `text-*` size and a leading. */
 @utility type-title {
   font-family: var(--font-display);
-  font-weight: var(--display-weight);
-  letter-spacing: calc(-0.02em + var(--display-tracking-offset));
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
 
 @utility type-body {

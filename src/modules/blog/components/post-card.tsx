@@ -5,8 +5,8 @@ import type { PostWithImage } from "../blog.types";
 import { TopicChip } from "./topic-chip";
 
 const chipText = {
-  lilac: "text-[#be89d2]",
-  orange: "text-[#d0853f]",
+  lilac: "text-[#be89d2]!",
+  orange: "text-[#d0853f]!",
   green: "",
 } as const;
 
@@ -26,7 +26,7 @@ export function PostCard({ post }: { post: PostWithImage }) {
               {post.meta}
             </p>
           </div>
-          <h2 className="relative type-title text-2xl leading-[29px] text-balance text-white/80 max-lg:top-[0.5px] max-lg:tracking-[-0.009em] lg:leading-[1.2]">
+          <h2 className="relative type-title text-2xl leading-[29px] text-balance text-white/80">
             {post.title}
           </h2>
         </div>

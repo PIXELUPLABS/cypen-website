@@ -8,7 +8,7 @@ export function CodingAgentsSection() {
   return (
     <section
       aria-labelledby="agents-title"
-      className="relative isolate overflow-x-clip pt-16 pb-16 lg:pt-[121px] lg:pb-[57px]"
+      className="relative isolate overflow-x-clip pt-16 pb-16 lg:pt-[121px] lg:pb-[59px]"
     >
       {/* Past the width of the design, one longer piece of art covers the sides. */}
       <picture>
@@ -38,7 +38,7 @@ export function CodingAgentsSection() {
               {title[1]}
             </>
           }
-          titleClassName="max-md:leading-[26.86px] max-md:tracking-[-0.003em]"
+          titleClassName="tracking-[-0.02em] max-md:leading-[1.11]"
           text={text}
           textClassName="max-w-[492px] lg:mt-[19px]"
         />

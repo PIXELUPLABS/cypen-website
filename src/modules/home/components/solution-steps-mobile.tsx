@@ -56,10 +56,10 @@ export function SolutionStepsMobile({
               aria-expanded={isActive}
               aria-controls={panelId}
               onClick={(event) => select(event, index)}
-              className={`tap-area isolate block type-title text-2xl leading-[26px] tracking-[var(--display-tracking-offset)] transition-colors duration-500 ease-glide ${isActive ? "text-black/80" : "text-black/20"}`}
+              className={`tap-area isolate block type-title text-2xl leading-[26px] tracking-normal transition-colors duration-500 ease-glide ${isActive ? "text-black/80" : "text-black/20"}`}
             >
               <span
-                className={`absolute top-[3px] -right-1.5 -left-0.5 -z-10 h-[22.8px] bg-highlight transition-[clip-path] duration-500 ease-glide ${isActive ? "[clip-path:inset(0)]" : "[clip-path:inset(0_100%_0_0)]"}`}
+                className={`absolute top-[3px] -right-[4.5px] -left-0.5 -z-10 h-[22.8px] bg-highlight transition-[clip-path] duration-500 ease-glide ${isActive ? "[clip-path:inset(0)]" : "[clip-path:inset(0_100%_0_0)]"}`}
               />
               <span className="relative top-px">{step.name}</span>
             </button>

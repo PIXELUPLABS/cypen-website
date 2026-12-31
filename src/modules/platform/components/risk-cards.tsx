@@ -65,7 +65,7 @@ export function RiskCards({ risks }: RiskCardsProps) {
             />
             <div>
               <h3
-                className={`type-title text-lg max-md:tracking-[0] md:text-2xl md:leading-[27px] ${index < 3 ? "leading-[20.25px]" : "leading-[23px]"}`}
+                className={`type-title text-lg md:text-2xl ${index < 3 ? "leading-[20.25px] md:leading-[27px]" : "font-sans leading-[23px] md:leading-[31px]"}`}
               >
                 <button
                   type="button"

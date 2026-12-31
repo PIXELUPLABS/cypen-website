@@ -44,7 +44,7 @@ export function FaqList({ items }: FaqListProps) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setActive(isOpen ? null : index)}
-                className="flex w-full items-start justify-between gap-4 py-5 text-left leading-6 tracking-[-0.02em] lg:items-center lg:py-8 lg:type-title lg:text-xl lg:leading-6"
+                className="flex w-full items-start justify-between gap-4 py-5 text-left type-title text-base leading-6 lg:items-center lg:py-8 lg:text-xl lg:leading-6"
               >
                 <span className="max-w-[574px]">{item.question}</span>
                 <ToggleIcon isOpen={isOpen} />

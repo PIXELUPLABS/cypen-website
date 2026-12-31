@@ -102,7 +102,7 @@ export function TextAreaField({
         className={`${inputStyles} block h-[120px] resize-none py-[7px] ${getControlStyles("area")}`}
         {...props}
       />
-      <Hint look="area" className="inset-x-0 top-2">
+      <Hint look="area" className="inset-x-0 top-2 lg:top-[7.5px]">
         {hint}
       </Hint>
     </Field>

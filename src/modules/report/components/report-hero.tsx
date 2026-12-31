@@ -12,7 +12,7 @@ export function ReportHero() {
       <Container className="text-center">
         <h1
           id="report-title"
-          className="mx-auto max-w-[345px] type-page-title text-balance max-lg:tracking-[0.0058em] md:max-w-none"
+          className="mx-auto max-w-[345px] type-page-title font-sans text-balance md:max-w-none"
         >
           {title}
         </h1>

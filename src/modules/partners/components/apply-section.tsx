@@ -33,7 +33,7 @@ export function ApplySection() {
         <div className="lg:pt-[9.7px] xl:pl-[5px]">
           <h2
             id="apply-title"
-            className="type-heading max-md:text-2xl max-md:leading-[36.57px] max-md:tracking-[-0.005em]"
+            className="type-heading tracking-[-0.02em] max-md:text-2xl max-md:leading-[36.57px]"
           >
             {title}
           </h2>

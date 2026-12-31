@@ -10,10 +10,10 @@ export function InvestorsSection() {
 
   return (
     <section aria-labelledby="investors-title" className="bg-ink">
-      <Container className="py-16 lg:grid lg:grid-cols-[703fr_673fr] lg:items-end lg:pt-[123px] lg:pb-[68px]">
+      <Container className="py-16 lg:grid lg:grid-cols-[703fr_673fr] lg:items-end lg:pt-[120px] lg:pb-[68px]">
         <h2
           id="investors-title"
-          className="type-heading max-lg:leading-[31px] max-lg:tracking-[-0.004em]"
+          className="text-[28px] leading-[31px] tracking-[-0.02em] lg:text-[42px] lg:leading-[48px]"
         >
           {title[0]}
           <br />

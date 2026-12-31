@@ -36,7 +36,7 @@ export function ArchiveSection({ posts, className }: ArchiveSectionProps) {
       <ArchiveList posts={posts} />
       <TextLink
         href={blogPostRoute("archive")}
-        className="mt-[22.5px] lg:mx-auto lg:mt-12 lg:flex"
+        className="mt-[22.5px] lg:mx-auto lg:mt-[46.5px] lg:flex"
       >
         View full archive
       </TextLink>

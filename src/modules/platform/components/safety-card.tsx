@@ -43,7 +43,7 @@ export function SafetyCardText({
 }: SafetyCardTextProps) {
   return (
     <div className={`text-hero ${className}`}>
-      <h3 className="type-title text-xl leading-[22.5px] font-[575] lg:text-2xl lg:leading-[27px]">
+      <h3 className="type-title text-xl leading-[22.5px] font-medium lg:text-2xl lg:leading-[27px]">
         {title}
       </h3>
       <p className="mt-2 leading-[23.1px] tracking-[-0.02em] text-hero/80 max-md:pb-px lg:text-lg lg:leading-[26px]">

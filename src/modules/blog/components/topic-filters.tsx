@@ -26,7 +26,7 @@ export function TopicFilters({ selected, onSelect, count }: TopicFiltersProps) {
               type="button"
               aria-pressed={isSelected}
               onClick={() => onSelect(topic)}
-              className={`shrink-0 border px-[16.4px] py-2 type-tag whitespace-nowrap transition-colors duration-200 ease-out first:-mx-px first:-mt-px first:mb-px focus-visible:-outline-offset-2 lg:px-3 lg:py-1 ${
+              className={`shrink-0 border px-[16.4px] py-2 type-tag whitespace-nowrap transition-colors duration-200 ease-out first:-mx-px first:-mt-px first:mb-px focus-visible:-outline-offset-2 lg:px-[12.35px] lg:py-1 ${
                 isSelected
                   ? "border-transparent bg-chip-inverse bg-clip-padding text-white"
                   : "border-white/25 text-white/60 hover:border-white/60 hover:text-white"

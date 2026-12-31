@@ -75,10 +75,10 @@ export function CountryField({
       />
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 hidden items-center gap-[8.6px] font-paper leading-6 tracking-[-0.02em] uppercase peer-placeholder-shown:flex lg:gap-2 ${hintLooks[look]}`}
+        className={`pointer-events-none absolute inset-0 hidden items-center gap-(--gap) font-paper leading-6 tracking-[-0.02em] uppercase peer-placeholder-shown:flex ${hintLooks[look]} ${look === "lined" ? "lg:[--gap:9px]!" : ""}`}
       >
         <span className="text-white/40">{"{"}</span>
-        <span className="-mr-[8.6px] h-5 w-0 bg-lilac transition-[width,margin] duration-150 ease-out group-focus-within:mr-0 group-focus-within:w-0.5 group-focus-within:animate-caret lg:-mr-2 lg:group-focus-within:mr-0" />
+        <span className="-mr-(--gap) h-5 w-0 bg-lilac transition-[width,margin] duration-150 ease-out group-focus-within:mr-0 group-focus-within:w-0.5 group-focus-within:animate-caret" />
         <span className={look === "lined" ? "text-white/60" : "text-white/80"}>
           {label}
         </span>

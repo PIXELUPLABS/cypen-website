@@ -42,7 +42,7 @@ export function FeaturedPost({ post }: { post: Post }) {
               className="border-orange-muted! px-3 py-1 max-lg:hidden"
             />
           </div>
-          <h2 className="relative type-heading text-white/80 max-lg:top-px max-lg:leading-[33.8px] max-lg:tracking-[-0.0105em]">
+          <h2 className="relative type-title text-[28px] leading-[33.8px] text-white/80 lg:text-[42px] lg:leading-[1.2]">
             {post.title}
           </h2>
         </div>

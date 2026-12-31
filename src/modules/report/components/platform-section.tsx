@@ -19,7 +19,7 @@ export function PlatformSection() {
         <div className="mt-4 flex flex-col gap-4 lg:mt-6 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
           <h2
             id="platform-title"
-            className="type-heading max-lg:leading-[31px] max-lg:tracking-[-0.011em]"
+            className="type-heading max-lg:leading-[31px]"
           >
             {title[0]} <br />
             {title[1]}

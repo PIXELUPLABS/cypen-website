@@ -15,7 +15,7 @@ export function NotFoundPage() {
           <span className={`inset-y-0 left-0 dash-y-fit ${dash}`} />
           <span className={`inset-y-0 right-0 dash-y-fit ${dash}`} />
           <div className="flex flex-col gap-3">
-            <h1 className="type-title text-[32px] leading-[1.1] font-[560] sm:text-[40px]">
+            <h1 className="type-title text-[32px] leading-[1.1] font-medium sm:text-[40px]">
               Page not found
             </h1>
             <p className="leading-[21px] tracking-[-0.02em] text-balance text-white/70">

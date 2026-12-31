@@ -34,7 +34,7 @@ export function ProofSection() {
           </p>
           <div>
             <GoogleLogo className="-ml-1 h-10 w-auto max-lg:mt-[34px] lg:ml-0 lg:h-[47.78px]" />
-            <p className="mt-[60px] type-title text-xl leading-7 text-white/60 max-lg:font-sans max-lg:font-normal max-lg:tracking-[-0.02em] md:max-w-[560px] lg:mt-[79px] lg:max-w-none lg:text-[22px] lg:leading-[1.2]">
+            <p className="mt-[60px] type-title text-xl leading-7 text-white/60 md:max-w-[560px] lg:mt-[79px] lg:max-w-none lg:text-[22px] lg:leading-[1.2]">
               Cypen{" "}
               <span className="text-white">
                 uncovered an exposure in Google’s attack surface

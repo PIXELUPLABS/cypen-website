@@ -14,7 +14,7 @@ export function ExploreSection() {
         <div className="flex flex-col gap-4 lg:min-h-28 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
           <h2
             id="explore-title"
-            className="type-heading max-lg:leading-[31px] max-lg:tracking-[0.002em]"
+            className="text-[28px] leading-[31px] tracking-[-0.02em] lg:text-5xl lg:leading-14"
           >
             {title[0]} <br className="max-lg:hidden" />
             {title[1]}

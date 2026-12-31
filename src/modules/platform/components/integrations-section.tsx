@@ -47,7 +47,7 @@ export function IntegrationsSection() {
       <Container className="py-16 lg:pt-[120px] lg:pb-[200px]">
         <h2
           id="integrations-title"
-          className="relative max-w-[457px] type-heading max-md:top-[1.3px] max-md:text-2xl max-md:leading-[26.86px] max-md:tracking-[-0.002em]"
+          className="relative max-w-[457px] type-heading tracking-[-0.02em] max-md:text-2xl max-md:leading-[26.86px]"
         >
           {title[0]} <br className="max-[360px]:hidden" />
           {title[1]}
@@ -82,7 +82,7 @@ export function IntegrationsSection() {
                 )}
               </span>
               <div className="tracking-[-0.02em]">
-                <h3 className="text-lg leading-[23px] md:text-xl md:leading-[26px]">
+                <h3 className="text-lg leading-[23px] tracking-[-0.02em] md:text-xl md:leading-[26px]">
                   {name}
                 </h3>
                 <p
@@ -130,7 +130,7 @@ export function IntegrationsSection() {
             sizes="(min-width: 768px) 1px, 474px"
             className="absolute top-[-126px] left-[95px] -z-10 h-[232px] w-[474px] max-w-none opacity-40 md:hidden"
           />
-          <span className="text-lg leading-[23px] md:shrink-0 md:type-title md:leading-[30px]">
+          <span className="text-lg leading-[23px] tracking-[-0.02em] md:shrink-0 md:font-display md:leading-[30px] md:tracking-normal">
             {request.title}
           </span>
           <span className="leading-[21px] text-pretty text-white/70 md:flex-1 md:text-lg md:leading-[25px] md:tracking-normal md:text-white/50">

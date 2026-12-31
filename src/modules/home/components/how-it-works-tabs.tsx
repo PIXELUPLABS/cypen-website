@@ -89,9 +89,7 @@ export function HowItWorksTabs({ items, screenshotAlt }: HowItWorksTabsProps) {
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="relative max-lg:top-[0.5px]">
-                      {item.title}
-                    </span>
+                    <span>{item.title}</span>
                   </button>
                 </h3>
                 <div

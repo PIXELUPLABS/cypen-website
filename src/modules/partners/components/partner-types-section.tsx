@@ -43,7 +43,7 @@ export function PartnerTypesSection() {
       ))}
       <h2
         id="types-title"
-        className="relative text-center type-heading max-md:top-[1.7px] max-md:text-2xl max-md:leading-8 max-md:tracking-[-0.0125em]"
+        className="relative text-center type-heading tracking-[-0.02em] max-md:text-2xl max-md:leading-8"
       >
         {title}
       </h2>
@@ -79,9 +79,7 @@ export function PartnerTypesSection() {
               height={47}
             />
             <div>
-              <h3 className="type-title text-2xl leading-[1.4] max-md:tracking-[-0.002em]">
-                {name}
-              </h3>
+              <h3 className="type-title text-2xl leading-[1.4]">{name}</h3>
               <p className="mt-2.5 max-w-[304px] leading-[22px] tracking-[-0.02em] text-white/64">
                 {text}
               </p>

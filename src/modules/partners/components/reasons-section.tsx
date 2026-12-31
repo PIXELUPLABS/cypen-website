@@ -17,7 +17,7 @@ export function ReasonsSection() {
     >
       <h2
         id="reasons-title"
-        className="relative px-6 text-center type-heading max-md:top-[1.7px] max-md:text-2xl max-md:leading-[26.86px] max-md:tracking-[-0.011em]"
+        className="relative px-6 text-center type-heading tracking-[-0.02em] max-md:top-[1.5px] max-md:text-2xl max-md:leading-[26.86px]"
       >
         {title}
       </h2>
@@ -71,7 +71,7 @@ export function ReasonsSection() {
                   <h3 className="type-title text-xl leading-[22.5px]">
                     {name}
                   </h3>
-                  <p className="mt-3 leading-[21px] tracking-[-0.02em] text-white/64 md:mt-[13px]">
+                  <p className="mt-3 leading-[21px] tracking-[-0.02em] text-white/64 md:mt-[13px] xl:mt-[11.5px]">
                     {text}
                   </p>
                 </div>

@@ -25,7 +25,7 @@ export function StepsSection() {
           id="steps-title"
           eyebrow={eyebrow}
           title={title}
-          titleClassName="max-md:-mx-2 max-md:tracking-[-0.017em]"
+          titleClassName="max-md:-mx-2 max-md:leading-[1.11]"
         />
         <Steps steps={steps} />
       </Container>

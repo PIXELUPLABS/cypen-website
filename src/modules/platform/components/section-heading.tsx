@@ -6,7 +6,7 @@ type SectionHeadingProps = {
   eyebrow: string;
   title: ReactNode;
   text?: string;
-  /** Fine-tunes the letter spacing on phones. */
+  /** Letter spacing and size details. Most of these titles use -2%. */
   titleClassName?: string;
   tone?: "dark" | "light";
   /** Sets the space above the text and how wide it runs. */
@@ -20,7 +20,7 @@ export function SectionHeading({
   title,
   text,
   tone = "dark",
-  titleClassName = "max-md:tracking-[-0.012em]",
+  titleClassName = "tracking-[-0.02em]",
   textClassName = "",
 }: SectionHeadingProps) {
   return (
@@ -28,7 +28,7 @@ export function SectionHeading({
       <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
       <h2
         id={id}
-        className={`relative mt-6 type-heading text-balance max-md:top-[1.3px] max-md:text-2xl max-md:leading-[1.1] ${titleClassName} ${tone === "light" ? "text-hero" : ""}`}
+        className={`relative mt-6 type-heading text-balance max-md:text-2xl max-md:leading-[1.1] ${titleClassName} ${tone === "light" ? "text-hero" : ""}`}
       >
         {title}
       </h2>

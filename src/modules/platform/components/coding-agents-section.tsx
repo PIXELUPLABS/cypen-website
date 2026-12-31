@@ -1,5 +1,5 @@
 import { codingAgentsContent } from "../platform.content";
-import { Art } from "./art";
+import { McpArt } from "./mcp-art";
 import { SectionHeading } from "./section-heading";
 
 export function CodingAgentsSection() {
@@ -43,16 +43,7 @@ export function CodingAgentsSection() {
           textClassName="max-w-[492px] lg:mt-[19px]"
         />
         <div className="mx-auto mt-8 max-w-[1377px] lg:mt-20">
-          <Art
-            name="mcp"
-            alt={imageAlt}
-            mobile={{ width: 1035, height: 900 }}
-            desktop={{
-              width: 3994,
-              height: 2180,
-              sizes: "(min-width: 1440px) 1377px, (min-width: 768px) 96vw",
-            }}
-          />
+          <McpArt alt={imageAlt} />
         </div>
       </div>
     </section>

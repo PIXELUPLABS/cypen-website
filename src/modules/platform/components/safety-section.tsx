@@ -3,8 +3,11 @@ import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { routes } from "@/config/routes";
 import { safetyContent } from "../platform.content";
-import { Art } from "./art";
 import { SafetyCard, SafetyCardText } from "./safety-card";
+import { ImpactArt } from "./safety-impact";
+import { ScheduleArt } from "./safety-schedule";
+import { ScopeArt } from "./safety-scope";
+import { ReviewArt, TraceArt } from "./safety-window";
 import { SectionHeading } from "./section-heading";
 
 export function SafetySection() {
@@ -27,21 +30,7 @@ export function SafetySection() {
             textClassName="md:max-w-[381px]"
             className="md:col-span-2 lg:col-[1/755]"
           >
-            <Art
-              name="safety-scope"
-              alt={scope.imageAlt}
-              mobile={{
-                width: 963,
-                height: 339,
-              }}
-              desktop={{
-                width: 2094,
-                height: 1059,
-                sizes: "(min-width: 768px) 698px",
-              }}
-              isLossless
-              className="max-md:-ml-3 max-md:w-[calc(100%+26px)] max-md:max-w-none md:mx-auto md:max-w-[698px]"
-            />
+            <ScopeArt alt={scope.imageAlt} />
           </SafetyCard>
           <SafetyCard
             title={schedule.title}
@@ -49,14 +38,7 @@ export function SafetySection() {
             textClassName="md:max-w-[398px]"
             className="lg:col-[771/1377] lg:pb-3.5"
           >
-            <Image
-              src="/images/platform/safety-schedule.webp"
-              alt={schedule.imageAlt}
-              width={1019}
-              height={665}
-              sizes="(min-width: 768px) 340px, 85vw"
-              className="h-auto w-[339.7px] max-md:-mr-0.5 max-md:w-[calc(100%+2px)] max-md:max-w-none lg:-translate-y-[43px]"
-            />
+            <ScheduleArt alt={schedule.imageAlt} />
           </SafetyCard>
           <SafetyCard
             title={trace.title}
@@ -64,48 +46,21 @@ export function SafetySection() {
             textClassName="md:max-w-[325px]"
             className="lg:col-[1/449]"
           >
-            <Image
-              src="/images/platform/safety-trace.webp"
-              unoptimized
-              alt={trace.imageAlt}
-              width={948}
-              height={656}
-              sizes="(min-width: 768px) 316px, 85vw"
-              className="h-auto w-[316px] max-md:-mr-0.5 max-md:w-[calc(100%+2px)] max-md:max-w-none"
-            />
+            <TraceArt alt={trace.imageAlt} />
           </SafetyCard>
           <SafetyCard
             title={impact.title}
             text={impact.text}
             className="lg:col-[465/913]"
           >
-            <Art
-              name="safety-impact"
-              alt={impact.imageAlt}
-              mobile={{ width: 891, height: 546 }}
-              desktop={{
-                width: 896,
-                height: 580,
-                sizes: "(min-width: 768px) 299px",
-              }}
-              isLossless
-              className="max-md:w-[calc(100%+2px)] max-md:max-w-none md:mx-auto md:max-w-[298.7px]"
-            />
+            <ImpactArt alt={impact.imageAlt} />
           </SafetyCard>
           <SafetyCard
             title={review.title}
             text={review.text}
             className="lg:col-[929/1377]"
           >
-            <Image
-              src="/images/platform/safety-review.webp"
-              unoptimized
-              alt={review.imageAlt}
-              width={948}
-              height={656}
-              sizes="(min-width: 768px) 316px, 85vw"
-              className="h-auto w-[316px] max-md:-mr-0.5 max-md:w-[calc(100%+2px)] max-md:max-w-none"
-            />
+            <ReviewArt alt={review.imageAlt} />
           </SafetyCard>
           <li className="relative flex flex-col items-start justify-between gap-6 border border-hero/12 bg-[#eee] px-6 pt-6 md:col-span-2 md:min-h-[328px] md:pb-[13px] lg:col-span-full lg:px-[21px]">
             <SafetyCardText

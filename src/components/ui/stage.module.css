@@ -37,6 +37,13 @@
     animation-timing-function: var(--ease-out);
   }
 
+  /* Slides into place from `--from`. */
+  .arrive {
+    animation-name: arrive, appear;
+    animation-duration: 1100ms, 400ms;
+    animation-timing-function: var(--ease-out), ease-out;
+  }
+
   .appear {
     animation-name: appear;
     animation-duration: 500ms;
@@ -49,6 +56,13 @@
     animation-name: pop;
     animation-duration: 400ms;
     animation-timing-function: var(--ease-out);
+  }
+
+  /* Grows out of the floor by `--height`. Its parent hides what is still below. */
+  .rise {
+    animation-name: rise, appear;
+    animation-duration: 900ms, 200ms;
+    animation-timing-function: var(--ease-glide), ease-out;
   }
 
   /* The line is only drawn by this one. Then the one with the glow takes over. */
@@ -143,6 +157,18 @@
   from {
     opacity: 0;
     translate: 0 -10px;
+  }
+}
+
+@keyframes arrive {
+  from {
+    translate: var(--from);
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 var(--height);
   }
 }
 

@@ -4,8 +4,25 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { useAutoplayPause } from "../hooks/use-autoplay-pause";
 import type { Step } from "../platform.content";
+import { StepArt } from "./step-art";
 
 type StepsProps = { steps: readonly Step[] };
+
+/** What every drawing lies on, with the thin line around it. */
+function Paper({ sizes }: { sizes: string }) {
+  return (
+    <>
+      <Image
+        src="/images/platform/step-paper.webp"
+        alt=""
+        fill
+        sizes={sizes}
+        className="object-cover"
+      />
+      <span className="absolute inset-0 border border-white/8" />
+    </>
+  );
+}
 
 /**
  * On desktop one step is open at a time, beside its illustration. The line
@@ -52,14 +69,10 @@ export function Steps({ steps }: StepsProps) {
                   className={`block h-full origin-left bg-lilac motion-safe:animate-fill ${isOpen && !isPaused ? "" : "[animation-play-state:paused]!"}`}
                 />
               </span>
-              <Image
-                src={`/images/platform/${image}-mobile.webp`}
-                alt={imageAlt}
-                width={1035}
-                height={768}
-                sizes="(min-width: 1024px) 1px, (min-width: 768px) 640px, 100vw"
-                className="mb-4 h-auto w-full max-md:aspect-[345/256] lg:hidden"
-              />
+              <div className="relative mb-4 aspect-[345/256] lg:hidden">
+                <Paper sizes="(min-width: 1024px) 1px, (min-width: 768px) 640px, 100vw" />
+                <StepArt image={image} alt={imageAlt} />
+              </div>
               <h3 className="type-title text-xl leading-6 lg:text-2xl lg:leading-[30px] lg:tracking-normal">
                 <span className="flex items-center gap-3 lg:hidden">
                   <span className="type-label tracking-normal text-lilac">
@@ -99,21 +112,23 @@ export function Steps({ steps }: StepsProps) {
         })}
       </ol>
 
-      {/*
-        The two images of a switch add up to exactly one, so the parts they
-        share don't dim halfway. Each has its own layer, ready before it shows.
-      */}
-      <div className="relative isolate aspect-[864/640] max-lg:hidden">
+      {/* The paper stays where it is, and only the drawings on it change. */}
+      <div className="relative aspect-[864/640] max-lg:hidden">
+        <Paper sizes="(min-width: 1440px) 864px, (min-width: 1024px) 60vw, 1px" />
         {steps.map(({ image, imageAlt }, index) => (
-          <Image
+          <div
             key={image}
-            src={`/images/platform/${image}.webp`}
-            alt={imageAlt}
             aria-hidden={index !== active}
-            fill
-            sizes="(min-width: 1440px) 864px, (min-width: 1024px) 60vw, 1px"
-            className={`mix-blend-plus-lighter transition-opacity duration-550 ease-in-out will-change-[opacity] ${index === active ? "" : "opacity-0"}`}
-          />
+            className={`absolute inset-0 transition-opacity duration-550 ease-in-out will-change-[opacity] ${index === active ? "" : "opacity-0"}`}
+          >
+            {/* A new run draws it from the start again. */}
+            <StepArt
+              key={runs[index]}
+              image={image}
+              alt={imageAlt}
+              isPaused={index !== active}
+            />
+          </div>
         ))}
       </div>
     </div>

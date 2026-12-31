@@ -15,8 +15,6 @@ type ArtProps = {
   className?: string;
   /** For the main image of the page, which should load first. */
   isUrgent?: boolean;
-  /** Sends the file as it is, so flat colours match the card behind them. */
-  isLossless?: boolean;
 };
 
 /**
@@ -30,9 +28,8 @@ export function Art({
   mobile,
   className = "",
   isUrgent = false,
-  isLossless = false,
 }: ArtProps) {
-  const shared = { alt, unoptimized: isLossless };
+  const shared = { alt };
   const { props: wide } = getImageProps({
     ...shared,
     ...desktop,

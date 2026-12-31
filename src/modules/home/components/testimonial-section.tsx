@@ -4,7 +4,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { testimonialContent } from "../home.content";
 import { TestimonialQuotes } from "./testimonial-quotes";
 
-const ACCENT = "/images/home/testimonial-accent";
+const ACCENT = "/images/home/testimonial-accent-pattern";
 
 export function TestimonialSection() {
   const { eyebrow, items } = testimonialContent;
@@ -16,12 +16,12 @@ export function TestimonialSection() {
     >
       <div className="relative h-[200px] overflow-clip max-lg:z-10 lg:absolute lg:inset-x-0 lg:top-0 lg:h-[348px]">
         <Artwork
-          src="/images/home/testimonial-art-mobile"
+          src="/images/home/testimonial-pattern-mobile"
           widths={[1179]}
           className="absolute inset-0 size-full object-cover lg:hidden"
         />
         <Artwork
-          src="/images/home/testimonial-art"
+          src="/images/home/testimonial-pattern"
           widths={[1440, 2160, 2880, 4320]}
           sizes="(min-width: 1440px) 100vw, 1440px"
           className="absolute inset-0 hidden size-full object-cover object-top lg:block"

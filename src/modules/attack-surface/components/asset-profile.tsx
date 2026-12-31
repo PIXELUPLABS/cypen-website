@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Artwork } from "@/components/ui/artwork";
 import { assetProfile } from "../attack-surface.content";
 
 const dot = "size-[8px] rounded-full border-[1.1px] border-white/35";
@@ -35,19 +35,18 @@ export function AssetProfile({ className = "" }: { className?: string }) {
       className={`[--scale:0.4352] max-md:h-[calc(455px*var(--scale))] min-[457px]:[--scale:0.641] sm:[--scale:0.8] ${className}`}
     >
       <div className="relative h-full overflow-hidden border border-white/22 bg-ink-mobile max-md:h-[455px] max-md:w-[882.4px] max-md:origin-top-left max-md:scale-(--scale)">
-        <Image
-          src="/images/attack-surface/window-edge.webp"
-          alt=""
-          width={15}
-          height={1148}
-          className="absolute top-[36.6px] -left-px h-[418.6px] w-[4.9px] max-xl:hidden"
+        <Artwork
+          src="/images/attack-surface/window-pattern"
+          widths={[5, 10, 15, 20]}
+          width={5}
+          height={419}
+          className="absolute top-[36.6px] -left-px h-[419px] w-[5px] max-w-none max-xl:hidden"
         />
-        <Image
-          src="/images/attack-surface/window-edge-mobile.webp"
-          alt=""
+        <Artwork
+          src="/images/attack-surface/window-pattern-mobile"
+          widths={[9]}
           width={9}
           height={726}
-          unoptimized
           className="absolute top-[36.9px] -left-px h-[417.1px] w-[5.17px] max-w-none md:hidden"
         />
         <div className="flex h-[36.4px] items-center border-b border-white/14 bg-[#121212] pl-[14.8px] md:max-xl:h-[37px] md:max-xl:pl-4">

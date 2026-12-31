@@ -1,21 +1,25 @@
 import Image from "next/image";
+import { Artwork } from "@/components/ui/artwork";
 import { partnerTypesContent } from "../partners.content";
 
 const art = [
   {
-    name: "green-mobile",
+    name: "green-pattern-mobile",
+    widths: [54, 108, 162],
     width: 54,
     height: 172,
     className: "top-[77.8px] right-0 lg:hidden",
   },
   {
-    name: "green-right",
+    name: "green-pattern-right",
+    widths: [160, 320, 480],
     width: 160,
     height: 429,
     className: "top-[104px] right-0 max-lg:hidden",
   },
   {
-    name: "green-left",
+    name: "green-pattern-left",
+    widths: [230, 460, 690],
     width: 230,
     height: 437,
     className: "top-[343px] left-0 max-lg:hidden",
@@ -30,14 +34,13 @@ export function PartnerTypesSection() {
       aria-labelledby="types-title"
       className="relative isolate px-6 pt-[115.2px] pb-16 md:px-8 md:pt-[116.2px] lg:pt-[208.7px] lg:pb-[120px]"
     >
-      {art.map(({ name, width, height, className }) => (
-        <Image
+      {art.map(({ name, widths, width, height, className }) => (
+        <Artwork
           key={name}
-          src={`/images/partners/${name}.webp`}
-          alt=""
+          src={`/images/partners/${name}`}
+          widths={widths}
           width={width}
           height={height}
-          sizes={`${width}px`}
           className={`absolute -z-10 ${className}`}
         />
       ))}
@@ -70,7 +73,7 @@ export function PartnerTypesSection() {
             )}
             <div
               aria-hidden="true"
-              className={`absolute inset-y-0 w-1.5 bg-[url(/images/partners/edge.webp)] bg-size-[6px_141px] bg-repeat-y ${index === 0 ? "right-0 lg:top-[3px]" : "right-0 lg:right-px lg:bg-position-[0_-45px]"}`}
+              className={`absolute inset-y-0 w-1.5 bg-[url(/images/partners/edge-pattern.webp)] bg-size-[6px_141px] bg-repeat-y ${index === 0 ? "right-0 lg:top-[3px]" : "right-0 lg:right-px lg:bg-position-[0_-45px]"}`}
             />
             <Image
               src={`/images/partners/${icon}.svg`}

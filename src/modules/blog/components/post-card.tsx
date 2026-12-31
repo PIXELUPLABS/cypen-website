@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Artwork } from "@/components/ui/artwork";
 import { ButtonLink } from "@/components/ui/button";
 import { blogPostRoute } from "@/config/routes";
 import type { PostWithImage } from "../blog.types";
@@ -30,9 +30,9 @@ export function PostCard({ post }: { post: PostWithImage }) {
             {post.title}
           </h2>
         </div>
-        <Image
+        <Artwork
           {...post.image}
-          alt=""
+          widths={[269, 538, 807, 999]}
           sizes="(min-width: 1024px) 269px, (min-width: 768px) 30vw, 85vw"
           className="w-full"
         />

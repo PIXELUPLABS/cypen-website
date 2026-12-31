@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef } from "react";
+import { Artwork } from "@/components/ui/artwork";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { useHalftoneGlow } from "../hooks/use-halftone-glow";
@@ -35,20 +36,19 @@ export function FounderCard({
         {/* Art behind both cards, placed from the top of this one. */}
         <div className="absolute top-[29px] left-1/2 -z-10 w-[1152px] -translate-x-[526.5px] md:w-full md:min-w-[1152px] md:-translate-x-1/2 lg:-top-[244px] lg:min-w-[1440px]">
           {/* Only the part a phone can show. */}
-          <Image
-            src="/images/about/story-art-mobile.webp"
-            alt=""
-            width={2304}
-            height={2467}
-            sizes="(min-width: 768px) 1px, 768px"
+          <Artwork
+            src="/images/about/story-pattern-mobile"
+            widths={[1536, 2304]}
+            width={768}
+            height={822}
             className="ml-[142.5px] w-[768px] max-w-none md:hidden"
           />
-          <Image
-            src="/images/about/story-art.webp"
-            alt=""
-            width={4320}
-            height={3084}
-            sizes="(min-width: 1440px) 100vw, (min-width: 1024px) 1440px, (min-width: 768px) 1152px, 1px"
+          <Artwork
+            src="/images/about/story-pattern"
+            widths={[1440, 2160, 2880, 4320]}
+            width={1440}
+            height={1028}
+            sizes="(min-width: 1440px) 100vw, (min-width: 1024px) 1440px, 1152px"
             className="w-full max-md:hidden"
           />
           <Image

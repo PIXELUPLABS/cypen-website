@@ -179,7 +179,7 @@ export function FooterGame() {
             className={`absolute bottom-0 overflow-clip after:absolute after:inset-0 after:border after:border-(--tone) after:opacity-0 group-data-[state=over]/game:after:opacity-100 group-data-[state=playing]/game:after:opacity-100 group-data-[state=over]/game:data-hit:after:border-red ${tones} ${position}`}
           >
             <Artwork
-              src="/images/layout/footer-green"
+              src="/images/layout/footer-pattern-green"
               widths={[213, 426, 639]}
               width={213}
               height={100}

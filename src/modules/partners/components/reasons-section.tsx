@@ -3,9 +3,23 @@ import { reasonsContent } from "../partners.content";
 
 /** Beside the card, and on past the design on screens wider than it. */
 const bands = [
-  { side: "left", position: "max-lg:left-0 lg:right-full object-right" },
-  { side: "right", position: "max-lg:right-0 lg:left-full object-left" },
+  {
+    side: "left",
+    position: "max-lg:left-0 lg:right-full object-right",
+    wide: [1111, 2222, 3333],
+  },
+  {
+    side: "right",
+    position: "max-lg:right-0 lg:left-full object-left",
+    wide: [1121, 2242, 3363],
+  },
 ];
+
+/** The same picture for 1x screens, 2x screens and so on. */
+const densities = (name: string, widths: readonly number[]) =>
+  widths
+    .map((width, i) => `/images/partners/${name}-${width}.webp ${i + 1}x`)
+    .join(", ");
 
 export function ReasonsSection() {
   const { title, reasons } = reasonsContent;
@@ -23,18 +37,22 @@ export function ReasonsSection() {
       </h2>
       <div className="relative isolate mt-15 px-6 md:mt-[58px] md:px-8 lg:mt-[93.2px]">
         <div className="mx-auto max-w-[1224px] lg:relative">
-          {bands.map(({ side, position }) => (
+          {bands.map(({ side, position, wide }) => (
             <picture key={side}>
               <source
                 media="(min-width: 1441px)"
-                srcSet={`/images/partners/veins-${side}-wide.webp`}
+                srcSet={densities(`veins-pattern-${side}-wide`, wide)}
               />
               <source
                 media="(min-width: 1024px)"
-                srcSet={`/images/partners/veins-${side}.webp`}
+                srcSet={densities(
+                  `veins-pattern-${side}`,
+                  [108, 216, 324, 432],
+                )}
               />
               <img
-                src={`/images/partners/band-${side}-phone.webp`}
+                src={`/images/partners/band-pattern-${side}-96.webp`}
+                srcSet={densities(`band-pattern-${side}`, [32, 64, 96, 128])}
                 alt=""
                 loading="lazy"
                 decoding="async"

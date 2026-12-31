@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { type MouseEvent, useState } from "react";
 import { flushSync } from "react-dom";
+import { Artwork } from "@/components/ui/artwork";
 import type { Risk } from "../platform.content";
 
 type RiskCardsProps = { risks: readonly Risk[] };
@@ -44,12 +45,12 @@ export function RiskCards({ risks }: RiskCardsProps) {
                 : "border-white/8 bg-panel"
             }`}
           >
-            <Image
-              src="/images/platform/glyphs.webp"
-              alt=""
+            <Artwork
+              src="/images/platform/glyphs-pattern"
+              widths={[284, 568, 948, 1422]}
               width={1500}
               height={735}
-              sizes="474px"
+              sizes="(min-width: 768px) 284px, 474px"
               className={`absolute top-[-53px] left-24 -z-10 h-[232px] w-[474px] max-w-none transition-opacity duration-600 ease-soft md:left-[calc(100%-148px)] md:h-[139px] md:w-[284px] ${isOpen ? "opacity-40" : "opacity-0"}`}
             />
             <Image

@@ -2,6 +2,11 @@ import { codingAgentsContent } from "../platform.content";
 import { McpArt } from "./mcp-art";
 import { SectionHeading } from "./section-heading";
 
+const srcSet = (name: string, widths: readonly number[]) =>
+  widths
+    .map((width) => `/images/platform/${name}-${width}.webp ${width}w`)
+    .join(", ");
+
 export function CodingAgentsSection() {
   const { eyebrow, title, text, imageAlt } = codingAgentsContent;
 
@@ -14,14 +19,18 @@ export function CodingAgentsSection() {
       <picture>
         <source
           media="(min-width: 1441px)"
-          srcSet="/images/platform/mcp-band-wide.webp"
+          srcSet={srcSet("mcp-pattern-wide", [1813, 2720, 3626, 5439])}
+          sizes="max(100vw, 1813px)"
         />
         <source
           media="(min-width: 768px)"
-          srcSet="/images/platform/mcp-band.webp"
+          srcSet={srcSet("mcp-pattern", [1439, 2159, 2878, 4317])}
+          sizes="1439px"
         />
         <img
-          src="/images/platform/mcp-band-mobile.webp"
+          src="/images/platform/mcp-pattern-phone-1179.webp"
+          srcSet={srcSet("mcp-pattern-phone", [786, 1179, 1572])}
+          sizes="max(100vw, 393px)"
           alt=""
           loading="lazy"
           decoding="async"

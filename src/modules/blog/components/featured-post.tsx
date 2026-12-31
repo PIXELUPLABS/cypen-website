@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Artwork } from "@/components/ui/artwork";
 import { ButtonLink } from "@/components/ui/button";
 import { blogPostRoute } from "@/config/routes";
 import type { Post } from "../blog.types";
@@ -9,24 +9,20 @@ export function FeaturedPost({ post }: { post: Post }) {
     <article className="flex flex-col gap-6 lg:flex-row lg:gap-[31px]">
       {/* Keeps its height on small laptops and crops at the right. */}
       <div className="lg:h-[448px] lg:min-w-0 lg:flex-[0_1_894px]">
-        <Image
-          src="/images/blog/featured.webp"
-          alt=""
-          width={2682}
-          height={1344}
-          preload
-          fetchPriority="high"
-          sizes="(min-width: 1024px) 894px, 1px"
+        <Artwork
+          src="/images/blog/featured-pattern"
+          widths={[894, 1788, 2682]}
+          width={894}
+          height={448}
+          preload="(min-width: 1024px)"
           className="hidden size-full object-cover object-left lg:block"
         />
-        <Image
-          src="/images/blog/featured-mobile.webp"
-          alt=""
-          width={1380}
-          height={960}
-          preload
-          fetchPriority="high"
-          sizes="(min-width: 1024px) 1px, 92vw"
+        <Artwork
+          src="/images/blog/featured-pattern-mobile"
+          widths={[1380]}
+          width={345}
+          height={240}
+          preload="(max-width: 1023.98px)"
           className="w-full lg:hidden"
         />
       </div>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Artwork } from "@/components/ui/artwork";
 import { Container } from "@/components/ui/container";
 import { PhonePaper } from "@/components/ui/phone-paper";
 import { heroContent } from "../report.content";
@@ -23,19 +24,16 @@ export function ReportHero() {
 
       <div className="relative isolate mt-10 pb-10 lg:mt-20 lg:pb-[112.5px]">
         <div className="absolute inset-x-0 bottom-0 -z-10 h-[485px] md:h-[420px]">
-          <Image
-            src="/images/report/band-mobile.webp"
-            alt=""
-            fill
-            sizes="(min-width: 768px) 1px, 100vw"
-            className="object-cover md:hidden"
+          <Artwork
+            src="/images/report/band-pattern-mobile"
+            widths={[1179]}
+            className="absolute inset-0 size-full object-cover md:hidden"
           />
-          <Image
-            src="/images/report/band.webp"
-            alt=""
-            fill
-            sizes="(min-width: 768px) 100vw, 1px"
-            className="object-cover max-md:hidden"
+          <Artwork
+            src="/images/report/band-pattern"
+            widths={[1440, 2160, 2880, 4320]}
+            sizes="100vw"
+            className="absolute inset-0 size-full object-cover max-md:hidden"
           />
         </div>
         <Container>

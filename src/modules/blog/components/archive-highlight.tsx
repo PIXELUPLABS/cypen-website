@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { useRef } from "react";
+import { Artwork } from "@/components/ui/artwork";
 import { useIsNear } from "@/lib/use-is-near";
 import type { ArchivedPost } from "../blog.types";
 
@@ -28,7 +28,7 @@ export function ArchiveHighlight({
   isSwitching,
 }: ArchiveHighlightProps) {
   const ref = useRef<HTMLDivElement>(null);
-  // Not `loading="lazy"`: the covers are clipped, so they would come too late.
+  // `eager`, not lazy: the covers are clipped, so they would come too late.
   // Never true on phones, where the highlight is hidden.
   const isNear = useIsNear(ref, 800);
 
@@ -55,14 +55,12 @@ export function ArchiveHighlight({
             <span className="absolute top-0 bottom-0.5 left-0 w-1.5 bg-orange-muted" />
             <span className="absolute inset-y-0 right-[136px] hidden w-[232px] border border-orange-muted/50 xl:block">
               {isNear && (
-                <Image
-                  src={`/images/blog/preview-${post.accent}.webp`}
-                  alt=""
-                  width={690}
-                  height={396}
-                  sizes="230px"
-                  loading="eager"
-                  fetchPriority="low"
+                <Artwork
+                  src={`/images/blog/preview-${post.accent}-pattern`}
+                  widths={[230, 460, 690]}
+                  width={230}
+                  height={132}
+                  eager
                   className="size-full object-cover"
                 />
               )}

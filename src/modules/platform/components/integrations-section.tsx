@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Artwork } from "@/components/ui/artwork";
 import { Container } from "@/components/ui/container";
 import { routes } from "@/config/routes";
 import { integrationsContent } from "../platform.content";
@@ -94,7 +95,7 @@ export function IntegrationsSection() {
               <span
                 aria-hidden="true"
                 style={{ backgroundPositionY: edgeOffsets[index] }}
-                className="absolute inset-y-0 right-0 w-1.5 bg-[url(/images/partners/edge.webp)] bg-size-[6px_141px] bg-repeat-y"
+                className="absolute inset-y-0 right-0 w-1.5 bg-[url(/images/partners/edge-pattern.webp)] bg-size-[6px_141px] bg-repeat-y"
               />
             </li>
           ))}
@@ -122,12 +123,12 @@ export function IntegrationsSection() {
           prefetch={false}
           className="group relative isolate mt-3 flex flex-col gap-1 overflow-hidden border border-lilac/30 bg-violet-surface px-4 pt-[88px] pb-4 tracking-[-0.02em] transition-[border-color,background-color] duration-200 hover:border-lilac hover:bg-[#291b32] md:mt-4 md:min-h-[60px] md:flex-row md:items-center md:gap-6 md:border-lilac/40 md:px-6 md:py-3"
         >
-          <Image
-            src="/images/platform/glyphs.webp"
-            alt=""
+          <Artwork
+            src="/images/platform/glyphs-pattern"
+            widths={[284, 568, 948, 1422]}
             width={1500}
             height={735}
-            sizes="(min-width: 768px) 1px, 474px"
+            sizes="474px"
             className="absolute top-[-126px] left-[95px] -z-10 h-[232px] w-[474px] max-w-none opacity-40 md:hidden"
           />
           <span className="text-lg leading-[23px] tracking-[-0.02em] md:shrink-0 md:font-display md:leading-[30px] md:tracking-normal">

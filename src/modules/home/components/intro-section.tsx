@@ -20,12 +20,12 @@ export function IntroSection() {
     >
       <div className="absolute inset-x-0 bottom-0 h-[200px] opacity-20 lg:top-[266px] lg:h-auto lg:opacity-100">
         <Artwork
-          src="/images/home/intro-art-mobile"
+          src="/images/home/intro-pattern-mobile"
           widths={[2423]}
           className="absolute inset-0 size-full object-cover object-[55%_50%] lg:hidden"
         />
         <Artwork
-          src="/images/home/intro-art"
+          src="/images/home/intro-pattern"
           widths={[1440, 2160, 2880, 4320]}
           sizes="(min-width: 1440px) 100vw, 1440px"
           className="absolute inset-0 size-full object-cover max-lg:hidden"
@@ -42,7 +42,7 @@ export function IntroSection() {
           />
           <div aria-hidden="true" className="absolute inset-0 max-lg:hidden">
             <Artwork
-              src="/images/home/intro-key"
+              src="/images/home/intro-accent-pattern"
               widths={[287, 574, 861]}
               width={287}
               height={224}

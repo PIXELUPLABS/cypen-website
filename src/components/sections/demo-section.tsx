@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { EmailForm } from "@/components/forms/email-form";
+import { Artwork } from "@/components/ui/artwork";
 import { AsciiPlanet } from "@/components/ui/ascii-planet";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { PlusIcon } from "@/components/ui/icons";
@@ -32,19 +33,17 @@ export function DemoSection({ source }: DemoSectionProps) {
       aria-labelledby="demo-title"
       className="relative isolate overflow-clip bg-black px-6 pt-14 pb-10 md:px-8 lg:pt-28 lg:pr-6 lg:pb-8 lg:pl-8"
     >
-      <Image
-        src="/images/about/demo-art-mobile.webp"
-        alt=""
-        fill
-        sizes="(min-width: 1024px) 1px, 100vw"
-        className="-z-10 object-cover object-top lg:hidden"
+      <Artwork
+        src="/images/about/demo-pattern-mobile"
+        widths={[1179, 1572]}
+        sizes="100vw"
+        className="absolute inset-0 -z-10 size-full object-cover object-top lg:hidden"
       />
-      <Image
-        src="/images/about/demo-art.webp"
-        alt=""
-        fill
-        sizes="(min-width: 1440px) 100vw, (min-width: 1024px) 1440px, 1px"
-        className="-z-10 object-cover object-right-top max-lg:hidden"
+      <Artwork
+        src="/images/about/demo-pattern"
+        widths={[1440, 2880, 4305]}
+        sizes="(min-width: 1440px) 100vw, 1440px"
+        className="absolute inset-0 -z-10 size-full object-cover object-right-top max-lg:hidden"
       />
       <div
         aria-hidden="true"

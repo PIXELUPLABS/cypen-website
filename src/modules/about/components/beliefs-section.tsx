@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Fragment } from "react";
+import { Artwork } from "@/components/ui/artwork";
 import { Container } from "@/components/ui/container";
 import { beliefsContent } from "../about.content";
 
@@ -33,20 +34,20 @@ export function BeliefsSection() {
           {beliefsContent.title}
         </h2>
       </Container>
-      <Image
-        src="/images/about/belief-art-mobile.webp"
-        alt=""
-        width={1572}
-        height={800}
-        sizes="(min-width: 1024px) 1px, 100vw"
+      <Artwork
+        src="/images/about/belief-pattern-mobile"
+        widths={[1179, 1572]}
+        width={393}
+        height={200}
+        sizes="100vw"
         className="mt-8 aspect-[393/200] w-full lg:hidden"
       />
-      <Image
-        src="/images/about/belief-art.webp"
-        alt=""
-        width={4305}
-        height={1578}
-        sizes="(min-width: 1024px) 100vw, 1px"
+      <Artwork
+        src="/images/about/belief-pattern"
+        widths={[1440, 2880, 4305]}
+        width={1440}
+        height={528}
+        sizes="100vw"
         className="-mt-[16.6px] w-full max-lg:hidden"
       />
       <Container className="pt-6 lg:flex lg:justify-between lg:gap-6 lg:pt-0.5 xl:pl-[33px]">

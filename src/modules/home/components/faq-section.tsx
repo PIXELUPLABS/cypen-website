@@ -9,7 +9,7 @@ function FaqStrip() {
   return (
     <div className="relative h-6 lg:hidden">
       <Artwork
-        src="/images/home/faq-strip-mobile"
+        src="/images/home/faq-pattern-mobile"
         widths={[1179]}
         className="absolute inset-0 size-full object-cover object-left"
       />
@@ -28,7 +28,7 @@ export function FaqSection() {
       <FaqStrip />
       <div className="absolute top-0 right-0 hidden h-[924px] w-[71.2%] lg:block">
         <Artwork
-          src="/images/home/faq-art"
+          src="/images/home/faq-pattern"
           widths={[1025, 1538, 2050, 3075]}
           sizes="(min-width: 1440px) 71.1vw, 1025px"
           className="absolute inset-0 size-full object-cover"

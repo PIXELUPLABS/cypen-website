@@ -77,7 +77,7 @@ export function ProblemIntro({
         className={`sticky scroll-mt-(--scene-pin) transition-[top] duration-900 ease-glide [--card-pin:max(100svh-var(--card-bottom)-24px,24px-var(--card-top))] [--scene-pin:clamp(-64px,(100svh-var(--story))/2-64px,0px)] [--story:530px] lg:[--scene-pin:clamp(-100px,(100svh-var(--story))/2-120px,0px)] lg:[--story:746px] ${isHandedOver ? "top-[min(var(--scene-pin),var(--card-pin))]" : "top-(--scene-pin)"}`}
       >
         <Artwork
-          src="/images/home/problem-texture"
+          src="/images/home/problem-pattern"
           width={1440}
           height={811}
           widths={[1440, 2160, 2880, 4320]}

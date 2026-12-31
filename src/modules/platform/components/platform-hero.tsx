@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { EmailForm } from "@/components/forms/email-form";
+import { Artwork } from "@/components/ui/artwork";
 import { routes } from "@/config/routes";
 import { heroContent } from "../platform.content";
 import { Art } from "./art";
@@ -14,20 +14,17 @@ export function PlatformHero() {
       className="relative isolate overflow-x-clip pt-[100px] lg:pt-[197px]"
     >
       <div className="absolute inset-x-0 bottom-0 -z-10 h-[240px] lg:h-[401px]">
-        <Image
-          src="/images/platform/hero-band-phone.webp"
-          alt=""
-          fill
-          fetchPriority="low"
-          sizes="(min-width: 768px) 1px, 100vw"
-          className="object-cover md:hidden"
+        <Artwork
+          src="/images/platform/hero-pattern-phone"
+          widths={[786, 1179, 1572]}
+          sizes="max(100vw, 393px)"
+          className="absolute inset-0 size-full object-cover md:hidden"
         />
-        <Image
-          src="/images/platform/hero-band.webp"
-          alt=""
-          fill
-          sizes="(min-width: 1597px) 100vw, (min-width: 768px) 1597px, 1px"
-          className="object-cover object-top max-md:hidden"
+        <Artwork
+          src="/images/platform/hero-pattern"
+          widths={[1598, 2397, 3196, 4794]}
+          sizes="max(100vw, 1598px)"
+          className="absolute inset-0 size-full object-cover object-top max-md:hidden"
         />
       </div>
 

@@ -33,17 +33,17 @@ export const latestPosts: readonly PostWithImage[] = [
   {
     ...placeholderPost,
     accent: "lilac",
-    image: { src: "/images/blog/post-lilac.webp", width: 999, height: 999 },
+    image: { src: "/images/blog/post-lilac-pattern", width: 999, height: 999 },
   },
   {
     ...placeholderPost,
     accent: "orange",
-    image: { src: "/images/blog/post-orange.webp", width: 999, height: 598 },
+    image: { src: "/images/blog/post-orange-pattern", width: 999, height: 598 },
   },
   {
     ...placeholderPost,
     accent: "green",
-    image: { src: "/images/blog/post-green.webp", width: 999, height: 286 },
+    image: { src: "/images/blog/post-green-pattern", width: 999, height: 286 },
   },
 ];
 

@@ -133,7 +133,7 @@ export function HowItWorksTabs({ items, screenshotAlt }: HowItWorksTabsProps) {
       </div>
 
       <Artwork
-        src="/images/home/product-screen"
+        src="/images/home/product-screen-pattern"
         widths={[794, 1588, 2382]}
         alt={screenshotAlt}
         width={794}

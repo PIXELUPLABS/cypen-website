@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { RequestForm } from "@/components/forms/request-form";
+import { Artwork } from "@/components/ui/artwork";
 import { Container } from "@/components/ui/container";
 import { routes } from "@/config/routes";
 import { demoContent } from "./demo.content";
@@ -53,22 +53,19 @@ export function DemoPage() {
         aria-hidden="true"
         className="absolute bottom-0 left-[calc(50%+2.5px)] h-2.5 overflow-hidden lg:left-[calc(50%-313px)] lg:h-[39px]"
       >
-        {/* Fine dots, which would blur if the picture was compressed again. */}
-        <Image
-          src="/images/demo/footer-art-mobile.webp"
-          alt=""
+        <Artwork
+          src="/images/demo/footer-pattern-mobile"
+          widths={[152, 304, 456, 608]}
           width={152}
           height={10}
-          unoptimized
           className="max-w-none lg:hidden"
         />
-        <Image
-          src="/images/demo/footer-art.webp"
-          alt=""
-          width={832}
-          height={156}
-          sizes="(min-width: 1024px) 208px, 1px"
-          className="h-auto w-[208px] max-w-none max-lg:hidden"
+        <Artwork
+          src="/images/demo/footer-pattern"
+          widths={[208, 416, 624, 832]}
+          width={208}
+          height={39}
+          className="max-w-none max-lg:hidden"
         />
       </div>
     </section>

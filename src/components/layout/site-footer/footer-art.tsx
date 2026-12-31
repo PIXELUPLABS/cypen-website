@@ -32,14 +32,14 @@ export function FooterArt() {
         ))}
         <div className="absolute top-0 right-0 h-[235px] w-[200px]">
           <Artwork
-            src="/images/layout/footer-purple-mobile"
+            src="/images/layout/footer-pattern-purple-mobile"
             widths={[600]}
             className="absolute inset-0 size-full object-cover"
           />
         </div>
         <div className="absolute top-[104px] right-[170px] h-[61.5px] w-[131px]">
           <Artwork
-            src="/images/layout/footer-green"
+            src="/images/layout/footer-pattern-green"
             widths={[213, 426, 639]}
             sizes="131px"
             className="absolute inset-0 size-full object-cover"
@@ -78,7 +78,7 @@ export function FooterArt() {
         </div>
         <div className="absolute top-[152px] left-[63.4%] h-[429px] w-[25.35%]">
           <Artwork
-            src="/images/layout/footer-purple"
+            src="/images/layout/footer-pattern-purple"
             widths={[365, 730, 1094]}
             sizes="(min-width: 1440px) 365px, 26vw"
             className="absolute inset-0 size-full object-cover"

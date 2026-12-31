@@ -12,14 +12,14 @@ export function ProofSection() {
     >
       <div className="absolute inset-x-0 top-0 h-[86px] overflow-clip bg-cover lg:h-[195px]">
         <Artwork
-          src="/images/home/proof-texture-mobile"
+          src="/images/home/proof-pattern-mobile"
           widths={[1179]}
           width={393}
           height={87}
           className="absolute top-[-0.3px] w-full opacity-8 lg:hidden"
         />
         <Artwork
-          src="/images/home/proof-texture"
+          src="/images/home/proof-pattern"
           widths={[1440, 2160, 2880, 4320]}
           sizes="(min-width: 1440px) 100vw, 1440px"
           className="absolute inset-0 size-full object-cover max-lg:hidden"

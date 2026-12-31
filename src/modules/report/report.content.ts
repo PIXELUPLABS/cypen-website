@@ -51,14 +51,14 @@ export const exploreContent = {
 export const reportSections: readonly ReportSection[] = [
   {
     title: "Document Controls",
-    image: "/images/report/page-document-controls.webp",
+    image: "/images/report/sheet-document-controls.webp",
     audience: "For leadership",
     contents: ["Report", "Table of contents", "Version history"],
   },
   {
     title: "Executive Summary",
-    image: "/images/report/page-executive-summary.webp",
-    phoneImage: "/images/report/page-executive-summary-mobile.webp",
+    image: "/images/report/sheet-executive-summary.webp",
+    phoneImage: "/images/report/sheet-executive-summary-mobile.webp",
     audience: "For leadership and customers",
     text: "Understand the overall risk to your organisation, the most significant findings and what we recommend addressing first, without having to read the technical details.",
     contents: [
@@ -70,7 +70,7 @@ export const reportSections: readonly ReportSection[] = [
   },
   {
     title: "Technical Summary",
-    image: "/images/report/page-technical-summary.webp",
+    image: "/images/report/sheet-technical-summary.webp",
     audience: "For engineers",
     text: "This section details what was tested, where vulnerabilities were found and how risk is distributed across Acme’s systems.",
     contents: [
@@ -82,7 +82,7 @@ export const reportSections: readonly ReportSection[] = [
   },
   {
     title: "Remediation Plan",
-    image: "/images/report/page-remediation-plan.webp",
+    image: "/images/report/sheet-remediation-plan.webp",
     audience: "For engineers",
     text: "This plan sets out what needs fixing first, what can wait and which actions will most reduce Acme’s exposure.",
     contents: [
@@ -93,7 +93,7 @@ export const reportSections: readonly ReportSection[] = [
   },
   {
     title: "Finding Example #1",
-    image: "/images/report/page-finding-1.webp",
+    image: "/images/report/sheet-finding-1.webp",
     audience: "For engineers",
     text: "Unrestricted File Upload Leading to Code Execution",
     contents: [
@@ -104,7 +104,7 @@ export const reportSections: readonly ReportSection[] = [
   },
   {
     title: "Finding Example #2",
-    image: "/images/report/page-finding-2.webp",
+    image: "/images/report/sheet-finding-2.webp",
     audience: "For engineers",
     text: "Server-Side Request Forgery in Link Preview",
     contents: [
@@ -116,14 +116,14 @@ export const reportSections: readonly ReportSection[] = [
   },
   {
     title: "Testing Methodology",
-    image: "/images/report/page-testing-methodology.webp",
+    image: "/images/report/sheet-testing-methodology.webp",
     audience: "Method & close-out",
     text: "This appendix describes how the assessment was conducted, which techniques were used and what activities were performed throughout testing.",
     contents: ["Testing Phases", "Activities Performed"],
   },
   {
     title: "Risk Rating",
-    image: "/images/report/page-risk-rating.webp",
+    image: "/images/report/sheet-risk-rating.webp",
     audience: "For leadership",
     text: "This appendix explains how each finding was rated and how its technical severity relates to the risk it poses to Acme.",
     contents: [
@@ -135,7 +135,7 @@ export const reportSections: readonly ReportSection[] = [
   },
   {
     title: "Cleanup Actions",
-    image: "/images/report/page-cleanup-actions.webp",
+    image: "/images/report/sheet-cleanup-actions.webp",
     audience: "Method & close-out",
     text: "This appendix lists any temporary changes or testing artefacts that remain in Acme’s environment and what needs to be done to remove them.",
     contents: ["Outstanding Cleanup Actions", "Remaining Testing Artefacts"],

@@ -11,7 +11,7 @@ export function HeroSection() {
       {/* Phones and tablets show the artwork below the copy. */}
       <div className="absolute inset-x-0 top-[122px] bottom-0 hidden lg:block">
         <Artwork
-          src="/images/home/hero-art"
+          src="/images/home/hero-pattern"
           widths={[1440, 2160, 2880, 4320]}
           sizes="(min-width: 1440px) 100vw, 1440px"
           preload="(min-width: 1024px)"
@@ -40,7 +40,7 @@ export function HeroSection() {
 
       <div className="relative h-[360px] md:h-[440px] lg:hidden">
         <Artwork
-          src="/images/home/hero-art-mobile"
+          src="/images/home/hero-pattern-mobile"
           widths={[1179]}
           preload="(max-width: 1023.98px)"
           className="absolute inset-0 size-full object-cover"

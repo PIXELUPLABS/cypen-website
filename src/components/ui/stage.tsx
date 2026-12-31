@@ -1,0 +1,26 @@
+"use client";
+
+import { type ReactNode, useRef } from "react";
+import { useInView } from "@/lib/use-in-view";
+import styles from "./stage.module.css";
+
+type StageProps = { className?: string; children: ReactNode };
+
+/**
+ * Plays the motion in `stage.module.css` while a drawing is on the screen, and
+ * pauses it when it is not.
+ */
+export function Stage({ className = "", children }: StageProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref);
+
+  return (
+    <div
+      ref={ref}
+      data-playing={isInView || undefined}
+      className={`${styles.stage} ${className}`}
+    >
+      {children}
+    </div>
+  );
+}

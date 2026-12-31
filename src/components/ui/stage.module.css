@@ -1,14 +1,15 @@
 /*
  * Motion of the illustrations. Without any of it they are the drawings from the
  * design, so everything ends there. `--at` is when an element starts, in
- * milliseconds from the start of the illustration.
+ * milliseconds from the start of the illustration. Use it inside a `Stage`.
  */
 
 /* Only seen while they move. */
 .pulse,
 .sheen,
 .ring,
-.outline {
+.outline,
+.stand-in {
   opacity: 0;
 }
 
@@ -59,7 +60,36 @@
     animation-fill-mode: backwards;
   }
 
+  /* Something faint coming to life. */
+  .wake {
+    animation-name: wake;
+    animation-duration: 600ms;
+    animation-timing-function: var(--ease-soft);
+  }
+
+  /* A button being clicked. */
+  .press {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-name: press;
+    animation-duration: 420ms;
+    animation-timing-function: var(--ease-soft);
+  }
+
+  /* Holds the place of what comes after it, then leaves. */
+  .stand-in {
+    animation-name: leave;
+    animation-duration: 600ms;
+    animation-timing-function: ease-out;
+  }
+
   /* Again and again */
+
+  .blink {
+    animation-name: blink;
+    animation-duration: var(--period);
+    animation-iteration-count: infinite;
+  }
 
   .pulse {
     animation-name: travel;
@@ -119,6 +149,41 @@
 @keyframes appear {
   from {
     opacity: 0;
+  }
+}
+
+@keyframes wake {
+  from {
+    opacity: 0.3;
+  }
+}
+
+@keyframes press {
+  45% {
+    scale: 0.965;
+    opacity: 0.8;
+  }
+}
+
+@keyframes leave {
+  from {
+    opacity: 1;
+  }
+}
+
+/* A status light on a server. */
+@keyframes blink {
+  0%,
+  44%,
+  56%,
+  82%,
+  94%,
+  100% {
+    opacity: 1;
+  }
+  50%,
+  88% {
+    opacity: 0.25;
   }
 }
 

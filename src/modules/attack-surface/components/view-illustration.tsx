@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
+import styles from "@/components/ui/stage.module.css";
 import { Illustration, Layer } from "./illustration";
-import styles from "./illustration.module.css";
 
 const size = { width: 562, height: 446 };
 const mobileSize = { width: 344, height: 286 };

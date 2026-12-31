@@ -1,8 +1,5 @@
-"use client";
-
-import { type CSSProperties, type ReactNode, useRef } from "react";
-import { useInView } from "@/lib/use-in-view";
-import styles from "./illustration.module.css";
+import type { CSSProperties, ReactNode } from "react";
+import { Stage } from "@/components/ui/stage";
 
 type Size = { width: number; height: number };
 
@@ -59,17 +56,12 @@ type IllustrationProps = {
 
 /** A drawing that comes together when it is scrolled to. */
 export function Illustration({ base, className, children }: IllustrationProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref);
-
   return (
-    <div
-      ref={ref}
-      data-playing={isInView || undefined}
-      className={`relative w-[calc(100%+1px)] md:absolute md:-bottom-px md:-left-px ${styles.stage} ${className}`}
+    <Stage
+      className={`relative w-[calc(100%+1px)] md:absolute md:-bottom-px md:-left-px ${className}`}
     >
       <Layer {...base} className="block h-auto w-full max-w-none" />
       {children}
-    </div>
+    </Stage>
   );
 }

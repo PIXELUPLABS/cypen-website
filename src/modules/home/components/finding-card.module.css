@@ -1,0 +1,71 @@
+/*
+ * The finding's story, told once: the rows light up in turn. It ends as the
+ * card in the design. Used inside a `Stage`, where `--at` says when a part
+ * starts. A row takes its colour `--tone-after` its light comes on.
+ */
+
+/* Only seen while it breathes. */
+.glow {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .row {
+    animation-name: light-up;
+    animation-duration: 800ms;
+    animation-timing-function: var(--ease-soft);
+  }
+
+  li.row.toned {
+    --start: calc(250ms + var(--at) * 1ms);
+    animation-name: light-up, take-colour;
+    animation-duration: 800ms, 1000ms;
+    animation-delay: var(--start), calc(var(--start) + 450ms);
+  }
+
+  .tick {
+    animation-name: write;
+    animation-duration: 500ms;
+    animation-timing-function: var(--ease-soft);
+  }
+
+  .glow {
+    animation-name: breathe;
+    animation-duration: 4s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes light-up {
+  from {
+    opacity: 0.3;
+  }
+}
+
+/* From the look of a plain row. */
+@keyframes take-colour {
+  from {
+    border-color: #212121;
+    background-color: #191919;
+    color: #a6a6a1;
+    box-shadow:
+      0 0 0.46em #ed790e00,
+      inset 0 0 1em #ed790e00;
+  }
+}
+
+@keyframes write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 1;
+  }
+}

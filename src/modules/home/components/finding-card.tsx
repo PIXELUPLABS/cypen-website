@@ -1,5 +1,9 @@
+import type { CSSProperties } from "react";
 import { CheckIcon, WarningIcon, WindowDotsIcon } from "@/components/ui/icons";
+import { Stage } from "@/components/ui/stage";
+import motion from "@/components/ui/stage.module.css";
 import type { FindingRow } from "../home.types";
+import styles from "./finding-card.module.css";
 
 type FindingCardProps = {
   finding: {
@@ -20,13 +24,18 @@ const rowTones = {
 /** Strips of dither showing through at the card's left edge. */
 const slivers = ["top-[3.25em] h-[4.53em]", "top-[14.66em] h-[5.9em]"];
 
+/** When each row lights up, in milliseconds. */
+const rowStarts = [350, 1000, 2100, 2800];
+
+const at = (start: number) => ({ "--at": start }) as CSSProperties;
+
 /**
  * The phone card is the desktop card scaled down, so every size is in `em`
  * and the font size on the wrapper sets the scale (1em = 15.592px on desktop).
  */
 export function FindingCard({ finding }: FindingCardProps) {
   return (
-    <div className="relative w-[31.857em] max-w-full border-[0.0984em] border-line bg-[#0e0e0e] text-[9.323px] leading-[1.25] tracking-[0.03em] shadow-[0_2.286em_4.5em_#000000b3] lg:text-[15.592px]">
+    <Stage className="relative w-[31.857em] max-w-full border-[0.0984em] border-line bg-[#0e0e0e] text-[9.323px] leading-[1.25] tracking-[0.03em] shadow-[0_2.286em_4.5em_#000000b3] lg:text-[15.592px]">
       {slivers.map((position) => (
         <div
           key={position}
@@ -42,17 +51,20 @@ export function FindingCard({ finding }: FindingCardProps) {
       </div>
 
       <div className="flex h-[5.88em] items-center gap-[0.787em] px-[1.968em] pt-[1.771em] pb-[2.071em] lg:h-[6.01em]">
-        <WarningIcon className="size-[1.571em] text-rust" />
-        <span className="font-mono text-[1.571em] leading-[1.3] text-[#deded8]">
+        <WarningIcon className={`size-[1.571em] text-rust ${motion.pop}`} />
+        <span
+          className={`font-mono text-[1.571em] leading-[1.3] text-[#deded8] ${motion.appear}`}
+        >
           {finding.title}
         </span>
       </div>
 
       <ul className="flex h-[14.82em] flex-col gap-[0.59em] px-[1.968em] pb-[1.968em] lg:h-[14.88em]">
-        {finding.rows.map((row) => (
+        {finding.rows.map((row, index) => (
           <li
             key={row.label}
-            className={`flex flex-1 items-center gap-[0.984em] border-[0.0984em] px-[0.984em] uppercase ${rowTones[row.tone]}`}
+            style={at(rowStarts[index])}
+            className={`relative flex flex-1 items-center gap-[0.984em] border-[0.0984em] px-[0.984em] uppercase ${rowTones[row.tone]} ${styles.row} ${row.tone === "neutral" ? "" : styles.toned}`}
           >
             <span
               aria-hidden="true"
@@ -62,19 +74,37 @@ export function FindingCard({ finding }: FindingCardProps) {
             </span>
             <span className="mr-auto">{row.label}</span>
             {row.tone === "alert" && (
-              <WarningIcon className="size-[1.378em] text-rust" />
+              <>
+                <span
+                  aria-hidden="true"
+                  style={at(rowStarts[index] + 1600)}
+                  className={`absolute -inset-[0.0984em] shadow-[0_0_1.1em_#ed790e33,inset_0_0_1.4em_#ed790e1f] ${styles.glow}`}
+                />
+                <WarningIcon
+                  style={at(rowStarts[index] + 700)}
+                  className={`size-[1.378em] text-rust ${motion.pop}`}
+                />
+              </>
             )}
-            {row.tone === "fixed" && <CheckIcon className="size-[1.05em]" />}
+            {row.tone === "fixed" && (
+              <CheckIcon
+                style={at(rowStarts[index] + 750)}
+                className={`size-[1.05em] ${styles.tick}`}
+              />
+            )}
           </li>
         ))}
       </ul>
 
       <div className="flex h-[3.155em] items-center justify-between border-t-[0.0984em] border-line pr-[0.394em] pl-[1.968em] font-mono uppercase">
         <span className="text-[0.984em] text-[#b7b7b0]">Severity</span>
-        <span className="border-[0.0984em] border-[#a15a1d] bg-[#3b2a19] px-[0.984em] py-[0.394em] text-amber">
+        <span
+          style={at(rowStarts[1] + 900)}
+          className={`border-[0.0984em] border-[#a15a1d] bg-[#3b2a19] px-[0.984em] py-[0.394em] text-amber ${motion.appear}`}
+        >
           {finding.severity}
         </span>
       </div>
-    </div>
+    </Stage>
   );
 }

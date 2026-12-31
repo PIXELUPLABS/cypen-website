@@ -121,7 +121,7 @@ export function NavMenuPanel({
           </ul>
         </div>
         <Artwork
-          src={`/images/nav/${menu.art}`}
+          src={`/images/nav/${menu.art}-pattern`}
           widths={[112, 224, 336, 448]}
           width={112}
           height={102}

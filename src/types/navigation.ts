@@ -14,7 +14,7 @@ export type NavTile = NavLink & {
 export type NavMenu = {
   label: string;
   href?: undefined;
-  /** File in `public/images/nav`, without the extension. */
+  /** The start of the file name in `public/images/nav`, before "-pattern". */
   art: string;
   tiles: readonly NavTile[];
 };
